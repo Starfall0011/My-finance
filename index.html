@@ -724,9 +724,9 @@ input:focus,select:focus{box-shadow:0 0 0 3px rgba(59,130,246,.28);transition:bo
 :root[data-mode="light"] #kbd.kfull .kda.ph{color:#b3a47a}
 :root[data-mode="light"] #kbd.kfull .kds{color:#7a6a58}
 :root[data-mode="light"] #kbd.ktx .kda:not(.ph)::after{background:#E52F2F}
-:root[data-mode="light"] .blt,:root[data-mode="light"] .blm,:root[data-mode="light"] .blb{background:#FFF7D6}
-:root[data-mode="light"] .blt::before{background:radial-gradient(120% 100% at 50% 0,color-mix(in srgb,var(--cc) 18%,#FFF7D6),#FFF7D6 72%)}
-:root[data-mode="light"] .blm::before{border-top-color:rgba(59,44,34,.25)}
+:root[data-mode="light"] .blt,:root[data-mode="light"] .blm,:root[data-mode="light"] .blb{background:#fff}
+:root[data-mode="light"] .blt::before,.blt::before{background:none}
+:root[data-mode="light"] .blm::before{border-top-color:#d3d9e4}
 :root[data-mode="light"] .bla button{background:rgba(59,44,34,.08);color:#1A1A1A}
 :root[data-mode="light"] .bla .dng{color:#d62b2b;background:rgba(229,47,47,.12)}
 #wpk .wps{background:#FFF7D6;color:#1A1A1A}
@@ -747,6 +747,7 @@ input:focus,select:focus{box-shadow:0 0 0 3px rgba(59,130,246,.28);transition:bo
 #rtx.card{padding:0;display:flex;flex-direction:row;align-items:flex-start;gap:0;overflow:visible;position:relative;cursor:pointer;border-radius:999px;padding:8px 14px 8px 8px;min-height:56px;box-sizing:border-box;justify-self:center;width:fit-content;max-width:100%;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 #rtx.card.open{cursor:default;flex-direction:column;align-items:stretch;border-radius:28px;padding:0;justify-self:stretch;width:auto}
 #rtx.card.open,#rtx.card.anim{overflow:hidden}
+#rtx.card{transform-origin:50% 0}
 #rtx .rth,#rtx .rtf,#rtx .rtn,#rtx .rte{display:none}
 #rtx .rtg{display:flex;align-items:flex-start;min-width:0}
 #rtx .rti{position:relative;display:block;width:40px;flex:none;margin-left:-10px}
@@ -766,9 +767,11 @@ input:focus,select:focus{box-shadow:0 0 0 3px rgba(59,130,246,.28);transition:bo
 #rtx.open .rth{display:flex;align-items:center;justify-content:center;position:relative;height:42px;background:rgba(59,44,34,.07);border-bottom:1px solid var(--ln)}
 #rtx .rtt{font-size:13px;font-weight:500;color:var(--mu)}
 #rtx .rtx-x{position:absolute;right:10px;top:9px;width:24px;height:24px;border:0;border-radius:50%;background:rgba(59,44,34,.1);color:var(--mu);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
-#rtx.open .rtg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 4px;padding:16px 10px 8px}
-#rtx.open .rti{width:auto;margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+#rtx.open .rtg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:76px;align-content:start;gap:12px 4px;padding:12px 10px;box-sizing:content-box;height:164px;max-height:164px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;scroll-snap-type:y proximity;scroll-padding-top:12px;scrollbar-width:thin}
+#rtx.open .rti{width:auto;margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;height:76px;scroll-snap-align:start}
 #rtx.open .rti:nth-child(n+5){display:flex}
+#rtx.open .rti[data-bk]{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+#rtx.open .rti[data-bk]:active{transform:scale(.94)}
 #rtx.open .nm{display:block;max-width:100%;font-size:11.5px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #rtx.open .am{display:block;font-size:11px;font-weight:600;margin-top:-3px;white-space:nowrap}
 #rtx.open .rte{display:block;grid-column:1/-1;text-align:center;font-size:13px;color:var(--mu);padding:12px 8px}
@@ -779,6 +782,24 @@ input:focus,select:focus{box-shadow:0 0 0 3px rgba(59,130,246,.28);transition:bo
 #rtx.anim.open .rth,#rtx.anim.open .nm,#rtx.anim.open .am,#rtx.anim.open .rtf{animation:rtfade .35s .14s both}
 #rtx.anim:not(.open) .rtm,#rtx.anim:not(.open) .rtc,#rtx.anim:not(.open) .rtpl{animation:rtfade .3s .2s both}
 @media (prefers-reduced-motion:reduce){#rtx *{animation:none!important}}
+</style>
+<style id="sizecss">
+.card.bal{padding:22px 24px;min-height:190px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
+.card.bal .k{font-size:14px}
+.card.bal .v.big{font-size:1.7em!important;margin-top:4px}
+.card.bal .row+.v.big+.row{margin-top:auto!important;padding-top:20px;align-items:flex-end!important}
+.card.bal{font-size:15px}
+.card.bal>.row:first-child>.k{font-size:17px;font-weight:600;color:#fff;position:relative;top:0}
+.card.bal .row>div>div:not(.k){font-size:17px;font-weight:600;line-height:1.3;margin-top:3px}
+.card.bal .row+.v.big+.row .k{font-size:13px}
+.card.bal{position:relative;overflow:hidden}
+#stx.card{padding:15px 16px}
+#stx.card>b{font-size:15px}
+#stx .stch{margin-top:8px}
+#stx .stc{padding:6px 12px;font-size:12px}
+#stx .v.big{font-size:1.3em!important;margin-top:0}
+#stx>svg{width:calc(100% + 24px);max-width:none;margin:4px -12px 0;display:block}
+#stx .stlg{margin-top:2px}
 </style>
 <style id="tearcss">
 .blov.tear .blb{transform-origin:0 0;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;will-change:transform}
@@ -1196,7 +1217,7 @@ return out}
 function stxPath(P){if(P.length<2)return"";let d="M"+P[0][0]+" "+P[0][1];for(let i=0;i<P.length-1;i++){const a=P[i-1]||P[i],b=P[i],c=P[i+1],e=P[i+2]||c,t=P.length>12?.13:.2,lim=window.__lim||999,cy=v=>Math.min(lim,Math.max(0,v));d+=" C"+(b[0]+(c[0]-a[0])*t).toFixed(1)+" "+cy(b[1]+(c[1]-a[1])*t).toFixed(1)+","+(c[0]-(e[0]-b[0])*t).toFixed(1)+" "+cy(c[1]-(e[1]-b[1])*t).toFixed(1)+","+c[0]+" "+c[1]}return d}
 function stxHtml(){const D=stxData(),en=S.lang=="en",st=window.__stx,f=st.f;if(!D.length)return"";
 let sel=D.findIndex(d=>String(d.i)==String(st.sel));if(sel<0){const g0=st.g||"m";if(g0=="m")sel=D.findIndex(d=>d.i==String(pi));else{const td=new Date(),ts=td.getFullYear()+"-"+String(td.getMonth()+1).padStart(2,"0")+"-"+String(td.getDate()).padStart(2,"0");sel=D.findIndex(d=>d.c<=ts&&ts<=d.e)}if(sel<0)sel=D.length-1}
-const Wd=340,H=130,top=34,bot=H+top,px=18,n=D.length,gx=j=>n>1?px+j*(Wd-2*px)/(n-1):Wd/2;
+const Wd=380,H=130,top=34,bot=H+top,px=24,n=D.length,gx=j=>n>1?px+j*(Wd-2*px)/(n-1):px+8;
 let mx=1;D.forEach(d=>{if(f!="e")mx=Math.max(mx,d.inc);if(f!="i")mx=Math.max(mx,d.ex)});
 window.__lim=bot-12;const gy=v=>bot-12-v/mx*(H-24),pi_=D.map((d,j)=>[+gx(j).toFixed(1),+gy(d.inc).toFixed(1)]),pe=D.map((d,j)=>[+gx(j).toFixed(1),+gy(d.ex).toFixed(1)]);
 const GI="#3A78E5",GE="#ef4444";
@@ -1220,36 +1241,26 @@ return `<div id="stx" class="card wide stx${window.__cntT&&Date.now()-window.__c
 function rtxRange(){const M=window.__stxM,g=(window.__stx&&window.__stx.g)||"m";if(!M||!M.D||!M.D[M.sel])return null;const d=M.D[M.sel];if(g=="m"){const p=per(+d.i);return{st:p.st,en:p.en,n:p.n}}return{st:d.c,en:d.e,n:d.n}}
 function rtxHtml(){const en=S.lang=="en",r=rtxRange()||(()=>{const p=per(pi);return{st:p.st,en:p.en,n:p.n}})();
 const inP=t=>t.d>=r.st&&t.d<=r.en;
-const all=S.tx.filter(inP).map(t=>({id:t.id,d:t.d,m:-t.m,n:t.n||CAT()[t.c]||"Transaksi",c:catCol(t.c||0),i:catEmo(CAT()[t.c])})).concat(S.inc.filter(inP).map(t=>({id:t.id,d:t.d,m:t.m,n:t.n||"Pemasukan",c:"#3A78E5",i:"cash"}))).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id);
-const rec=all.slice(0,8),n=all.length,open=!!window.__rtxOpen;
+const all=S.tx.filter(inP).map(t=>({id:t.id,d:t.d,m:-t.m,n:t.n||CAT()[t.c]||"Transaksi",c:catCol(t.c||0),i:catEmo(CAT()[t.c]),k:"t"})).concat(S.inc.filter(inP).map(t=>({id:t.id,d:t.d,m:t.m,n:t.n||"Pemasukan",c:"#3A78E5",i:"cash",k:"i"}))).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id);
+const rec=all,n=all.length,open=!!window.__rtxOpen;
 const chev='<svg class="rtc" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 const x='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-const items=rec.map(t=>`<div class="rti" style="--cc:${t.c}"><span class="ic2">${icoSvg(t.i)}</span><span class="nm">${E(t.n)}</span><span class="am ${t.m<0?"bad":"good"}">${t.m<0?"-":"+"}${R(Math.abs(t.m))}</span></div>`).join("");
+const items=rec.map(t=>`<div class="rti" data-bk="${t.k}" data-id="${t.id}" style="--cc:${t.c}"><span class="ic2">${icoSvg(t.i)}</span><span class="nm">${E(t.n)}</span><span class="am ${t.m<0?"bad":"good"}">${t.m<0?"-":"+"}${R(Math.abs(t.m))}</span></div>`).join("");
 const empty=en?"No transactions or income in this range.":"Belum ada transaksi atau pemasukan pada rentang ini.";
 return `<div id="rtx" class="card rtx${open?" open":""}${n?"":" empty"}" ${open?"":'role="button" tabindex="0" '}aria-expanded="${open}" aria-label="${en?"Recent transactions":"Transaksi terbaru"}" onclick="rtxTap(event)" onkeydown="rtxKey(event)"><div class="rth"><span class="rtt">${en?"Recent transactions":"Transaksi terbaru"}</span><button type="button" class="rtx-x" aria-label="${en?"Close":"Tutup"}" onclick="event.stopPropagation();rtxSet(false)">${x}</button></div><div class="rtg">`+(n?items:`<span class="rtpl">${en?"No transactions":"Belum ada transaksi"}</span><span class="rte">${empty}</span>`)+`</div>`+(n>4?`<span class="rtm">+${n-4}</span>`:"")+chev+`<div class="rtf"><div class="rtn">${E(r.n)}</div></div></div>`}
-function rtxTap(e){if(!window.__rtxOpen)rtxSet(true)}
+function rtxTap(e){if(!window.__rtxOpen){rtxSet(true);return}const it=e.target.closest&&e.target.closest(".rti[data-bk]");if(it&&window.bill)window.bill(it.dataset.bk,+it.dataset.id)}
 function rtxKey(e){if(!window.__rtxOpen&&(e.key==="Enter"||e.key===" ")){e.preventDefault();rtxSet(true)}}
 function rtxSet(open){const e=document.getElementById("rtx");if(!e||!!window.__rtxOpen===open)return;
  window.__rtxOpen=open;
+ const gr=e.querySelector(".rtg");if(gr)gr.scrollTop=0;
  const red=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
- const it=[].slice.call(e.querySelectorAll(".rti")),fr=e.getBoundingClientRect(),f=it.map(x=>x.getBoundingClientRect());
  e.classList.toggle("open",open);
  if(open){e.removeAttribute("role");e.removeAttribute("tabindex")}else{e.setAttribute("role","button");e.setAttribute("tabindex","0")}
  e.setAttribute("aria-expanded",String(open));
  if(red)return;
- const lr=e.getBoundingClientRect(),kids=open?[".rth",".rtg",".rtf"].map(q=>e.querySelector(q)):[];
- const base=open?lr.left:fr.left,ease="cubic-bezier(.2,.9,.3,1)";
  clearTimeout(e._t);e.classList.add("anim");
- kids.forEach(k=>{k.style.width=lr.width+"px";k.style.flex="none"});
- e.style.justifySelf="start";e.style.marginLeft=(fr.left-base)+"px";e.style.width=fr.width+"px";e.style.height=fr.height+"px";e.style.transition="none";
- void e.offsetWidth;
- e.style.transition="width .5s "+ease+",height .5s "+ease+",margin-left .5s "+ease+",border-radius .5s "+ease;
- e.style.marginLeft=(lr.left-base)+"px";e.style.width=lr.width+"px";e.style.height=lr.height+"px";
- it.forEach((x,i)=>{const l=x.getBoundingClientRect(),p=f[i];if(!l.width)return;
-  if(!p.width){x.animate([{opacity:0,transform:"scale(.6)"},{opacity:1,transform:"none"}],{duration:380,delay:140,easing:ease,fill:"backwards"});return}
-  const dx=(p.left-fr.left)-(l.left-lr.left),dy=(p.top-fr.top)-(l.top-lr.top);if(!dx&&!dy)return;
-  x.animate([{transform:"translate("+dx+"px,"+dy+"px)"},{transform:"none"}],{duration:500,easing:ease})});
- e._t=setTimeout(()=>{e.style.width=e.style.height=e.style.transition=e.style.justifySelf=e.style.marginLeft="";kids.forEach(k=>{k.style.width=k.style.flex=""});e.classList.remove("anim")},560)}
+ if(e.animate)e.animate([{opacity:.4,transform:"scale(.94)"},{opacity:1,transform:"none"}],{duration:260,easing:"cubic-bezier(.2,.9,.3,1)"});
+ e._t=setTimeout(()=>e.classList.remove("anim"),520)}
 function rtxRe(){const e=document.getElementById("rtx");if(e)e.outerHTML=rtxHtml()}
 window.rtxRe=rtxRe;
 function stxRe(){const e=document.getElementById("stx"),a=document.getElementById("app");if(a)a.classList.remove("in");if(e){e.outerHTML=stxHtml();rtxRe()}}
