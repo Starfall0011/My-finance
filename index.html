@@ -1468,7 +1468,7 @@ function add(){const m=U(document.getElementById("m").value);if(!m)return;
 const c=+document.getElementById("c").value,sr=document.getElementById("s").value;S.tx.push({id:++S.nid,d:document.getElementById("d").value,c,m,s:sr,n:document.getElementById("n").value});save();notif(S.lang=="en"?"Expense recorded":"Pengeluaran dicatat",R(m)+" · "+tx(CAT()[c])+" · "+aname(sr),"e");okFx("e",R(m),S.lang=="en"?"Expense recorded":"Pengeluaran dicatat",tx(CAT()[c])+" \u00b7 "+aname(sr));draw()}
 function del(id){ask("Hapus transaksi ini?",()=>{const d=S.tx.find(t=>t.id==id);if(d&&d.rid){const r=(S.rc||[]).find(x=>x.id==d.rid);if(r){if(!r.skip)r.skip=[];r.skip.push(d.ym)}}S.tx=S.tx.filter(t=>t.id!=id);save();draw()})}
 function bud(){
-const q=per(pi);let h=budBanner(pi)+`<div class="card"><b>Anggaran Bulanan</b>`;
+const q=per(pi);let h=`<div class="card"><b>Anggaran Bulanan</b>`;
 CAT().forEach((c,i)=>{if(dc(i))return;h+=`<div class="row" style="align-items:center;margin-bottom:6px"><span style="display:flex;align-items:center;gap:8px;min-width:0">${catIco(i,"button",` aria-label="Ikon ${E(c)}" onclick="openIco(${i})"`)}${c}</span><input type="text" inputmode="numeric" style="width:150px" value="${R(q.b[i]||0)}" oninput="fmt(this)" onchange="setb(${pi},${i},U(this.value))"><button onclick="delCat(${i})" aria-label="Hapus" style="border:0;background:none;color:var(--mu);font-size:18px;cursor:pointer">×</button></div>${(()=>{const a=q.a[i]||0,b=q.b[i]||0,pc=b?Math.min(100,a/b*100):(a?100:0),ov=b&&a>b;return `<div class="bar" style="margin:0 0 14px"><i class="${ov?"o":""}" style="width:${pc}%${ov?"":";background:"+catCol(i)}"></i></div>`})()}`});
 return h+`</div><div class="card"><b>Tambah kategori</b><div class="f" style="margin-top:8px;grid-template-columns:1fr auto"><input id="cn" placeholder="Nama kategori baru"><button class="btn" style="margin:0;width:auto;padding:0 14px" onclick="addTo('cc','cn')">Tambah</button></div></div>${S.dc.length||S.da.length||S.dp.length?`<button class="btn" onclick="ask('Tampilkan lagi kategori, aset, dan periode bawaan yang sudah dihapus?',restoreAll,'Pulihkan')" style="background:var(--card);color:var(--tx);border:1px solid var(--ln)">Pulihkan yang dihapus</button>`:""}<button class="btn" onclick="ask('Nolkan semua angka: transaksi, pemasukan, gaji, anggaran, dan saldo aset? Kategori, aset, dan periode tetap ada.',zeroNums,'Nolkan')" style="background:var(--card);color:var(--tx);border:1px solid var(--ln)">Nolkan semua angka</button><button class="btn" onclick="ask('Kembalikan semua data ke awal?',resetAll,'Reset')" style="background:var(--bad)">Reset data</button>`}
 function incm(){const q=per(pi);
@@ -2383,5 +2383,43 @@ sched();
 })();
 </script>
 <style id="fitnumcss">.pocket .amt{white-space:nowrap;overflow:hidden}.wc .wb span{white-space:nowrap}</style>
+<style id="modallockcss">
+.ov,.blov,#wpk{overscroll-behavior:contain;touch-action:none}
+.ov .dlg,.blov .blb,.crd{touch-action:pan-y;overscroll-behavior:contain}
+.ov input[type="range"],.ov .rg{touch-action:pan-x}
+.ov .cpg,.ov .icg{touch-action:pan-y}
+</style>
+<script id="modallockjs">(function(){
+var SEL=".ov,.blov,#wpk",locked=false,y=0,raf=0;
+function lock(){if(locked)return;locked=true;
+y=window.pageYOffset||document.documentElement.scrollTop||0;
+var b=document.body.style;b.position="fixed";b.top=(-y)+"px";b.left="0";b.right="0";b.width="100%";
+document.documentElement.style.overscrollBehavior="none"}
+function unlock(){if(!locked)return;locked=false;
+var b=document.body.style;b.position="";b.top="";b.left="";b.right="";b.width="";
+document.documentElement.style.overscrollBehavior="";
+window.scrollTo({top:y,left:0,behavior:"instant"})}
+function check(){raf=0;if(document.querySelector(SEL))lock();else unlock()}
+function sched(){if(!raf)raf=requestAnimationFrame(check)}
+new MutationObserver(sched).observe(document.body,{childList:true,subtree:true});
+function scrollable(el,root){
+for(;el&&el!==root.parentNode&&el!==document.body;el=el.parentNode){
+if(el.nodeType!==1)continue;
+var cs=getComputedStyle(el),oy=cs.overflowY;
+if((oy==="auto"||oy==="scroll")&&el.scrollHeight>el.clientHeight+1)return true}
+return false}
+document.addEventListener("touchmove",function(e){
+if(!locked||e.touches.length>1)return;
+var t=e.target;if(!t||!t.closest)return;
+if(t.closest('input[type="range"]'))return;
+var root=t.closest(SEL);
+if(!root||!scrollable(t,root))e.preventDefault()
+},{capture:true,passive:false});
+document.addEventListener("wheel",function(e){
+if(!locked)return;var t=e.target;
+var root=t&&t.closest?t.closest(SEL):null;
+if(!root||!scrollable(t,root))e.preventDefault()
+},{capture:true,passive:false});
+sched()})();</script>
 </body>
 </html>
