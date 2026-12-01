@@ -2161,48 +2161,6 @@ addEventListener("pointerup",fire,true);
 addEventListener("pointercancel",drop,true);
 addEventListener("scroll",function(){if(p&&!p.done)drop()},true);
 })()</script>
-<style id="touchcss">
-.tdot{position:fixed;z-index:2147483000;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;pointer-events:none;animation:tdot .25s ease-out both}
-@keyframes tdot{
-0%{opacity:.8;transform:scale(.8);box-shadow:0 0 0 0 rgba(255,255,255,.5),0 0 0 0 rgba(255,255,255,.34),0 0 0 0 rgba(255,255,255,.22),0 0 0 0 rgba(255,255,255,.12)}
-50%{opacity:.85;transform:scale(1);box-shadow:0 0 0 4px rgba(255,255,255,.5),0 0 0 8px rgba(255,255,255,.34),0 0 0 12px rgba(255,255,255,.22),0 0 0 16px rgba(255,255,255,.12)}
-100%{opacity:0;transform:scale(.5);box-shadow:0 0 0 0 rgba(255,255,255,.5),0 0 0 0 rgba(255,255,255,.34),0 0 0 0 rgba(255,255,255,.22),0 0 0 0 rgba(255,255,255,.12)}}
-.tstr{position:fixed;left:0;top:0;z-index:2147483000;height:12px;width:12px;border-radius:999px;pointer-events:none;opacity:0;transform-origin:0 0;will-change:transform,width,opacity;background:linear-gradient(90deg,rgba(255,255,255,.15),rgba(255,255,255,.9))}
-</style>
-<script id="touchjs">(function(){
-if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-var last=null,m=null,raf=0,x0=0,y0=0,fx=0,fy=0,hx=0,hy=0,tx=0,ty=0,ang=0,op=0,up=false,prev=0,seen=0;
-function mk(c){var d=document.createElement("span");d.className=c;d.setAttribute("aria-hidden","true");document.body.appendChild(d);return d}
-function stop(){cancelAnimationFrame(raf);raf=0;if(m){m.remove();m=null}}
-function frame(now){
-var dt=Math.max(0,Math.min(48,now-prev));prev=now;
-var kt=1-Math.exp(-dt/35);
-hx=fx;hy=fy;tx+=(hx-tx)*kt;ty+=(hy-ty)*kt;
-var dx=hx-tx,dy=hy-ty,d=Math.hypot(dx,dy);
-if(d>64){tx=hx-dx*64/d;ty=hy-dy*64/d;d=64}
-if(d>1.5)ang=Math.atan2(dy,dx);
-
-op+=((up?0:1)-op)*(1-Math.exp(-dt/(up?35:10)));
-if(performance.now()-seen>1500)up=true;
-paint(d);
-if(up&&op<.03){stop();return}
-raf=requestAnimationFrame(frame)}
-function paint(d){m.style.width=(12+d).toFixed(2)+"px";m.style.opacity=op.toFixed(3);
-m.style.transform="translate3d("+hx.toFixed(2)+"px,"+hy.toFixed(2)+"px,0) rotate("+ang.toFixed(4)+"rad) translate("+(-6-d).toFixed(2)+"px,-6px)"}
-function end(){up=true}
-addEventListener("pointerdown",function(e){
-var d=mk("tdot");d.style.left=e.clientX+"px";d.style.top=e.clientY+"px";last=d;setTimeout(function(){d.remove()},260)},true);
-addEventListener("touchstart",function(e){var t=e.touches[0];if(e.touches.length>1){end();return}stop();x0=fx=t.clientX;y0=fy=t.clientY},{capture:true,passive:true});
-addEventListener("touchmove",function(e){
-if(e.touches.length>1){end();return}
-if(e.target.closest&&e.target.closest(".swp,#kbd"))return;
-var t=e.touches[0];fx=t.clientX;fy=t.clientY;seen=performance.now();up=false;
-if(!m){if(Math.hypot(fx-x0,fy-y0)<3)return;if(last)last.remove();m=mk("tstr");hx=fx;hy=fy;tx=x0;ty=y0;op=1;prev=performance.now();raf=requestAnimationFrame(frame)}
-hx=fx;hy=fy;var dx=hx-tx,dy=hy-ty,d=Math.hypot(dx,dy);if(d>1.5)ang=Math.atan2(dy,dx);paint(Math.min(64,d))},{capture:true,passive:true});
-addEventListener("touchend",end,{capture:true,passive:true});
-addEventListener("touchcancel",end,{capture:true,passive:true});
-document.addEventListener("visibilitychange",stop);
-})()</script>
 <style id="whitecss">
 #wpk .wps{background:#fff}
 :root[data-mode] .dlg,:root[data-mode] .dlg.lq,:root[data-mode] .dlg.dpd,:root .ov .dlg{background:#fff!important;color:#1A1A1A;border:1px solid rgba(0,0,0,.08)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
