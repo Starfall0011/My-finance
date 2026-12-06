@@ -2724,10 +2724,12 @@ function loadLib(){
 }
 
 /* ---------- UI ---------- */
-var fi=null;
-function fileInput(){
+var fis={};
+function fileInput(cam){
+  var k=cam?"c":"g",fi=fis[k];
   if(fi&&fi.isConnected)return fi;
-  fi=document.createElement("input");fi.type="file";fi.accept="image/*";fi.style.cssText="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0";
+  fi=fis[k]=document.createElement("input");fi.type="file";fi.accept="image/*";if(cam)fi.setAttribute("capture","environment");
+  fi.style.cssText="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0";
   fi.addEventListener("change",function(){var f=fi.files&&fi.files[0];fi.value="";if(f)run(f)});
   document.body.appendChild(fi);return fi;
 }
@@ -2787,7 +2789,19 @@ async function run(file){
     ov.btn.textContent=T("Tutup","Close");
   }finally{try{worker&&worker.terminate()}catch(e){}}
 }
-window.scanStruk=function(){if(busy)return;fileInput().click()};
+window.scanStruk=function(){
+  if(busy)return;
+  var o=document.createElement("div");o.className="ov";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
+  o.innerHTML='<div class="dlg"><p></p><div class="r"><button type="button"></button><button type="button"></button></div><div class="r"><button type="button"></button></div></div>';
+  var p=o.querySelector("p"),b=o.querySelectorAll("button");
+  p.textContent=T("Scan struk dari mana?","Scan the receipt from where?");
+  b[0].textContent=T("Kamera","Camera");b[1].textContent=T("Galeri","Gallery");b[2].textContent=T("Batal","Cancel");
+  var x=function(){o.remove()};
+  b[0].onclick=function(){x();fileInput(true).click()};
+  b[1].onclick=function(){x();fileInput(false).click()};
+  b[2].onclick=x;o.onclick=function(e){if(e.target==o)x()};
+  document.body.appendChild(o);
+};
 window.__scanParse=parse;
 if(typeof module!=="undefined")module.exports={parse:parse,nums:nums,findDate:findDate};
 })();
