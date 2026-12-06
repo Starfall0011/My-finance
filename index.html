@@ -909,7 +909,7 @@ o.querySelector(".c").onclick=x;o.onclick=e=>{if(e.target==o)x()};document.body.
 function openHelp(){const H=(a,b)=>S.lang=="en"?b:a;
 const I=[
 ["Home","Home","Lihat total aset, pemasukan, pengeluaran, grafik, dan transaksi terbaru pada periode yang dipilih. Ganti periode lewat pilihan di bagian atas.","See total assets, income, expenses, charts, and recent transactions for the selected period. Change the period with the selector at the top."],
-["Transaksi","Transactions","Catat pengeluaran: pilih tanggal, kategori, jumlah, dan sumber dana (Rek. Bank, Tunai, E-Wallet, atau aset buatanmu), lalu ketuk Simpan. Atau ketuk Scan struk untuk mengisi tanggal, jumlah, dan keterangan dari foto struk (dibaca di perangkatmu, perlu internet saat pertama kali dipakai); periksa hasilnya sebelum menyimpan. Ketuk × untuk menghapus transaksi.","Record an expense: pick the date, category, amount, and source (Bank Account, Cash, E-Wallet, or an asset you added), then tap Save. Or tap Scan receipt to fill the date, amount, and description from a photo of the receipt (read on your device; needs internet the first time); check the result before saving. Tap × to delete a transaction."],
+["Transaksi","Transactions","Catat pengeluaran: pilih tanggal, kategori, jumlah, dan sumber dana (Rek. Bank, Tunai, E-Wallet, atau aset buatanmu), lalu ketuk Simpan. Ketuk × untuk menghapus transaksi.","Record an expense: pick the date, category, amount, and source (Bank Account, Cash, E-Wallet, or an asset you added), then tap Save. Tap × to delete a transaction."],
 ["Pemasukan","Income","Isi gaji periode ini dan pilih aset tujuannya, atau tambahkan pemasukan lain. Saldo aset yang dipilih ikut bertambah.","Enter this period's salary and choose which asset receives it, or add other income. The chosen asset's balance goes up accordingly."],
 ["Aset","Assets","Geser kartu dompet ke atas atau bawah untuk memilih aset.<br>Saldo akhir = saldo awal + pemasukan + transfer masuk − pengeluaran − transfer keluar.<br>Saldo awal mengikuti saldo akhir periode sebelumnya.<br>Di detail aset kamu bisa mengubah warna kartu atau mengoreksi saldo akhir.<br>Aset baru ditambahkan di bagian bawah.","Swipe the wallet cards up or down to choose an asset.<br>Closing balance = opening balance + income + transfers in − expenses − transfers out.<br>Opening balance follows the previous period's closing balance.<br>In the asset details you can change the card color or correct the closing balance.<br>Add new assets at the bottom."],
 ["Transfer antar aset","Transfers between assets","Pindahkan uang dari satu aset ke aset lain di menu Aset. Transfer tidak dihitung sebagai pemasukan atau pengeluaran, hanya memindahkan saldo.","Move money from one asset to another in the Assets menu. A transfer is not counted as income or expenses; it only moves balances."],
@@ -942,7 +942,7 @@ function mig3(){if(S.z4)return;S.z4=1;zeroNums()}
 function offSync(){setSync("off");mig3()}
 const MOE=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 let lastSy="";
-const EN={"Scan struk":"Scan receipt","Ikon":"Icon","Ketuk atau tahan lalu geser untuk menyorot.":"Tap, or press and hold then slide, to highlight.","Ganti foto kartu":"Change card photo","Hapus foto kartu":"Reset card photo","Geser untuk menyimpan":"Slide to save","Ketuk di mana saja untuk menutup":"Tap anywhere to close","Ketuk kategori untuk menyorot.":"Tap a category to highlight it.","Label menu":"Menu labels","Efek kaca (blur)":"Glass effect (blur)","Animasi":"Animations","Tema gelap/terang":"Dark/light theme","Geser kartu ke atas atau bawah untuk ganti aset.":"Swipe the cards up or down to choose an asset.","Belum ada aset.":"No assets yet.","Geser naik atau turun untuk memilih aset":"Swipe up or down to choose an asset","Masuk ke aset":"Goes to asset","Tidak ada":"None","Sembunyikan":"Hide","Tampilkan":"Show","Disembunyikan":"Hidden","Saldo disembunyikan. Ketuk ikon mata untuk melihat.":"Balance hidden. Tap the eye icon to show it.","Total aset":"Total assets","Periode":"Period","Selisih periode":"Period difference","Pengeluaran":"Expenses","Pemasukan":"Income","diatur di menu Pemasukan":"set in the Income menu","Pengeluaran teratas":"Top spending","Total pengeluaran":"Total expenses","Statistik per periode":"Statistics per period","Hijau: pemasukan. Merah: pengeluaran.":"Green: income. Red: expenses.","Anggaran periode":"Period budget","terpakai":"used","Anggaran":"Budget","Sisa anggaran":"Remaining budget","Transaksi terbaru":"Recent transactions","Lihat semua":"See all","Semua periode":"All periods","Selisih":"Difference","+ Tambah periode berikutnya":"+ Add next period","Tambah transaksi":"Add transaction","Simpan":"Save","Ubah tanggal periode di bagian atas.":"Change the period dates at the top.","Total pemasukan":"Total income","Tambah pemasukan":"Add income","Saldo awal":"Opening balance","Ubah saldo akhir":"Edit closing balance","Saldo akhir = saldo awal + pemasukan + transfer masuk \u2212 pengeluaran \u2212 transfer keluar. Saldo awal ikut saldo akhir periode sebelumnya.":"Closing balance = opening balance + income + transfers in \u2212 expenses \u2212 transfers out. The opening balance follows the previous period's closing balance.","Tambah aset":"Add asset","Tambah":"Add","Aset baru otomatis muncul sebagai pilihan di menu Transaksi dan Pemasukan.":"New assets automatically appear as options in the Transactions and Income menus.","Ubah angka lalu keluar dari kolom untuk menyimpan. Ketuk kotak warna untuk mengganti warna kategori.":"Change a number, then leave the field to save it. Tap the color box to change a category's color.","Tambah kategori":"Add category","Kategori baru muncul di Transaksi dan Ringkasan. Anggarannya diatur per periode di atas.":"New categories appear in Transactions and Summary. Their budget is set per period above.","Nolkan semua angka":"Reset all numbers","Mulai":"Start","Selesai":"End","Ringkasan":"Summary","Transaksi":"Transactions","Aset":"Assets","Gaji":"Salary","Belum ada transaksi atau pemasukan di periode ini.":"No transactions or income in this period yet.","Hapus":"Delete","Batal":"Cancel","Tutup":"Close","Pilih warna":"Choose color","Akun":"Account","Nama":"Name","Sesuaikan":"Customize","Pilih":"Choose","Warna kartu":"Card color","Anggaran Bulanan":"Monthly Budget","Bawaan":"Default","Pulihkan":"Restore","Nolkan":"Reset","Muat":"Load","Jumlah (Rp)":"Amount (Rp)","Keterangan":"Description","Contoh: Reksa dana":"Example: Mutual fund","Nama kategori baru":"New category name","Judul":"Title","Pengaturan":"Settings","Tema tampilan":"Display theme","Bahasa":"Language","Ekspor / impor data":"Export / import data","Ekspor":"Export","Impor":"Import","Cadangan data":"Data backup","Tabungan":"Savings","Uang Bulanan":"Monthly Allowance","Cicilan":"Installments","Service Motor":"Motorbike Service","Kuota":"Data Plan","Bensin":"Fuel","Top Up E-Wallet":"E-Wallet Top Up","Jajan":"Snacks","Admin Bank":"Bank Fees","Lain-lain":"Others","Rek. Bank":"Bank Account","Tunai":"Cash","Minimalis":"Minimalist","Kuning Hitam":"Yellow Black","Gradasi toska ke krem, kartu hangat membulat":"Teal-to-cream gradient with warm rounded cards","Kaca transparan dengan blur dan kilau lembut":"Transparent frosted glass with blur and soft highlights","Gaya neobrutalist penuh warna: garis hitam tebal, blok pastel, tombol kapsul":"Colorful neobrutalist style: thick black outlines, pastel blocks, pill buttons","Hitam dan abu, bersih dan polos":"Black and gray, clean and plain","Gaya dashboard: putih, garis hitam tebal, aksen kuning":"Dashboard style: white, thick black lines, yellow accent","Gaya aplikasi rewards: krem, kuning amber, huruf tebal":"Rewards-app style: cream, amber yellow, bold type","Putih dengan kartu bergaris tebal dan membulat":"White with thick-outlined rounded cards","Gaya dompet digital: kartu pastel, grafik donat, transaksi terbaru":"Digital wallet style: pastel cards, donut charts, recent transactions","Tersinkron dengan akunmu":"Synced with your account","Sinkronisasi tidak aktif, data hanya di perangkat ini":"Sync is off, data is only on this device","Gagal menyinkronkan, dicoba lagi otomatis":"Sync failed, retrying automatically","Menunggu koneksi sinkronisasi\u2026":"Waiting for the sync connection\u2026","Minimal satu kategori harus tersisa.":"At least one category must remain.","Minimal satu periode harus tersisa.":"At least one period must remain.","Hapus pemasukan ini?":"Delete this income?","Hapus transaksi ini?":"Delete this transaction?","Tampilkan lagi kategori, aset, dan periode bawaan yang sudah dihapus?":"Show the deleted default categories, assets, and periods again?","Nolkan semua angka: transaksi, pemasukan, gaji, anggaran, dan saldo aset? Kategori, aset, dan periode tetap ada.":"Reset all numbers: transactions, income, salary, budgets, and asset balances? Categories, assets, and periods are kept.","Kembalikan semua data ke awal?":"Restore all data to the initial state?","Tanggal mulai tidak boleh setelah tanggal selesai.":"The start date cannot be after the end date.","Timpa semua data saat ini dengan cadangan ini?":"Overwrite all current data with this backup?","File cadangan tidak valid.":"Invalid backup file.","Pulihkan yang dihapus":"Restore deleted","Reset data":"Reset data","Reset":"Reset","Tema":"Theme","Keluar":"Sign out","Sembunyikan Saldo":"Hide Balance","Tampilkan Saldo":"Show Balance","Bantuan":"Help","Ubah nama aset":"Rename asset","Nama aset":"Asset name","Ubah nama":"Rename","Nama aset sudah dipakai.":"Asset name already in use.","Transfer antar aset":"Transfer between assets","Dari":"From","Ke":"To","Transfer masuk":"Transfers in","Transfer keluar":"Transfers out","Hapus transfer ini?":"Delete this transfer?","Cari transaksi":"Search transactions","Semua kategori":"All categories","Transaksi berulang":"Recurring transactions","Tambah transaksi berulang":"Add recurring transaction","+ Tambah transaksi berulang":"+ Add recurring transaction","Ubah transaksi berulang":"Edit recurring transaction","Tanggal pertama":"First date","Ekspor PDF":"Export PDF","Ekspor CSV":"Export CSV","Ekspor mutasi CSV":"Export CSV statement","Buat CSV":"Create CSV","Ekspor mutasi PDF":"Export PDF statement","Target":"Goals","Target tabungan dan cicilan":"Savings and installment goals","Pilih aset saat menyetor agar saldonya ikut berkurang. Pilih Tidak ada untuk hanya mencatat.":"Choose an asset when depositing so its balance goes down. Choose None to only record it.","Dari aset":"From asset","+ Tambah target":"+ Add goal","Belum ada target. Contoh: dana darurat, liburan, atau cicilan motor.":"No goals yet. For example: an emergency fund, a vacation, or a motorbike installment.","Utang / cicilan":"Debt / installment","Dibayar":"Paid","Terkumpul":"Saved","Sisa":"Remaining","Tenggat":"Due date","Perlu per bulan":"Needed per month","+ Bayar":"+ Pay","+ Setor":"+ Deposit","Nama target":"Goal name","Jenis":"Type","Jumlah target (Rp)":"Target amount (Rp)","Tenggat (opsional)":"Due date (optional)","Tambah target":"Add goal","Ubah target":"Edit goal","Catat pembayaran":"Record payment","Catat setoran":"Record deposit","Hapus target ini beserta riwayat setorannya?":"Delete this goal and its deposit history?","Hapus catatan ini?":"Delete this entry?","Ubah setoran":"Edit deposit","Ubah pembayaran":"Edit payment","Setoran target":"Goal deposits","Gabung dengan kode":"Join with code","Kode berbagi":"Share code","Bagikan":"Share","Gabung":"Join","Jenis (isi manual, opsional)":"Type (enter manually, optional)","Mode":"Mode","Untuk berbagi target, masuk ke akun lewat menu Akun lebih dulu.":"To share a goal, sign in from the Account menu first.","Untuk bergabung, masuk ke akun lewat menu Akun lebih dulu.":"To join, sign in from the Account menu first.","Bagikan target ini? Siapa pun yang punya kode bisa melihat dan mengubah target ini beserta setorannya. Aset, transaksi, dan data lain tetap pribadi.":"Share this goal? Anyone with the code can view and change this goal and its deposits. Assets, transactions, and other data stay private.","Gagal membagikan. Pastikan SQL target bersama sudah dijalankan di Supabase dan internet aktif.":"Sharing failed. Make sure the shared-goals SQL has been run in Supabase and you are online.","Kode tidak ditemukan. Periksa lagi kodenya.":"Code not found. Check the code again.","Gagal bergabung. Periksa internet dan pastikan SQL target bersama sudah dijalankan.":"Could not join. Check your internet and make sure the shared-goals SQL has been run.","Target ini sudah ada di perangkat ini.":"This goal is already on this device.","Hapus target ini dari perangkat ini? Target tetap ada untuk orang lain yang memakai kode yang sama.":"Remove this goal from this device? It stays for others who use the same code.","Buat PDF":"Create PDF","Tanggal mulai harus sebelum atau sama dengan tanggal selesai.":"The start date must be on or before the end date.","Belum ada transaksi berulang.":"No recurring transactions yet.","Dicatat otomatis setiap bulan di tanggal yang sama, mulai dari tanggal pertama.":"Recorded automatically every month on the same day, starting from the first date.","Hapus transaksi berulang ini? Transaksi yang sudah tercatat tidak ikut terhapus.":"Delete this recurring transaction? Transactions already recorded are not deleted.","Cadangan otomatis":"Automatic backups","Salinan data lokal atau cloud yang akan tertimpa disimpan di sini.":"Copies of local or cloud data that would be overwritten are kept here.","Data perangkat ini":"This device's data","Data cloud":"Cloud data","Tanggal periode ini tumpang tindih dengan periode lain. Transaksi di tanggal yang tumpang tindih terhitung di dua periode.":"This period's dates overlap with another period. Transactions on the overlapping dates are counted in both periods.","Ada tanggal yang tidak masuk periode mana pun di antara periode ini dan periode sebelum atau sesudahnya. Transaksi di tanggal itu tidak terhitung.":"Some dates between this period and the previous or next one belong to no period. Transactions on those dates are not counted.","Gaji belum masuk ke aset mana pun, jadi tidak menambah saldo aset. Pilih aset tujuan di atas.":"Salary isn't going to any asset, so it doesn't add to asset balances. Choose a destination asset above.","Ubah transaksi":"Edit transaction","Ubah pemasukan":"Edit income","Ubah transfer":"Edit transfer","Tanggal":"Date","Kategori":"Category","Sumber dana":"Source of funds","Ubah":"Edit","Aset asal dan tujuan tidak boleh sama.":"The source and destination assets must be different."};
+const EN={"Ikon":"Icon","Ketuk atau tahan lalu geser untuk menyorot.":"Tap, or press and hold then slide, to highlight.","Ganti foto kartu":"Change card photo","Hapus foto kartu":"Reset card photo","Geser untuk menyimpan":"Slide to save","Ketuk di mana saja untuk menutup":"Tap anywhere to close","Ketuk kategori untuk menyorot.":"Tap a category to highlight it.","Label menu":"Menu labels","Efek kaca (blur)":"Glass effect (blur)","Animasi":"Animations","Tema gelap/terang":"Dark/light theme","Geser kartu ke atas atau bawah untuk ganti aset.":"Swipe the cards up or down to choose an asset.","Belum ada aset.":"No assets yet.","Geser naik atau turun untuk memilih aset":"Swipe up or down to choose an asset","Masuk ke aset":"Goes to asset","Tidak ada":"None","Sembunyikan":"Hide","Tampilkan":"Show","Disembunyikan":"Hidden","Saldo disembunyikan. Ketuk ikon mata untuk melihat.":"Balance hidden. Tap the eye icon to show it.","Total aset":"Total assets","Periode":"Period","Selisih periode":"Period difference","Pengeluaran":"Expenses","Pemasukan":"Income","diatur di menu Pemasukan":"set in the Income menu","Pengeluaran teratas":"Top spending","Total pengeluaran":"Total expenses","Statistik per periode":"Statistics per period","Hijau: pemasukan. Merah: pengeluaran.":"Green: income. Red: expenses.","Anggaran periode":"Period budget","terpakai":"used","Anggaran":"Budget","Sisa anggaran":"Remaining budget","Transaksi terbaru":"Recent transactions","Lihat semua":"See all","Semua periode":"All periods","Selisih":"Difference","+ Tambah periode berikutnya":"+ Add next period","Tambah transaksi":"Add transaction","Simpan":"Save","Ubah tanggal periode di bagian atas.":"Change the period dates at the top.","Total pemasukan":"Total income","Tambah pemasukan":"Add income","Saldo awal":"Opening balance","Ubah saldo akhir":"Edit closing balance","Saldo akhir = saldo awal + pemasukan + transfer masuk \u2212 pengeluaran \u2212 transfer keluar. Saldo awal ikut saldo akhir periode sebelumnya.":"Closing balance = opening balance + income + transfers in \u2212 expenses \u2212 transfers out. The opening balance follows the previous period's closing balance.","Tambah aset":"Add asset","Tambah":"Add","Aset baru otomatis muncul sebagai pilihan di menu Transaksi dan Pemasukan.":"New assets automatically appear as options in the Transactions and Income menus.","Ubah angka lalu keluar dari kolom untuk menyimpan. Ketuk kotak warna untuk mengganti warna kategori.":"Change a number, then leave the field to save it. Tap the color box to change a category's color.","Tambah kategori":"Add category","Kategori baru muncul di Transaksi dan Ringkasan. Anggarannya diatur per periode di atas.":"New categories appear in Transactions and Summary. Their budget is set per period above.","Nolkan semua angka":"Reset all numbers","Mulai":"Start","Selesai":"End","Ringkasan":"Summary","Transaksi":"Transactions","Aset":"Assets","Gaji":"Salary","Belum ada transaksi atau pemasukan di periode ini.":"No transactions or income in this period yet.","Hapus":"Delete","Batal":"Cancel","Tutup":"Close","Pilih warna":"Choose color","Akun":"Account","Nama":"Name","Sesuaikan":"Customize","Pilih":"Choose","Warna kartu":"Card color","Anggaran Bulanan":"Monthly Budget","Bawaan":"Default","Pulihkan":"Restore","Nolkan":"Reset","Muat":"Load","Jumlah (Rp)":"Amount (Rp)","Keterangan":"Description","Contoh: Reksa dana":"Example: Mutual fund","Nama kategori baru":"New category name","Judul":"Title","Pengaturan":"Settings","Tema tampilan":"Display theme","Bahasa":"Language","Ekspor / impor data":"Export / import data","Ekspor":"Export","Impor":"Import","Cadangan data":"Data backup","Tabungan":"Savings","Uang Bulanan":"Monthly Allowance","Cicilan":"Installments","Service Motor":"Motorbike Service","Kuota":"Data Plan","Bensin":"Fuel","Top Up E-Wallet":"E-Wallet Top Up","Jajan":"Snacks","Admin Bank":"Bank Fees","Lain-lain":"Others","Rek. Bank":"Bank Account","Tunai":"Cash","Minimalis":"Minimalist","Kuning Hitam":"Yellow Black","Gradasi toska ke krem, kartu hangat membulat":"Teal-to-cream gradient with warm rounded cards","Kaca transparan dengan blur dan kilau lembut":"Transparent frosted glass with blur and soft highlights","Gaya neobrutalist penuh warna: garis hitam tebal, blok pastel, tombol kapsul":"Colorful neobrutalist style: thick black outlines, pastel blocks, pill buttons","Hitam dan abu, bersih dan polos":"Black and gray, clean and plain","Gaya dashboard: putih, garis hitam tebal, aksen kuning":"Dashboard style: white, thick black lines, yellow accent","Gaya aplikasi rewards: krem, kuning amber, huruf tebal":"Rewards-app style: cream, amber yellow, bold type","Putih dengan kartu bergaris tebal dan membulat":"White with thick-outlined rounded cards","Gaya dompet digital: kartu pastel, grafik donat, transaksi terbaru":"Digital wallet style: pastel cards, donut charts, recent transactions","Tersinkron dengan akunmu":"Synced with your account","Sinkronisasi tidak aktif, data hanya di perangkat ini":"Sync is off, data is only on this device","Gagal menyinkronkan, dicoba lagi otomatis":"Sync failed, retrying automatically","Menunggu koneksi sinkronisasi\u2026":"Waiting for the sync connection\u2026","Minimal satu kategori harus tersisa.":"At least one category must remain.","Minimal satu periode harus tersisa.":"At least one period must remain.","Hapus pemasukan ini?":"Delete this income?","Hapus transaksi ini?":"Delete this transaction?","Tampilkan lagi kategori, aset, dan periode bawaan yang sudah dihapus?":"Show the deleted default categories, assets, and periods again?","Nolkan semua angka: transaksi, pemasukan, gaji, anggaran, dan saldo aset? Kategori, aset, dan periode tetap ada.":"Reset all numbers: transactions, income, salary, budgets, and asset balances? Categories, assets, and periods are kept.","Kembalikan semua data ke awal?":"Restore all data to the initial state?","Tanggal mulai tidak boleh setelah tanggal selesai.":"The start date cannot be after the end date.","Timpa semua data saat ini dengan cadangan ini?":"Overwrite all current data with this backup?","File cadangan tidak valid.":"Invalid backup file.","Pulihkan yang dihapus":"Restore deleted","Reset data":"Reset data","Reset":"Reset","Tema":"Theme","Keluar":"Sign out","Sembunyikan Saldo":"Hide Balance","Tampilkan Saldo":"Show Balance","Bantuan":"Help","Ubah nama aset":"Rename asset","Nama aset":"Asset name","Ubah nama":"Rename","Nama aset sudah dipakai.":"Asset name already in use.","Transfer antar aset":"Transfer between assets","Dari":"From","Ke":"To","Transfer masuk":"Transfers in","Transfer keluar":"Transfers out","Hapus transfer ini?":"Delete this transfer?","Cari transaksi":"Search transactions","Semua kategori":"All categories","Transaksi berulang":"Recurring transactions","Tambah transaksi berulang":"Add recurring transaction","+ Tambah transaksi berulang":"+ Add recurring transaction","Ubah transaksi berulang":"Edit recurring transaction","Tanggal pertama":"First date","Ekspor PDF":"Export PDF","Ekspor CSV":"Export CSV","Ekspor mutasi CSV":"Export CSV statement","Buat CSV":"Create CSV","Ekspor mutasi PDF":"Export PDF statement","Target":"Goals","Target tabungan dan cicilan":"Savings and installment goals","Pilih aset saat menyetor agar saldonya ikut berkurang. Pilih Tidak ada untuk hanya mencatat.":"Choose an asset when depositing so its balance goes down. Choose None to only record it.","Dari aset":"From asset","+ Tambah target":"+ Add goal","Belum ada target. Contoh: dana darurat, liburan, atau cicilan motor.":"No goals yet. For example: an emergency fund, a vacation, or a motorbike installment.","Utang / cicilan":"Debt / installment","Dibayar":"Paid","Terkumpul":"Saved","Sisa":"Remaining","Tenggat":"Due date","Perlu per bulan":"Needed per month","+ Bayar":"+ Pay","+ Setor":"+ Deposit","Nama target":"Goal name","Jenis":"Type","Jumlah target (Rp)":"Target amount (Rp)","Tenggat (opsional)":"Due date (optional)","Tambah target":"Add goal","Ubah target":"Edit goal","Catat pembayaran":"Record payment","Catat setoran":"Record deposit","Hapus target ini beserta riwayat setorannya?":"Delete this goal and its deposit history?","Hapus catatan ini?":"Delete this entry?","Ubah setoran":"Edit deposit","Ubah pembayaran":"Edit payment","Setoran target":"Goal deposits","Gabung dengan kode":"Join with code","Kode berbagi":"Share code","Bagikan":"Share","Gabung":"Join","Jenis (isi manual, opsional)":"Type (enter manually, optional)","Mode":"Mode","Untuk berbagi target, masuk ke akun lewat menu Akun lebih dulu.":"To share a goal, sign in from the Account menu first.","Untuk bergabung, masuk ke akun lewat menu Akun lebih dulu.":"To join, sign in from the Account menu first.","Bagikan target ini? Siapa pun yang punya kode bisa melihat dan mengubah target ini beserta setorannya. Aset, transaksi, dan data lain tetap pribadi.":"Share this goal? Anyone with the code can view and change this goal and its deposits. Assets, transactions, and other data stay private.","Gagal membagikan. Pastikan SQL target bersama sudah dijalankan di Supabase dan internet aktif.":"Sharing failed. Make sure the shared-goals SQL has been run in Supabase and you are online.","Kode tidak ditemukan. Periksa lagi kodenya.":"Code not found. Check the code again.","Gagal bergabung. Periksa internet dan pastikan SQL target bersama sudah dijalankan.":"Could not join. Check your internet and make sure the shared-goals SQL has been run.","Target ini sudah ada di perangkat ini.":"This goal is already on this device.","Hapus target ini dari perangkat ini? Target tetap ada untuk orang lain yang memakai kode yang sama.":"Remove this goal from this device? It stays for others who use the same code.","Buat PDF":"Create PDF","Tanggal mulai harus sebelum atau sama dengan tanggal selesai.":"The start date must be on or before the end date.","Belum ada transaksi berulang.":"No recurring transactions yet.","Dicatat otomatis setiap bulan di tanggal yang sama, mulai dari tanggal pertama.":"Recorded automatically every month on the same day, starting from the first date.","Hapus transaksi berulang ini? Transaksi yang sudah tercatat tidak ikut terhapus.":"Delete this recurring transaction? Transactions already recorded are not deleted.","Cadangan otomatis":"Automatic backups","Salinan data lokal atau cloud yang akan tertimpa disimpan di sini.":"Copies of local or cloud data that would be overwritten are kept here.","Data perangkat ini":"This device's data","Data cloud":"Cloud data","Tanggal periode ini tumpang tindih dengan periode lain. Transaksi di tanggal yang tumpang tindih terhitung di dua periode.":"This period's dates overlap with another period. Transactions on the overlapping dates are counted in both periods.","Ada tanggal yang tidak masuk periode mana pun di antara periode ini dan periode sebelum atau sesudahnya. Transaksi di tanggal itu tidak terhitung.":"Some dates between this period and the previous or next one belong to no period. Transactions on those dates are not counted.","Gaji belum masuk ke aset mana pun, jadi tidak menambah saldo aset. Pilih aset tujuan di atas.":"Salary isn't going to any asset, so it doesn't add to asset balances. Choose a destination asset above.","Ubah transaksi":"Edit transaction","Ubah pemasukan":"Edit income","Ubah transfer":"Edit transfer","Tanggal":"Date","Kategori":"Category","Sumber dana":"Source of funds","Ubah":"Edit","Aset asal dan tujuan tidak boleh sama.":"The source and destination assets must be different."};
 const EP=[[/^Gaji (-?Rp .+)$/,m=>"Salary "+m[1]],[/^dari (-?Rp .+)$/,m=>"of "+m[1]],[/^Awal (-?Rp .+)$/,m=>"Opening "+m[1]],[/^Selisih (-?Rp .+)$/,m=>"Difference "+m[1]],[/^Periode (\d.+) \((\d+)\)$/,m=>"Period "+m[1]+" ("+m[2]+")"],[/^Riwayat \((\d+)\)$/,m=>"History ("+m[1]+")"],[/^Riwayat transfer \((\d+)\)$/,m=>"Transfer history ("+m[1]+")"],[/^Pemasukan (\d.+)$/,m=>"Income "+m[1]],[/^Total aset (\d.+)$/,m=>"Total assets "+m[1]],[/^Anggaran (\d.+)$/,m=>"Budget "+m[1]],[/^Warna (.+)$/,m=>"Color "+tx(m[1])],
 [/^Hapus kategori \u201c(.+)\u201d\? Transaksi di kategori ini dipindah ke \u201c(.+)\u201d, dan angkanya tidak dihitung lagi di total\.$/,m=>"Delete category \u201c"+tx(m[1])+"\u201d? Transactions in this category are moved to \u201c"+tx(m[2])+"\u201d, and its amounts are no longer counted in the totals."],
 [/^Hapus aset \u201c(.+)\u201d\? Saldonya tidak dihitung lagi di total aset\.$/,m=>"Delete asset \u201c"+tx(m[1])+"\u201d? Its balance is no longer counted in total assets."],
@@ -1460,7 +1460,7 @@ h+=`<div class="card"><b>Semua periode</b><div class="sc" style="margin-top:8px"
 return h}
 function tr(){
 const q=per(pi),o=S.tx.filter(t=>t.d>=q.st&&t.d<=q.en).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id);
-let h=`<div class="card"><b>Tambah transaksi</b><button type="button" class="btn" onclick="scanStruk()" style="background:var(--card);color:var(--tx);border:1px solid var(--ln);display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 0;box-shadow:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>Scan struk</button><div class="note" id="scn" style="display:none"></div><div class="f" style="margin-top:8px"><input id="d" type="date" value="${(()=>{const t=today();return (t<q.st||t>q.en)?q.st:t})()}"><select id="c">${CAT().map((c,i)=>dc(i)?"":`<option value="${i}">${c}</option>`).join("")}</select>
+let h=`<div class="card"><b>Tambah transaksi</b><div class="f" style="margin-top:8px"><input id="d" type="date" value="${(()=>{const t=today();return (t<q.st||t>q.en)?q.st:t})()}"><select id="c">${CAT().map((c,i)=>dc(i)?"":`<option value="${i}">${c}</option>`).join("")}</select>
 <input id="m" type="text" inputmode="numeric" placeholder="Jumlah (Rp)" oninput="fmt(this)"><select id="s">${AT().map((a,k)=>S.da.includes(k)?"":`<option value="${E(a)}">${E(aname(a))}</option>`).join("")}</select></div>
 <input id="n" placeholder="Keterangan" style="margin-top:8px"><button class="btn" onclick="add()">Simpan</button></div>
 <div class="card"><b>Periode ${q.n} (${o.length})</b><div class='note' style='margin:4px 0'>Ubah tanggal periode di bagian atas.</div><div class="f" style="margin:8px 0 4px"><input id="fq" type="search" placeholder="Cari transaksi" oninput="flt()"><select id="fc" onchange="flt()"><option value="">Semua kategori</option>${CAT().map((c,i)=>dc(i)?"":`<option value="${i}">${c}</option>`).join("")}</select></div><div class="note" id="fcnt" style="margin:0 0 4px"></div>`;
@@ -1560,7 +1560,7 @@ function setPD(i,w,v){const p=PR(i);if(!v){draw();return}const st=w=="st"?v:p.st
 function draw(){genRc();if(S.dp.includes(pi)){const v=VP();if(v.length)pi=v[v.length-1]}nav();const ap=document.getElementById("app"),an=ANIM,nv=document.getElementById("nav");if(nv.parentNode!==ap.parentNode)ap.parentNode.insertBefore(nv,ap);ap.className=an?"in":"";ap.dataset.tab=tab;ANIM=0;ap.innerHTML=(tab>=3?"":pbar())+[ring,tr,incm,aset,bud,goals][tab]();nv.classList.toggle("hid",tab!=0);const ts=ap.querySelector("[data-ts]"),sx=ap.querySelector("#stx");if(ts)ts.parentNode.insertBefore(nv,sx||ts);if(tab==0&&ts){const pb=ap.firstElementChild;if(pb&&pb!==nv&&pb.querySelector("select"))ts.parentNode.insertBefore(pb,ts)}if(S.lang=="en"){i18n(document.getElementById("nav"));i18n(ap)}applyLang();if(tab==3){buildStitch();if(an)requestAnimationFrame(()=>requestAnimationFrame(layoutCards));else layoutCards()}budToast();try{fxAfter(an)}catch(e){}}
 const TT=document.getElementById("ttl"),T0="Keuangan Saya";applySkin();applyLang();
 if(!S.z2){Object.keys(S.as).map(Number).sort((a,b)=>a-b).forEach(i=>{const old=S.as[i];delete S.as[i];const b=ast(i).ak;S.as[i]=old.map((v,k)=>(v||0)-(b[k]||0))});S.z2=1;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-const goHome=()=>{if(window.scanHold&&window.scanHold())return;if(tab!=0){tab=0;ANIM=1;draw()}};
+const goHome=()=>{if(tab!=0){tab=0;ANIM=1;draw()}};
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible")goHome()});
 window.addEventListener("pageshow",e=>{if(e.persisted)goHome()});
 try{localStorage.removeItem("keuangan-auth-v1");localStorage.removeItem("keuangan-auth-f");sessionStorage.removeItem("keuangan-sess-v1")}catch(e){}
@@ -1744,7 +1744,7 @@ function verify(next){const P=rd();if(!P)return;show({title:L("Masukkan PIN saat
 window.pinSet=function(o,x){const b=o.querySelector(".pnx");if(!b)return;const P=rd();b.innerHTML="";
 const add=(t,f)=>{const e=document.createElement("button");e.className="so";e.textContent=t;e.onclick=()=>{x();f()};b.appendChild(e)};
 if(P){add(L("Ubah PIN","Change PIN"),()=>verify(Q=>setNew(Q.n)))}else{b.style.display="none";const k=b.previousElementSibling;if(k)k.style.display="none"}};
-let hat=0;document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="hidden")hat=Date.now();else if(rd()&&hat&&Date.now()-hat>30000&&!(window.scanHold&&window.scanHold())&&!(lk&&lk.classList.contains("on")))unlock()});
+let hat=0;document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="hidden")hat=Date.now();else if(rd()&&hat&&Date.now()-hat>30000&&!(lk&&lk.classList.contains("on")))unlock()});
 document.addEventListener("keydown",e=>{if(!lk||!lk.classList.contains("on"))return;if(/^\d$/.test(e.key))key(e.key);else if(e.key=="Backspace")key("\u232b")});
 var ses=false;try{ses=sessionStorage.getItem("kv_unl")==="1"}catch(e){}
 if(!rd())setNew(6,true);else if(!ses)unlock();else document.documentElement.classList.remove("lk");
@@ -2598,254 +2598,5 @@ setTimeout(function(){if(lost>0)floatXp("-"+fmt(lost)+" XP",1);renderLv()},900);
 setTimeout(function(){if(!st&&!mood)say(lost>0?rnd(MISS).replace("{n}",gd).replace("{x}",fmt(lost)):(isEn()?"Skipped "+gd+" day(s). Lucky your XP is at the floor \ud83d\ude0f":"Bolos "+gd+" hari. Untung XP-mu sudah mentok \ud83d\ude0f"),4200)},5800)}
 xp.s=(xp.d==dayStr(1))?(xp.s||0)+1:1;xp.d=td;var bn=50+Math.min(xp.s,7)*20+(xp.s%7==0?200:0);if(gain(bn))setTimeout(levelUp,9800);if(xp.s>1)setTimeout(function(){if(!st&&!mood)say(rnd(STK).replace("{n}",xp.s),3800)},5800)}if(!z())say(isEn()?"Oh, you're here. Any money left in that wallet? \ud83d\ude0f":"Oh, kamu datang. Dompetnya masih ada isinya? \ud83d\ude0f",3600)},1800);
 })();</script>
-<style id="scancss">.scb{height:6px;border-radius:3px;background:var(--trk,rgba(128,128,128,.25));margin:0 0 16px;overflow:hidden}.scb i{display:block;height:100%;width:0;background:var(--ac);border-radius:3px;transition:width .25s}@keyframes scf{0%{box-shadow:0 0 0 3px var(--ac)}100%{box-shadow:0 0 0 0 transparent}}.scf{animation:scf 1.5s ease-out}.scc{position:fixed;inset:0;z-index:9999;background:#000;overflow:hidden}.scc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.scc .sct{position:absolute;left:16px;right:16px;top:calc(env(safe-area-inset-top,0px) + 64px);text-align:center;color:#fff;font:500 14px/1.35 system-ui,sans-serif;text-shadow:0 1px 4px rgba(0,0,0,.7)}.scc .scx{position:absolute;left:14px;top:calc(env(safe-area-inset-top,0px) + 12px);width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:28px;line-height:1;cursor:pointer}.scc .scs{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);transform:translateX(-50%);width:72px;height:72px;border-radius:50%;border:4px solid #fff;background:none;padding:0;cursor:pointer}.scc .scs i{display:block;width:100%;height:100%;border-radius:50%;background:#fff;transition:transform .12s}.scc .scs:active i{transform:scale(.85)}</style>
-<script id="scanjs">(function(){
-var CDN="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
-var MON={jan:1,feb:2,mar:3,apr:4,mei:5,may:5,jun:6,jul:7,agu:8,agt:8,aug:8,sep:9,okt:10,oct:10,nov:11,des:12,dec:12};
-var pad=function(n){return String(n).padStart(2,"0")};
-var isEn=function(){try{return S.lang=="en"}catch(e){return false}};
-var T=function(id,en){return isEn()?en:id};
-
-/* ---------- parser ---------- */
-function toInt(tok){
-  tok=tok.replace(/^[.,]+|[.,]+$/g,"");
-  if(!tok)return 0;
-  var hasD=tok.indexOf(".")>=0,hasC=tok.indexOf(",")>=0,i,frac;
-  if(hasD&&hasC){
-    i=Math.max(tok.lastIndexOf("."),tok.lastIndexOf(","));frac=tok.length-i-1;
-    if(frac>=1&&frac<=2)tok=tok.slice(0,i);
-  }else if(hasD||hasC){
-    var sep=hasD?".":",",parts=tok.split(sep);
-    if(parts.length>2)frac=3;else frac=parts[1].length;
-    if(frac!==3)tok=parts.slice(0,-1).join("");
-  }
-  return +tok.replace(/\D/g,"")||0;
-}
-function nums(s){
-  var out=[],m,re=/\d[\d.,]*\d|\d/g;
-  while((m=re.exec(s))){var v=toInt(m[0]);if(v>=1&&v<=999999999&&m[0].replace(/\D/g,"").length<=11)out.push(v)}
-  return out;
-}
-var DATE_RE=/\b\d{4}[-\/.]\d{1,2}[-\/.]\d{1,2}\b|\b\d{1,2}[-\/.]\d{1,2}[-\/.]\d{2,4}\b|\b\d{1,2}[\s-]*[A-Za-z]{3,9}[\s-]*,?\s*\d{2,4}\b|\b\d{1,2}:\d{2}(?::\d{2})?\b/g;
-var NOT_TOTAL=/sub\s*-?\s*total|total\s*(item|itm|qty|barang|diskon|disc|hemat|ppn|pajak|tax)|jum(?:lah)?\s*(item|itm|qty|barang)|\bqty\b|kembali|change|tunai|cash|diskon|discount|disc\b|ppn|pajak|\btax\b|hemat|saving|point|poin/i;
-var TIER1=/grand\s*-?\s*total|total\s*(bayar|pembayaran|tagihan|belanja|akhir|harga|dibayar|transaksi)|jumlah\s*(bayar|tagihan|total|akhir)|amount\s*due|total\s*due|net\s*total|total\s*amount|total\s*payment/i;
-var TIER2=/\b(total|jumlah|tagihan|amount|ttl)\b/i;
-
-function rpAmounts(lines){
-  var out=[],re=/\b[Rr][pPdD]\.?\s*(\d[\d.,]*\d|\d)/g,m,c;
-  lines.forEach(function(l){re.lastIndex=0;while((m=re.exec(l))){var v=toInt(m[1]);if(v>=500&&v<=999999999)out.push(v)}});
-  if(!out.length)return 0;
-  var cnt={};out.forEach(function(v){cnt[v]=(cnt[v]||0)+1});
-  return out.sort(function(a,b){return cnt[b]-cnt[a]||b-a})[0];
-}
-function findTotal(lines){
-  lines=lines.map(function(l){return l.replace(/(\d)\s+([.,])\s*(\d{3})(?!\d)/g,"$1$2$3").replace(/(\d)([.,])\s+(\d{3})(?!\d)/g,"$1$2$3")});
-  function val(i){var a=nums(lines[i]);if(a.length)return a[a.length-1];
-    if(i+1<lines.length&&!TIER1.test(lines[i+1])&&!TIER2.test(lines[i+1])){a=nums(lines[i+1]);if(a.length)return a[a.length-1]}return 0}
-  var t1=0,t2=0,i,v;
-  for(i=0;i<lines.length;i++){
-    var L=lines[i].replace(DATE_RE," ");
-    if(TIER1.test(L)){v=val(i);if(v>=500)t1=v}
-    else if(TIER2.test(L)&&!NOT_TOTAL.test(L)){v=val(i);if(v>=500)t2=v}
-  }
-  if(t1)return t1;if(t2)return t2;
-  var rp=rpAmounts(lines);if(rp)return rp;
-  /* cadangan: angka terbesar yang bukan tunai/kembalian/nomor */
-  var best=0;
-  lines.forEach(function(l){
-    if(/kembali|change|tunai|cash|debit|kredit|card|kartu|telp|tel\b|hp\b|npwp|no\.?\s|ref|trace|\bid\b|nik|rek/i.test(l))return;
-    nums(l.replace(DATE_RE," ")).forEach(function(n){if(n>=500&&n>best)best=n});
-  });
-  return best;
-}
-function findDate(text){
-  var y0=new Date().getFullYear(),now=Date.now()+864e5*2;
-  function ok(y,m,d){
-    if(y<100)y+=2000;
-    if(y<2015||y>y0+1||m<1||m>12||d<1||d>31)return "";
-    var dt=new Date(y,m-1,d);if(dt.getMonth()!=m-1||dt.getTime()>now)return "";
-    return y+"-"+pad(m)+"-"+pad(d);
-  }
-  var m,r;
-  var re1=/\b(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})\b/g;
-  while((m=re1.exec(text))){r=ok(+m[1],+m[2],+m[3]);if(r)return r}
-  var re2=/\b(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})\b/g;
-  while((m=re2.exec(text))){if(m[3].length==3)continue;r=ok(+m[3],+m[2],+m[1]);if(r)return r}
-  var re3=/\b(\d{1,2})[\s-]*([A-Za-z]{3,9})[\s-]*,?\s*(\d{2,4})\b/g;
-  while((m=re3.exec(text))){var mo=MON[m[2].slice(0,3).toLowerCase()];if(!mo||m[3].length==3)continue;r=ok(+m[3],mo,+m[1]);if(r)return r}
-  return "";
-}
-function findMerchant(lines){
-  var skip=/^(?:struk|nota|invoice|receipt|kasir|cashier|npwp|telp|tel|hp|wa|jl|jalan|www|http|terima|selamat|no|tgl|tanggal|date|pt|cv|rincian|detail|bukti|berhasil|sukses|transaksi|transfer|pembayaran|payment|success|e-?receipt|total|jumlah|dari|ke|kepada|waktu|metode|product|produk|username|from|to|time|method)\b/i;
-  for(var i=0;i<Math.min(lines.length,8);i++){
-    var l=lines[i].replace(/[^A-Za-z0-9 &.'\-]/g," ").replace(/(^|\s)[\d.\-]+(?=\s|$)/g," ").replace(/\s+/g," ").trim();
-    var letters=(l.match(/[A-Za-z]/g)||[]).length;
-    if(letters<3||letters/l.length<.6||skip.test(l))continue;
-    if(l===l.toUpperCase()||l===l.toLowerCase())l=l.toLowerCase().replace(/\b\w/g,function(c){return c.toUpperCase()});
-    return l.slice(0,40);
-  }
-  return "";
-}
-var CATRULES=[
- [/pertamina|spbu|shell|pertalite|pertamax|bio\s*solar|\bbbm\b|revvo|vivo\b/,/bensin|fuel|bbm/],
- [/bengkel|ahass|oli\s*mesin|sparepart|suku\s*cadang/,/motor|servis|service|mobil|bengkel/],
- [/apotek|kimia\s*farma|guardian|watsons|klinik|rumah\s*sakit|\brs\b|obat/,/kesehatan|health|obat|medis|self|care/],
- [/bioskop|cinema|\bxxi\b|\bcgv\b|netflix|spotify|steam\b/,/entertain|hibur|film|game/],
- [/telkomsel|indosat|\bxl\b|smartfren|pulsa|paket\s*data|kuota/,/kuota|data|pulsa/],
- [/gopay|\bovo\b|shopeepay|linkaja|top\s*-?up/,/e-?wallet|top\s*-?up/],
- [/salon|barber|skincare|beauty|\bspa\b/,/self|care|salon|beauty/],
- [/indomaret|alfamart|alfamidi|circle\s*k|lawson|familymart|kopi|coffee|cafe|kafe|resto|warung|bakery|roti|bakso|ayam|nasi|mie\b|burger|pizza|kfc|mcd|starbucks|janji\s*jiwa|kenangan|chatime|geprek|sate|martabak|hokben|yoshinoya|solaria|richeese|dunkin|j\.?co|minuman|makanan/,/jajan|makan|food|snack|kuliner/]
-];
-function guessCat(text,names){
-  var low=text.toLowerCase();
-  for(var i=0;i<CATRULES.length;i++){
-    if(!CATRULES[i][0].test(low))continue;
-    for(var k=0;k<names.length;k++){if(names[k]!=null&&CATRULES[i][1].test(String(names[k]).toLowerCase()))return k}
-  }
-  return -1;
-}
-function parse(text,names){
-  var lines=String(text||"").split(/\r?\n/).map(function(s){return s.replace(/\s+/g," ").trim()}).filter(Boolean);
-  return {total:findTotal(lines),date:findDate(text||""),merchant:findMerchant(lines),cat:guessCat(text||"",names||[])};
-}
-
-/* ---------- gambar ---------- */
-function loadImg(file){return new Promise(function(ok,no){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){URL.revokeObjectURL(u);ok(im)};im.onerror=function(){URL.revokeObjectURL(u);no(new Error("img"))};im.src=u})}
-async function prep(file){
-  var src;
-  try{src=await createImageBitmap(file,{imageOrientation:"from-image"})}catch(e){try{src=await createImageBitmap(file)}catch(e2){src=await loadImg(file)}}
-  var w=src.width,h=src.height,mx=Math.max(w,h),mn=Math.min(w,h),sc=1;
-  if(mx>2400)sc=2400/mx;else if(mn<700)sc=Math.min(2.5,900/mn);
-  var c=document.createElement("canvas");c.width=Math.max(1,Math.round(w*sc));c.height=Math.max(1,Math.round(h*sc));
-  var x=c.getContext("2d",{willReadFrequently:true});x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(src,0,0,c.width,c.height);
-  if(src.close)try{src.close()}catch(e){}
-  var id=x.getImageData(0,0,c.width,c.height),d=id.data,hist=new Array(256).fill(0),i,g;
-  for(i=0;i<d.length;i+=4){g=(d[i]*.299+d[i+1]*.587+d[i+2]*.114)|0;d[i]=d[i+1]=d[i+2]=g;hist[g]++}
-  var n=d.length/4,lo=0,hi=255,a=0;
-  for(i=0;i<256;i++){a+=hist[i];if(a>n*.02){lo=i;break}}
-  a=0;for(i=255;i>=0;i--){a+=hist[i];if(a>n*.02){hi=i;break}}
-  if(hi-lo>30){var k=255/(hi-lo);for(i=0;i<d.length;i+=4){g=(d[i]-lo)*k;g=g<0?0:g>255?255:g;d[i]=d[i+1]=d[i+2]=g}}
-  x.putImageData(id,0,0);return c;
-}
-function loadLib(){
-  if(window.Tesseract)return Promise.resolve();
-  return new Promise(function(ok,no){var s=document.createElement("script");s.src=CDN;s.async=true;s.onload=function(){window.Tesseract?ok():no(new Error("lib"))};s.onerror=function(){s.remove();no(new Error("net"))};document.head.appendChild(s)});
-}
-
-/* ---------- UI ---------- */
-var fis={};
-function fileInput(cam){
-  var k=cam?"c":"g",fi=fis[k];
-  if(fi&&fi.isConnected)return fi;
-  fi=fis[k]=document.createElement("input");fi.type="file";fi.accept="image/*";if(cam)fi.setAttribute("capture","environment");
-  fi.style.cssText="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0";
-  fi.addEventListener("change",function(){var f=fi.files&&fi.files[0];fi.value="";if(f)run(f);else keep=0});
-  fi.addEventListener("cancel",function(){keep=0});
-  document.body.appendChild(fi);return fi;
-}
-function overlay(){
-  var o=document.createElement("div");o.className="ov";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
-  o.innerHTML='<div class="dlg"><p></p><div class="scb"><i></i></div><div class="r"><button type="button"></button></div></div>';
-  document.body.appendChild(o);
-  var p=o.querySelector("p"),bar=o.querySelector(".scb i"),btn=o.querySelector("button");
-  btn.textContent=T("Batal","Cancel");
-  return {el:o,set:function(t,f){p.textContent=t;if(f!=null)bar.style.width=Math.round(Math.max(0,Math.min(1,f))*100)+"%"},btn:btn,close:function(){o.remove()}};
-}
-function flash(e){e.classList.remove("scf");void e.offsetWidth;e.classList.add("scf");setTimeout(function(){e.classList.remove("scf")},1600)}
-function setField(id,v){
-  var e=document.getElementById(id);if(!e)return false;
-  e.value=v;e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));flash(e);return true;
-}
-function note(msg,bad){var n=document.getElementById("scn");if(!n)return;n.textContent=msg;n.style.display="block";n.style.color=bad?"var(--bad)":""}
-function fill(r,raw){
-  var got=[],warn="";
-  if(r.total){setField("m",String(r.total));got.push(R(r.total))}
-  if(r.date){
-    setField("d",r.date);got.push(r.date.slice(8)+"/"+r.date.slice(5,7)+"/"+r.date.slice(0,4));
-    try{var q=per(pi);if(r.date<q.st||r.date>q.en)warn=T(" Tanggal ini di luar periode yang sedang dibuka, jadi transaksinya tidak tampil di daftar periode ini.",
-      " This date is outside the open period, so the transaction won't show in this period's list.")}catch(e){}
-  }
-  if(r.cat>=0){var c=document.getElementById("c");if(c&&c.querySelector('option[value="'+r.cat+'"]')){setField("c",String(r.cat))}}
-  var nm=document.getElementById("n");
-  if(r.merchant&&nm&&!nm.value.trim()){setField("n",r.merchant);got.push(r.merchant)}
-  if(!r.total&&!r.date&&!r.merchant){note(T("Struk tidak terbaca. Coba foto yang lebih terang, lurus, dan dekat, lalu scan lagi.","Couldn't read the receipt. Try a brighter, straighter, closer photo and scan again."),true);return}
-  if(!r.total)warn=T(" Total tidak terbaca, isi jumlah secara manual.",
-    " Couldn't read the total, enter the amount manually.")+warn;
-  note(T("Hasil scan: ","Scan result: ")+got.join(" · ")+". "+T("Periksa dulu sebelum menyimpan.","Please check before saving.")+warn,!r.total);
-  if(!r.total&&raw){var n=document.getElementById("scn");if(n){var d=document.createElement("details");d.style.cssText="margin-top:6px;color:var(--mu)";var sm=document.createElement("summary");sm.textContent=T("Lihat teks yang terbaca","Show text that was read");var pre=document.createElement("pre");pre.style.cssText="white-space:pre-wrap;font:11px/1.4 monospace;margin:6px 0 0;max-height:160px;overflow:auto";pre.textContent=raw;d.appendChild(sm);d.appendChild(pre);n.appendChild(d)}}
-}
-var busy=false,keep=0;
-window.scanHold=function(){return keep>0&&Date.now()-keep<600000};
-async function run(file){
-  if(busy)return;busy=true;keep=Date.now();
-  var ov=overlay(),dead=false,worker=null;
-  ov.btn.onclick=function(){keep=0;dead=true;try{worker&&worker.terminate()}catch(e){}ov.close();busy=false};
-  ov.set(T("Menyiapkan pembaca struk…","Preparing the receipt reader…"),.03);
-  try{
-    var img=await prep(file);if(dead)return;
-    await loadLib();if(dead)return;
-    worker=await Tesseract.createWorker("ind",1,{logger:function(m){
-      if(dead)return;
-      if(m.status=="recognizing text")ov.set(T("Membaca struk…","Reading the receipt…"),.25+m.progress*.75);
-      else ov.set(T("Menyiapkan pembaca struk…","Preparing the receipt reader…"),.05+(m.progress||0)*.2);
-    }});
-    if(dead)return;
-    await worker.setParameters({tessedit_pageseg_mode:"4",preserve_interword_spaces:"1"});
-    var res=await worker.recognize(img);if(dead)return;
-    var names=[];try{names=CAT().map(function(c,i){return dc(i)?null:c})}catch(e){}
-    ov.close();busy=false;dead=true;keep=0;
-    fill(parse(res.data.text,names),res.data.text);
-  }catch(e){
-    if(dead)return;
-    ov.set(/net|lib/.test(String(e&&e.message))?T("Gagal memuat pembaca struk. Periksa koneksi internet lalu coba lagi.","Couldn't load the receipt reader. Check your internet connection and try again."):T("Gagal membaca struk. Coba foto lain.","Couldn't read the receipt. Try another photo."),0);
-    ov.btn.textContent=T("Tutup","Close");
-  }finally{try{worker&&worker.terminate()}catch(e){}}
-}
-
-async function openCam(){
-  var md=navigator.mediaDevices;
-  if(!md||!md.getUserMedia){note(T("Kamera dalam aplikasi tidak didukung di perangkat ini. Pilih Galeri.","In-app camera isn't supported on this device. Choose Gallery."),true);return}
-  var o=document.createElement("div");o.className="scc";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
-  o.innerHTML='<video autoplay playsinline muted></video><div class="sct"></div><button type="button" class="scx" aria-label="x">&times;</button><button type="button" class="scs"><i></i></button>';
-  o.querySelector(".sct").textContent=T("Arahkan ke struk, pastikan terang dan tulisan terlihat jelas","Point at the receipt, with good light and readable text");
-  o.querySelector(".scx").setAttribute("aria-label",T("Tutup","Close"));o.querySelector(".scs").setAttribute("aria-label",T("Ambil foto","Take photo"));
-  document.body.appendChild(o);
-  var v=o.querySelector("video"),stream=null,done=false;
-  function close(){done=true;document.removeEventListener("visibilitychange",vis);try{stream&&stream.getTracks().forEach(function(t){t.stop()})}catch(e){}o.remove()}
-  function vis(){if(document.visibilityState=="hidden")close()}
-  document.addEventListener("visibilitychange",vis);
-  o.querySelector(".scx").onclick=close;
-  try{
-    try{stream=await md.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:2560},height:{ideal:1920}},audio:false})}
-    catch(e1){if(e1&&e1.name=="NotAllowedError")throw e1;stream=await md.getUserMedia({video:true,audio:false})}
-    if(done){stream.getTracks().forEach(function(t){t.stop()});return}
-    v.srcObject=stream;try{await v.play()}catch(e){}
-  }catch(e){
-    close();
-    note(T("Kamera tidak bisa dibuka. Izinkan akses kamera untuk aplikasi ini, atau pilih Galeri.","Couldn't open the camera. Allow camera access for this app, or choose Gallery."),true);return;
-  }
-  o.querySelector(".scs").onclick=function(){
-    var w=v.videoWidth,h=v.videoHeight;if(!w||!h)return;
-    var c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(v,0,0,w,h);
-    c.toBlob(function(b){close();if(b)run(b)},"image/jpeg",.92);
-  };
-}
-window.scanStruk=function(){
-  if(busy)return;
-  var o=document.createElement("div");o.className="ov";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
-  o.innerHTML='<div class="dlg"><p></p><div class="r"><button type="button"></button><button type="button"></button></div><div class="r"><button type="button"></button></div></div>';
-  var p=o.querySelector("p"),b=o.querySelectorAll("button");
-  p.textContent=T("Scan struk dari mana?","Scan the receipt from where?");
-  b[0].textContent=T("Kamera","Camera");b[1].textContent=T("Galeri","Gallery");b[2].textContent=T("Batal","Cancel");
-  var x=function(){o.remove()};
-  b[0].onclick=function(){x();openCam()};
-  b[1].onclick=function(){x();keep=Date.now();fileInput(false).click()};
-  b[2].onclick=x;o.onclick=function(e){if(e.target==o)x()};
-  document.body.appendChild(o);
-};
-window.__scanParse=parse;
-if(typeof module!=="undefined")module.exports={parse:parse,nums:nums,findDate:findDate};
-})();
-</script>
 </body>
 </html>
