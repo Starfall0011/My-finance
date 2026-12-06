@@ -1560,7 +1560,7 @@ function setPD(i,w,v){const p=PR(i);if(!v){draw();return}const st=w=="st"?v:p.st
 function draw(){genRc();if(S.dp.includes(pi)){const v=VP();if(v.length)pi=v[v.length-1]}nav();const ap=document.getElementById("app"),an=ANIM,nv=document.getElementById("nav");if(nv.parentNode!==ap.parentNode)ap.parentNode.insertBefore(nv,ap);ap.className=an?"in":"";ap.dataset.tab=tab;ANIM=0;ap.innerHTML=(tab>=3?"":pbar())+[ring,tr,incm,aset,bud,goals][tab]();nv.classList.toggle("hid",tab!=0);const ts=ap.querySelector("[data-ts]"),sx=ap.querySelector("#stx");if(ts)ts.parentNode.insertBefore(nv,sx||ts);if(tab==0&&ts){const pb=ap.firstElementChild;if(pb&&pb!==nv&&pb.querySelector("select"))ts.parentNode.insertBefore(pb,ts)}if(S.lang=="en"){i18n(document.getElementById("nav"));i18n(ap)}applyLang();if(tab==3){buildStitch();if(an)requestAnimationFrame(()=>requestAnimationFrame(layoutCards));else layoutCards()}budToast();try{fxAfter(an)}catch(e){}}
 const TT=document.getElementById("ttl"),T0="Keuangan Saya";applySkin();applyLang();
 if(!S.z2){Object.keys(S.as).map(Number).sort((a,b)=>a-b).forEach(i=>{const old=S.as[i];delete S.as[i];const b=ast(i).ak;S.as[i]=old.map((v,k)=>(v||0)-(b[k]||0))});S.z2=1;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-const goHome=()=>{if(tab!=0){tab=0;ANIM=1;draw()}};
+const goHome=()=>{if(window.scanHold&&window.scanHold())return;if(tab!=0){tab=0;ANIM=1;draw()}};
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible")goHome()});
 window.addEventListener("pageshow",e=>{if(e.persisted)goHome()});
 try{localStorage.removeItem("keuangan-auth-v1");localStorage.removeItem("keuangan-auth-f");sessionStorage.removeItem("keuangan-sess-v1")}catch(e){}
@@ -1744,7 +1744,7 @@ function verify(next){const P=rd();if(!P)return;show({title:L("Masukkan PIN saat
 window.pinSet=function(o,x){const b=o.querySelector(".pnx");if(!b)return;const P=rd();b.innerHTML="";
 const add=(t,f)=>{const e=document.createElement("button");e.className="so";e.textContent=t;e.onclick=()=>{x();f()};b.appendChild(e)};
 if(P){add(L("Ubah PIN","Change PIN"),()=>verify(Q=>setNew(Q.n)))}else{b.style.display="none";const k=b.previousElementSibling;if(k)k.style.display="none"}};
-let hat=0;document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="hidden")hat=Date.now();else if(rd()&&hat&&Date.now()-hat>30000&&!(lk&&lk.classList.contains("on")))unlock()});
+let hat=0;document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="hidden")hat=Date.now();else if(rd()&&hat&&Date.now()-hat>30000&&!(window.scanHold&&window.scanHold())&&!(lk&&lk.classList.contains("on")))unlock()});
 document.addEventListener("keydown",e=>{if(!lk||!lk.classList.contains("on"))return;if(/^\d$/.test(e.key))key(e.key);else if(e.key=="Backspace")key("\u232b")});
 var ses=false;try{ses=sessionStorage.getItem("kv_unl")==="1"}catch(e){}
 if(!rd())setNew(6,true);else if(!ses)unlock();else document.documentElement.classList.remove("lk");
@@ -2730,7 +2730,8 @@ function fileInput(cam){
   if(fi&&fi.isConnected)return fi;
   fi=fis[k]=document.createElement("input");fi.type="file";fi.accept="image/*";if(cam)fi.setAttribute("capture","environment");
   fi.style.cssText="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0";
-  fi.addEventListener("change",function(){var f=fi.files&&fi.files[0];fi.value="";if(f)run(f)});
+  fi.addEventListener("change",function(){var f=fi.files&&fi.files[0];fi.value="";if(f)run(f);else keep=0});
+  fi.addEventListener("cancel",function(){keep=0});
   document.body.appendChild(fi);return fi;
 }
 function overlay(){
@@ -2763,11 +2764,12 @@ function fill(r){
     " Couldn't read the total, enter the amount manually.")+warn;
   note(T("Hasil scan: ","Scan result: ")+got.join(" · ")+". "+T("Periksa dulu sebelum menyimpan.","Please check before saving.")+warn,!r.total);
 }
-var busy=false;
+var busy=false,keep=0;
+window.scanHold=function(){return keep>0&&Date.now()-keep<600000};
 async function run(file){
-  if(busy)return;busy=true;
+  if(busy)return;busy=true;keep=Date.now();
   var ov=overlay(),dead=false,worker=null;
-  ov.btn.onclick=function(){dead=true;try{worker&&worker.terminate()}catch(e){}ov.close();busy=false};
+  ov.btn.onclick=function(){keep=0;dead=true;try{worker&&worker.terminate()}catch(e){}ov.close();busy=false};
   ov.set(T("Menyiapkan pembaca struk…","Preparing the receipt reader…"),.03);
   try{
     var img=await prep(file);if(dead)return;
@@ -2781,7 +2783,7 @@ async function run(file){
     await worker.setParameters({tessedit_pageseg_mode:"4",preserve_interword_spaces:"1"});
     var res=await worker.recognize(img);if(dead)return;
     var names=[];try{names=CAT().map(function(c,i){return dc(i)?null:c})}catch(e){}
-    ov.close();busy=false;dead=true;
+    ov.close();busy=false;dead=true;keep=0;
     fill(parse(res.data.text,names));
   }catch(e){
     if(dead)return;
@@ -2797,8 +2799,8 @@ window.scanStruk=function(){
   p.textContent=T("Scan struk dari mana?","Scan the receipt from where?");
   b[0].textContent=T("Kamera","Camera");b[1].textContent=T("Galeri","Gallery");b[2].textContent=T("Batal","Cancel");
   var x=function(){o.remove()};
-  b[0].onclick=function(){x();fileInput(true).click()};
-  b[1].onclick=function(){x();fileInput(false).click()};
+  b[0].onclick=function(){x();keep=Date.now();fileInput(true).click()};
+  b[1].onclick=function(){x();keep=Date.now();fileInput(false).click()};
   b[2].onclick=x;o.onclick=function(e){if(e.target==o)x()};
   document.body.appendChild(o);
 };
