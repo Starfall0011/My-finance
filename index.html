@@ -1460,7 +1460,7 @@ h+=`<div class="card"><b>Semua periode</b><div class="sc" style="margin-top:8px"
 return h}
 function tr(){
 const q=per(pi),o=S.tx.filter(t=>t.d>=q.st&&t.d<=q.en).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id);
-let h=`<div class="card"><b>Tambah transaksi</b><button type="button" class="btn" onclick="scanStruk()" style="background:var(--card);color:var(--tx);border:1px solid var(--ln);display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 0;box-shadow:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>Scan struk</button><div class="note" id="scn" style="display:none"></div><div class="f" style="margin-top:8px"><input id="d" type="date" value="${(()=>{const t=new Date().toISOString().slice(0,10);return (t<q.st||t>q.en)?q.st:t})()}"><select id="c">${CAT().map((c,i)=>dc(i)?"":`<option value="${i}">${c}</option>`).join("")}</select>
+let h=`<div class="card"><b>Tambah transaksi</b><button type="button" class="btn" onclick="scanStruk()" style="background:var(--card);color:var(--tx);border:1px solid var(--ln);display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 0;box-shadow:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>Scan struk</button><div class="note" id="scn" style="display:none"></div><div class="f" style="margin-top:8px"><input id="d" type="date" value="${(()=>{const t=today();return (t<q.st||t>q.en)?q.st:t})()}"><select id="c">${CAT().map((c,i)=>dc(i)?"":`<option value="${i}">${c}</option>`).join("")}</select>
 <input id="m" type="text" inputmode="numeric" placeholder="Jumlah (Rp)" oninput="fmt(this)"><select id="s">${AT().map((a,k)=>S.da.includes(k)?"":`<option value="${E(a)}">${E(aname(a))}</option>`).join("")}</select></div>
 <input id="n" placeholder="Keterangan" style="margin-top:8px"><button class="btn" onclick="add()">Simpan</button></div>
 <div class="card"><b>Periode ${q.n} (${o.length})</b><div class='note' style='margin:4px 0'>Ubah tanggal periode di bagian atas.</div><div class="f" style="margin:8px 0 4px"><input id="fq" type="search" placeholder="Cari transaksi" oninput="flt()"><select id="fc" onchange="flt()"><option value="">Semua kategori</option>${CAT().map((c,i)=>dc(i)?"":`<option value="${i}">${c}</option>`).join("")}</select></div><div class="note" id="fcnt" style="margin:0 0 4px"></div>`;
@@ -2631,7 +2631,15 @@ var NOT_TOTAL=/sub\s*-?\s*total|total\s*(item|itm|qty|barang|diskon|disc|hemat|p
 var TIER1=/grand\s*-?\s*total|total\s*(bayar|pembayaran|tagihan|belanja|akhir|harga|dibayar|transaksi)|jumlah\s*(bayar|tagihan|total|akhir)|amount\s*due|total\s*due|net\s*total|total\s*amount|total\s*payment/i;
 var TIER2=/\b(total|jumlah|tagihan|amount|ttl)\b/i;
 
+function rpAmounts(lines){
+  var out=[],re=/\b[Rr][pPdD]\.?\s*(\d[\d.,]*\d|\d)/g,m,c;
+  lines.forEach(function(l){re.lastIndex=0;while((m=re.exec(l))){var v=toInt(m[1]);if(v>=500&&v<=999999999)out.push(v)}});
+  if(!out.length)return 0;
+  var cnt={};out.forEach(function(v){cnt[v]=(cnt[v]||0)+1});
+  return out.sort(function(a,b){return cnt[b]-cnt[a]||b-a})[0];
+}
 function findTotal(lines){
+  lines=lines.map(function(l){return l.replace(/(\d)\s+([.,])\s*(\d{3})(?!\d)/g,"$1$2$3").replace(/(\d)([.,])\s+(\d{3})(?!\d)/g,"$1$2$3")});
   function val(i){var a=nums(lines[i]);if(a.length)return a[a.length-1];
     if(i+1<lines.length&&!TIER1.test(lines[i+1])&&!TIER2.test(lines[i+1])){a=nums(lines[i+1]);if(a.length)return a[a.length-1]}return 0}
   var t1=0,t2=0,i,v;
@@ -2641,6 +2649,7 @@ function findTotal(lines){
     else if(TIER2.test(L)&&!NOT_TOTAL.test(L)){v=val(i);if(v>=500)t2=v}
   }
   if(t1)return t1;if(t2)return t2;
+  var rp=rpAmounts(lines);if(rp)return rp;
   /* cadangan: angka terbesar yang bukan tunai/kembalian/nomor */
   var best=0;
   lines.forEach(function(l){
@@ -2667,7 +2676,7 @@ function findDate(text){
   return "";
 }
 function findMerchant(lines){
-  var skip=/^(?:struk|nota|invoice|receipt|kasir|cashier|npwp|telp|tel|hp|wa|jl|jalan|www|http|terima|selamat|no|tgl|tanggal|date|pt|cv)\b/i;
+  var skip=/^(?:struk|nota|invoice|receipt|kasir|cashier|npwp|telp|tel|hp|wa|jl|jalan|www|http|terima|selamat|no|tgl|tanggal|date|pt|cv|rincian|detail|bukti|berhasil|sukses|transaksi|transfer|pembayaran|payment|success|e-?receipt|total|jumlah|dari|ke|kepada|waktu|metode|product|produk|username|from|to|time|method)\b/i;
   for(var i=0;i<Math.min(lines.length,8);i++){
     var l=lines[i].replace(/[^A-Za-z0-9 &.'\-]/g," ").replace(/(^|\s)[\d.\-]+(?=\s|$)/g," ").replace(/\s+/g," ").trim();
     var letters=(l.match(/[A-Za-z]/g)||[]).length;
@@ -2748,7 +2757,7 @@ function setField(id,v){
   e.value=v;e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));flash(e);return true;
 }
 function note(msg,bad){var n=document.getElementById("scn");if(!n)return;n.textContent=msg;n.style.display="block";n.style.color=bad?"var(--bad)":""}
-function fill(r){
+function fill(r,raw){
   var got=[],warn="";
   if(r.total){setField("m",String(r.total));got.push(R(r.total))}
   if(r.date){
@@ -2763,6 +2772,7 @@ function fill(r){
   if(!r.total)warn=T(" Total tidak terbaca, isi jumlah secara manual.",
     " Couldn't read the total, enter the amount manually.")+warn;
   note(T("Hasil scan: ","Scan result: ")+got.join(" · ")+". "+T("Periksa dulu sebelum menyimpan.","Please check before saving.")+warn,!r.total);
+  if(!r.total&&raw){var n=document.getElementById("scn");if(n){var d=document.createElement("details");d.style.cssText="margin-top:6px;color:var(--mu)";var sm=document.createElement("summary");sm.textContent=T("Lihat teks yang terbaca","Show text that was read");var pre=document.createElement("pre");pre.style.cssText="white-space:pre-wrap;font:11px/1.4 monospace;margin:6px 0 0;max-height:160px;overflow:auto";pre.textContent=raw;d.appendChild(sm);d.appendChild(pre);n.appendChild(d)}}
 }
 var busy=false,keep=0;
 window.scanHold=function(){return keep>0&&Date.now()-keep<600000};
@@ -2784,7 +2794,7 @@ async function run(file){
     var res=await worker.recognize(img);if(dead)return;
     var names=[];try{names=CAT().map(function(c,i){return dc(i)?null:c})}catch(e){}
     ov.close();busy=false;dead=true;keep=0;
-    fill(parse(res.data.text,names));
+    fill(parse(res.data.text,names),res.data.text);
   }catch(e){
     if(dead)return;
     ov.set(/net|lib/.test(String(e&&e.message))?T("Gagal memuat pembaca struk. Periksa koneksi internet lalu coba lagi.","Couldn't load the receipt reader. Check your internet connection and try again."):T("Gagal membaca struk. Coba foto lain.","Couldn't read the receipt. Try another photo."),0);
