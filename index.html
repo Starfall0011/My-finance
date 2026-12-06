@@ -2598,7 +2598,7 @@ setTimeout(function(){if(lost>0)floatXp("-"+fmt(lost)+" XP",1);renderLv()},900);
 setTimeout(function(){if(!st&&!mood)say(lost>0?rnd(MISS).replace("{n}",gd).replace("{x}",fmt(lost)):(isEn()?"Skipped "+gd+" day(s). Lucky your XP is at the floor \ud83d\ude0f":"Bolos "+gd+" hari. Untung XP-mu sudah mentok \ud83d\ude0f"),4200)},5800)}
 xp.s=(xp.d==dayStr(1))?(xp.s||0)+1:1;xp.d=td;var bn=50+Math.min(xp.s,7)*20+(xp.s%7==0?200:0);if(gain(bn))setTimeout(levelUp,9800);if(xp.s>1)setTimeout(function(){if(!st&&!mood)say(rnd(STK).replace("{n}",xp.s),3800)},5800)}if(!z())say(isEn()?"Oh, you're here. Any money left in that wallet? \ud83d\ude0f":"Oh, kamu datang. Dompetnya masih ada isinya? \ud83d\ude0f",3600)},1800);
 })();</script>
-<style id="scancss">.scb{height:6px;border-radius:3px;background:var(--trk,rgba(128,128,128,.25));margin:0 0 16px;overflow:hidden}.scb i{display:block;height:100%;width:0;background:var(--ac);border-radius:3px;transition:width .25s}@keyframes scf{0%{box-shadow:0 0 0 3px var(--ac)}100%{box-shadow:0 0 0 0 transparent}}.scf{animation:scf 1.5s ease-out}</style>
+<style id="scancss">.scb{height:6px;border-radius:3px;background:var(--trk,rgba(128,128,128,.25));margin:0 0 16px;overflow:hidden}.scb i{display:block;height:100%;width:0;background:var(--ac);border-radius:3px;transition:width .25s}@keyframes scf{0%{box-shadow:0 0 0 3px var(--ac)}100%{box-shadow:0 0 0 0 transparent}}.scf{animation:scf 1.5s ease-out}.scc{position:fixed;inset:0;z-index:9999;background:#000;overflow:hidden}.scc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.scc .sct{position:absolute;left:16px;right:16px;top:calc(env(safe-area-inset-top,0px) + 64px);text-align:center;color:#fff;font:500 14px/1.35 system-ui,sans-serif;text-shadow:0 1px 4px rgba(0,0,0,.7)}.scc .scx{position:absolute;left:14px;top:calc(env(safe-area-inset-top,0px) + 12px);width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:28px;line-height:1;cursor:pointer}.scc .scs{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);transform:translateX(-50%);width:72px;height:72px;border-radius:50%;border:4px solid #fff;background:none;padding:0;cursor:pointer}.scc .scs i{display:block;width:100%;height:100%;border-radius:50%;background:#fff;transition:transform .12s}.scc .scs:active i{transform:scale(.85)}</style>
 <script id="scanjs">(function(){
 var CDN="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
 var MON={jan:1,feb:2,mar:3,apr:4,mei:5,may:5,jun:6,jul:7,agu:8,agt:8,aug:8,sep:9,okt:10,oct:10,nov:11,des:12,dec:12};
@@ -2791,6 +2791,35 @@ async function run(file){
     ov.btn.textContent=T("Tutup","Close");
   }finally{try{worker&&worker.terminate()}catch(e){}}
 }
+
+async function openCam(){
+  var md=navigator.mediaDevices;
+  if(!md||!md.getUserMedia){note(T("Kamera dalam aplikasi tidak didukung di perangkat ini. Pilih Galeri.","In-app camera isn't supported on this device. Choose Gallery."),true);return}
+  var o=document.createElement("div");o.className="scc";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
+  o.innerHTML='<video autoplay playsinline muted></video><div class="sct"></div><button type="button" class="scx" aria-label="x">&times;</button><button type="button" class="scs"><i></i></button>';
+  o.querySelector(".sct").textContent=T("Arahkan ke struk, pastikan terang dan tulisan terlihat jelas","Point at the receipt, with good light and readable text");
+  o.querySelector(".scx").setAttribute("aria-label",T("Tutup","Close"));o.querySelector(".scs").setAttribute("aria-label",T("Ambil foto","Take photo"));
+  document.body.appendChild(o);
+  var v=o.querySelector("video"),stream=null,done=false;
+  function close(){done=true;document.removeEventListener("visibilitychange",vis);try{stream&&stream.getTracks().forEach(function(t){t.stop()})}catch(e){}o.remove()}
+  function vis(){if(document.visibilityState=="hidden")close()}
+  document.addEventListener("visibilitychange",vis);
+  o.querySelector(".scx").onclick=close;
+  try{
+    try{stream=await md.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:2560},height:{ideal:1920}},audio:false})}
+    catch(e1){if(e1&&e1.name=="NotAllowedError")throw e1;stream=await md.getUserMedia({video:true,audio:false})}
+    if(done){stream.getTracks().forEach(function(t){t.stop()});return}
+    v.srcObject=stream;try{await v.play()}catch(e){}
+  }catch(e){
+    close();
+    note(T("Kamera tidak bisa dibuka. Izinkan akses kamera untuk aplikasi ini, atau pilih Galeri.","Couldn't open the camera. Allow camera access for this app, or choose Gallery."),true);return;
+  }
+  o.querySelector(".scs").onclick=function(){
+    var w=v.videoWidth,h=v.videoHeight;if(!w||!h)return;
+    var c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(v,0,0,w,h);
+    c.toBlob(function(b){close();if(b)run(b)},"image/jpeg",.92);
+  };
+}
 window.scanStruk=function(){
   if(busy)return;
   var o=document.createElement("div");o.className="ov";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
@@ -2799,7 +2828,7 @@ window.scanStruk=function(){
   p.textContent=T("Scan struk dari mana?","Scan the receipt from where?");
   b[0].textContent=T("Kamera","Camera");b[1].textContent=T("Galeri","Gallery");b[2].textContent=T("Batal","Cancel");
   var x=function(){o.remove()};
-  b[0].onclick=function(){x();keep=Date.now();fileInput(true).click()};
+  b[0].onclick=function(){x();openCam()};
   b[1].onclick=function(){x();keep=Date.now();fileInput(false).click()};
   b[2].onclick=x;o.onclick=function(e){if(e.target==o)x()};
   document.body.appendChild(o);
