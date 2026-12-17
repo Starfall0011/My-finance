@@ -692,6 +692,10 @@ input:focus,select:focus{box-shadow:0 0 0 3px rgba(8,15,41,.28);transition:box-s
 :root[data-mode="light"] #kbd{background:rgba(250,251,254,.97);-webkit-backdrop-filter:none;backdrop-filter:none}
 :root[data-mode="light"] #kbd.kfull{background:#fff}
 :root[data-mode="light"] .dlg.dpd{background:#fff!important;border:1px solid rgba(8,15,41,.12)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 20px 50px rgba(8,15,41,.3)!important}
+/* Transparan polos, tanpa efek kaca. */
+html:root *,html:root *::before,html:root *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html:root .ov{background:rgba(8,15,41,.25)!important;animation-fill-mode:backwards!important}
+html:root .ov .dlg.dlg,html:root #wpk .wps.wps{background:rgba(255,255,255,.8)!important;border:1px solid rgba(8,15,41,.12)!important;box-shadow:none!important}
 /* Teks jendela melayang diperkecil. Pemotong foto (.crd) dikecualikan agar geserannya tetap akurat. */
 .ov .dlg:not(.crd):not(.dpd)>*{zoom:.88}
 /* Kalender: tanggal selalu bulat, tanpa zoom. */
@@ -702,9 +706,96 @@ input:focus,select:focus{box-shadow:0 0 0 3px rgba(8,15,41,.28);transition:box-s
 html #wpk .wpi{font-size:17px}
 html #wpk .wph button{font-size:14px}
 html #wpk .wpt{font-size:13px}
-/* Menu melayang di sisi layar: kaca transparan. */
-html:root #fm .fmp::before,html:root #fm .fmh::before{display:block}
-html:root #fm .fmp>svg,html:root #fm .fmh svg{fill:rgba(255,255,255,.24);stroke:rgba(8,15,41,.22);stroke-width:1.2;filter:drop-shadow(0 6px 16px rgba(8,15,41,.22))}
+/* Menu melayang di sisi layar. */
+html:root #fm .fmp::before,html:root #fm .fmh::before{display:none}
+html:root #fm .fmp>svg,html:root #fm .fmh svg{fill:rgba(255,255,255,.7);stroke:rgba(8,15,41,.18);stroke-width:1;filter:none}
+/* Menu melayang: animasi stretch (melar lalu membal). */
+html:root #fm .fmp{transform:scale(0,.55);transform-origin:0 50%;transition:transform .26s cubic-bezier(.5,0,.75,0),visibility 0s .26s}
+html:root #fm.r .fmp{transform:scale(0,.55);transform-origin:100% 50%}
+html:root #fm.on .fmp{transform:none;transition:visibility 0s;animation:fmStretch .6s ease-out both}
+@keyframes fmStretch{0%{transform:scale(0,.55)}40%{transform:scale(1.35,.93)}60%{transform:scale(.86,1.04)}80%{transform:scale(1.08,.99)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){html:root #fm .fmp,html:root #fm.on .fmp{animation:none;transition:none}}
+/* Menu melayang hitam; ikon putih agar terlihat, tulisan di luar panel hitam. */
+html:root #fm .fmp>svg,html:root #fm .fmh svg{fill:rgba(0,0,0,.88);stroke:rgba(255,255,255,.35)}
+html:root #fm .fmp .fmi{color:#fff}
+html:root #fm .fmp .fmi::before{background:#fff}
+html:root #fm .fmp .fmi span{color:#000;font-size:11px;text-shadow:0 0 3px #fff,0 0 8px #fff}
+/* Menu melayang tanpa bayangan apa pun. */
+html:root #fm,html:root #fm *,html:root #fm *::before,html:root #fm *::after{filter:none!important;box-shadow:none!important;text-shadow:none!important}
+html:root #fm.on .fmh{opacity:0!important;visibility:hidden;transition:none!important}
+/* Gerakan lebih halus. */
+button,select,label,[onclick],[role="button"]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* gagang menu dan area geraknya tetap memakai touch-action sendiri */
+html:root #fm .fmh,html:root #fm .fmp{touch-action:none}
+html:root #fm .fmh svg,html:root #fm .fmh::before{animation-name:none!important}
+html:root #fm .fmp{will-change:transform}
+html:root #fm.on .fmp{animation:fmStretch .5s cubic-bezier(.33,0,.2,1) both}
+@keyframes fmStretch{0%{transform:scale(0,.7)}55%{transform:scale(1.12,.98)}78%{transform:scale(.96,1.01)}100%{transform:none}}
+html:root .ov .dlg{animation:dlgHalus .28s cubic-bezier(.22,1,.36,1) both}
+@keyframes dlgHalus{from{opacity:0;transform:translate3d(0,12px,0) scale(.97)}to{opacity:1;transform:none}}
+.ov .dlg,#wpk .wps{-webkit-overflow-scrolling:touch}
+@media (prefers-reduced-motion:reduce){html:root #fm.on .fmp,html:root .ov .dlg{animation:none}}
+html body #kbd#kbd.trx.dua{overflow-y:auto;touch-action:pan-y}
+html body #kbd#kbd.trx.dua .kdsp{min-height:96px;padding-top:48px;padding-bottom:26px}
+/* Tampilan transaksi baru */
+html body #kbd#kbd.trx .kdsp{background:linear-gradient(160deg,#16224d,#080f29 70%)}
+html body #kbd#kbd.trx .trxp{gap:10px;padding:18px 16px 8px}
+html body #kbd#kbd.trx .trxp>*{border:1.5px solid transparent;background-color:#f1f3f9;border-radius:16px;font-weight:600;padding-left:14px;padding-right:14px}
+html body #kbd#kbd.trx .trxp>:focus{border-color:#080f29;background-color:#fff;outline:0}
+html body #kbd#kbd.trx .kn .kk:not(.op){background:#f7f8fc!important}
+html body #kbd#kbd.trx .kn .kk.op{border-radius:21px}
+html body #kbd#kbd.trx .kn .kk.dn{transform:scale(.95);background:#e2e6f2!important}
+html body #kbd#kbd.trx .swp{border-radius:27px}
+html body #kbd#kbd.trx .swp .sk{border-radius:22px}
+/* Transaksi tambahan digeser ke samping */
+html body #kbd#kbd.trx .trxp>.trsl{grid-column:1/-1;display:flex;align-items:flex-start;gap:12px;height:auto;padding:0;border:0;border-radius:0;background:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+html body #kbd#kbd.trx .trsl::-webkit-scrollbar{display:none}
+html body #kbd#kbd.trx .trs{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;scroll-snap-align:start;scroll-snap-stop:always}
+html body #kbd#kbd.trx .trs>*{min-width:0;width:100%;height:48px;margin:0;box-sizing:border-box;border:1.5px solid transparent;border-radius:16px;background-color:#f1f3f9;color:#080f29;font-size:15px;font-weight:600;padding:0 14px}
+html body #kbd#kbd.trx .trs>[data-p="n"]{grid-column:1/-1}
+html body #kbd#kbd.trx .trs>.trh{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;height:28px;padding:0 4px;background:none;border:0}
+html body #kbd#kbd.trx .trh button{border:0;background:none;color:#d92d4a;font:600 13px system-ui,sans-serif}
+html body #kbd#kbd.trx .trs>[data-p="m2"]{grid-column:1/-1;height:54px;text-align:center;font-size:22px;font-weight:800}
+html body #kbd#kbd.trx.e2 .trs>[data-p="m2"]{border-color:#080f29;background-color:#fff}
+html body #kbd#kbd.trx .trxp>.trbar{grid-column:1/-1;display:flex;align-items:center;gap:10px;height:auto;padding:0;border:0;background:none}
+html body #kbd#kbd.trx .trbar .tr2{flex:1;height:42px;border:0;border-radius:21px;background:#e6eaf6;color:#080f29;font:700 14px system-ui,sans-serif}
+html body #kbd#kbd.trx .trnum{color:#6b7592;font:600 12px system-ui,sans-serif;white-space:nowrap}
+html body #kbd#kbd.trx.e2 .kdsp::before{content:"Jumlah ke-" attr(data-ke) ""!important}
+html body #kbd#kbd.trx .trxp{flex:none}
+html body #kbd#kbd.trx .trs>select{grid-column:auto!important}
+html body #kbd#kbd.trx.dua .kdsp{min-height:88px;padding:52px 20px 24px}
+html body #kbd#kbd.trx.dua .trxp{gap:8px;padding-top:12px}
+html body #kbd#kbd.trx.dua .trxp>input,html body #kbd#kbd.trx.dua .trxp>select,html body #kbd#kbd.trx.dua .trs>input,html body #kbd#kbd.trx.dua .trs>select{height:40px}
+html body #kbd#kbd.trx.dua .trs{gap:8px}
+html body #kbd#kbd.trx.dua .kn .kk{height:clamp(34px,4.8vh,46px);font-size:22px}
+html body #kbd#kbd.trx.dua .trbar .tr2{height:36px}
+html body #kbd#kbd.trx .trxp>.trsl{overflow-x:hidden;touch-action:none}
+html body #kbd#kbd.trx .trs>[data-p="m1"]{display:none;grid-column:1/-1;text-align:center;font-size:22px;font-weight:800}
+html body #kbd#kbd.trx.dua .trs>[data-p="m1"]{display:block}
+html body #kbd#kbd.trx.dua:not(.e2) .trs>[data-p="m1"]{border-color:#080f29;background-color:#fff}
+html body #kbd#kbd.trx .trbar .trgo{display:none;flex:none;width:36px;height:36px;border:0;border-radius:18px;background:#e6eaf6;color:#080f29;font:700 22px/1 system-ui,sans-serif}
+html body #kbd#kbd.trx.dua .trbar .trgo{display:block}
+html body #kbd#kbd.trx .trbar .trgo:disabled{opacity:.3}
+html body #kbd#kbd.trx:not(.dua) .trnum{display:none}
+html body #kbd#kbd.trx .trs>[data-p="m1"],html body #kbd#kbd.trx.dua .trs>[data-p="m1"],html body #kbd#kbd.trx .trs>[data-p="m2"]{display:none}
+html body #kbd#kbd.trx.dua:not(.e2) .kdsp::before{content:"Jumlah ke-1"!important}
+.blov .blm{max-height:36vh;overflow-y:auto}
+.blov .blq{gap:12px}
+/* Kartu dompet bergaya kartu debit, motif kawung. */
+html body .wstage .wc::before{display:block;opacity:1;background:radial-gradient(circle at 0 0,#0000 17px,rgba(255,255,255,.13) 18px 19px,#0000 20px) 0 0/28px 28px,radial-gradient(circle at 100% 100%,#0000 17px,rgba(255,255,255,.13) 18px 19px,#0000 20px) 0 0/28px 28px;-webkit-mask:linear-gradient(105deg,#0000 30%,#000);mask:linear-gradient(105deg,#0000 30%,#000)}
+html body .wstage .wc::after{content:"••••  ••••  ••••  ••••";height:18px;width:auto;bottom:auto;background:none;border:0;opacity:1;transform:none;box-shadow:none;position:absolute;left:104px;right:12px;top:62px;font:600 15px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:0;white-space:nowrap;overflow:hidden;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.35);pointer-events:none}
+html body .wstage .wc .wcc{display:block!important;left:72px;right:auto;top:64px;width:24px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 9q2 3 0 6M10 6.500q4 5.500 0 11M15 4q6 8 0 16'/%3E%3C/svg%3E") center/contain no-repeat}
+html body .wstage .wc .wcc i{display:none}
+html body .wstage .wc .wl1{display:block!important;left:104px;top:86px;width:auto;height:auto;background:none}
+html body .wstage .wc .wl1::after{content:"DEBIT";font:800 italic 13px/1 system-ui,sans-serif;letter-spacing:2px;color:#fff;opacity:.9}
+/* Kaca ringan, hanya di jendela yang diam (bukan di area gulir halaman). */
+html:root .ov .dlg.dlg,html:root #wpk .wps.wps{background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,255,255,.6))!important;-webkit-backdrop-filter:blur(10px) saturate(1.5)!important;backdrop-filter:blur(10px) saturate(1.5)!important;border:1px solid rgba(255,255,255,.75)!important;box-shadow:inset 0 1px 0 #fff!important}
+/* Notifikasi: hanya daftar yang digulir, tombol selalu terlihat. */
+html body .ov .dlg.ntf{display:flex;flex-direction:column;overflow:hidden!important;max-height:86vh;max-height:86dvh}
+html body .ov .dlg.ntf>*{flex:none}
+html body .ov .dlg.ntf>.nlb{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+html body #kbd#kbd.trx .trxp>.trscan{border:1.5px dashed #9aa3b8;background:#fff;color:#080f29;font:700 13px system-ui,sans-serif;padding:0 6px;white-space:nowrap}
+html body #kbd#kbd.trx .trxp>.trscan{display:flex;align-items:center;justify-content:center;gap:7px}
 </style>
 <style id="wpkcss">
 #wpk{position:fixed;inset:0;z-index:100600;display:flex;align-items:flex-end;justify-content:center}
@@ -1377,7 +1468,7 @@ function nlSave(){try{localStorage.setItem(NLK,JSON.stringify({l:NL,s:NLS}))}cat
 function nlAdd(k,title,desc){NL.unshift({t:Date.now(),k,title,desc:desc||""});if(NL.length>50)NL.length=50;nlSave();nlBadge()}
 function nlBadge(){const b=document.getElementById("bell");if(!b)return;const n=NL.filter(x=>x.t>NLS).length,d=b.querySelector("i"),l=S.lang=="en"?"Notifications":"Notifikasi";b.setAttribute("aria-label",l);b.setAttribute("title",l);if(d){d.textContent=n>9?"9+":String(n);d.style.display=n?"flex":"none"}}
 function openNotif(){const en=S.lang=="en",o=document.createElement("div");o.className="ov";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
-o.innerHTML='<div class="dlg lq"><p></p><div class="nlb" style="margin-bottom:12px"></div><div class="r"><button class="ncl d"></button><button class="nc"></button></div></div>';
+o.innerHTML='<div class="dlg lq ntf"><p></p><div class="nlb" style="margin-bottom:12px"></div><div class="r"><button class="ncl d"></button><button class="nc"></button></div></div>';
 o.querySelector("p").textContent=en?"Notifications":"Notifikasi";const box=o.querySelector(".nlb"),cl=o.querySelector(".ncl");
 if(!NL.length){const e=document.createElement("div");e.className="note";e.style.textAlign="center";e.textContent=en?"No notifications yet.":"Belum ada notifikasi.";box.appendChild(e);cl.remove()}
 NL.forEach(x=>{const nm=NI2[x.k]||NI2.i,r=document.createElement("div");r.style.cssText="display:flex;gap:10px;align-items:center;padding:10px;border-radius:14px;margin-bottom:8px;background:"+nm.bg;
@@ -1490,7 +1581,9 @@ let h=`<button type="button" class="atxb" onclick="document.getElementById('m').
 o.forEach(t=>{h+=`<div class="tx" data-bk="t" data-id="${t.id}" data-c="${t.c}" data-q="${E(((t.n||"")+" "+(CAT()[t.c]||"")+" "+aname(t.s)+" "+t.m).toLowerCase())}"><div><div>${t.n||"-"}${t.rid?" \u21bb":""}</div><small>${t.d.slice(8)}/${t.d.slice(5,7)} · <span class="dot" style="display:inline-block;vertical-align:middle;margin:0 5px 0 0;background:${catCol(t.c)}"></span>${CAT()[t.c]} · ${E(aname(t.s))}</small></div><div style="display:flex;align-items:center;gap:4px"><b>${R(t.m)}</b>${PEN("edTx("+t.id+")")}<button onclick="del(${t.id})" aria-label="Hapus">×</button></div></div>`});
 return h+`</div>`+rccard()}
 function add(){const m=U(document.getElementById("m").value);if(!m)return;
-const c=+document.getElementById("c").value,sr=document.getElementById("s").value;S.tx.push({id:++S.nid,d:document.getElementById("d").value,c,m,s:sr,n:document.getElementById("n").value});save();notif(S.lang=="en"?"Expense recorded":"Pengeluaran dicatat",R(m)+" · "+tx(CAT()[c])+" · "+aname(sr),"e");window.nekoMood&&nekoMood("sad");okFx("e",R(m),S.lang=="en"?"Expense recorded":"Pengeluaran dicatat",tx(CAT()[c])+" \u00b7 "+aname(sr));draw()}
+const c=+document.getElementById("c").value,sr=document.getElementById("s").value;S.tx.push({id:++S.nid,d:document.getElementById("d").value,c,m,s:sr,n:document.getElementById("n").value});
+let tot=m,cnt=1;(window.trxRows?trxRows():[]).forEach(x=>{S.tx.push({id:++S.nid,d:document.getElementById("d").value,c:x.c,m:x.m,s:x.s,n:x.n});tot+=x.m;cnt++});
+window.__multi=cnt>1?S.tx.slice(-cnt).map(x=>x.id):null;save();notif(S.lang=="en"?"Expense recorded":"Pengeluaran dicatat",R(tot)+" · "+(cnt>1?cnt+(S.lang=="en"?" transactions":" transaksi"):tx(CAT()[c])+" · "+aname(sr)),"e");window.nekoMood&&nekoMood("sad");okFx("e",R(tot),S.lang=="en"?"Expense recorded":"Pengeluaran dicatat",cnt>1?cnt+(S.lang=="en"?" transactions":" transaksi"):tx(CAT()[c])+" \u00b7 "+aname(sr));draw()}
 function del(id){ask("Hapus transaksi ini?",()=>{const d=S.tx.find(t=>t.id==id);if(d&&d.rid){const r=(S.rc||[]).find(x=>x.id==d.rid);if(r){if(!r.skip)r.skip=[];r.skip.push(d.ym)}}S.tx=S.tx.filter(t=>t.id!=id);save();draw()})}
 function bud(){
 const q=per(pi);let h=`<div class="card"><b>Anggaran Bulanan</b>`;
@@ -1903,7 +1996,8 @@ function ins(c){if(!el)return;if(mode=="n"){nIns(c);return}else{const m=+el.getA
 function bs(){if(!el)return;if(mode=="n"){nBs();return}else{if(!el.value)return;el.value=el.value.slice(0,-1);if(!el.value&&sh==0){sh=1;render()}}fire("input");upd()}
 function show(e){el=e;mode=e.dataset.kb;pg=0;if(mode=="n")nLoad(e);sh=(mode=="t"&&!e.value)?1:0;v0=e.value;render();kb.classList.add("on");if(bk)bk.classList.add("on")}
 function hide(){clearTimeout(rt);clearInterval(rp);if(el&&el.value!==v0){fire("change")}el=null;if(kb)kb.classList.remove("on");if(bk)bk.classList.remove("on");document.body.classList.remove("kbo")}
-function done(){const e=el;hide();if(e)e.blur()}
+function done(){const e=el;hide();if(e){e.blur();const a=document.activeElement;if(a&&a.tagName=="INPUT")a.blur()}}
+window.kbAim=function(t){if(!el||!t||mode!="n")return;const a=document.activeElement;if(a&&kb.contains(a))a.blur();el=t;v0=t.value;nLoad(t);upd();kb.classList.toggle("e2",t.dataset.p=="m2");const h=kb.querySelector(".kdsp");if(h)h.dataset.ke=t.dataset.ke||""};
 function sys(){const e=el;if(!e)return;e.dataset.sys="1";if(e.dataset.im)e.setAttribute("inputmode",e.dataset.im);else e.removeAttribute("inputmode");hide();e.blur();setTimeout(()=>e.focus(),30)}
 document.addEventListener("focusin",e=>{const t=e.target;if(!t||t.tagName!="INPUT")return;if(kb&&kb.contains(t))return;prep(t);if(!t.dataset.kb||t.dataset.sys=="1"){if(el)hide();return}if(el===t)return;if(el)hide();show(t)});
 document.addEventListener("focusout",e=>{const t=e.target;if(t!==el)return;setTimeout(()=>{if(document.activeElement!==el&&el===t&&!kb.contains(document.activeElement)&&!kb.classList.contains("trx"))hide()},80)});
@@ -1983,7 +2077,9 @@ rows=[[lang?"Goes to asset":"Masuk ke aset",t.k?aname(t.k):"-"]]}
 else{t=S.tf.find(x=>x.id==id);if(!t)return;label="Transfer";sub=t.n||"Transfer";idp="TRF";val=t.m;amt=R(t.m);col="#080f29";ic=icoSvg("swap");
 rows=[[lang?"From":"Dari",aname(t.f)],[lang?"To":"Ke",aname(t.t)]]}
 const code=idp+String(id).padStart(8,"0");
-const all=[[lang?"Transaction ID":"ID transaksi",code],[lang?"Date":"Tanggal",fdate(t.d)]].concat(rows);if(t.n&&kind!="x")all.push([lang?"Note":"Keterangan",t.n]);
+const group=mini&&kind=="t"&&window.__multi&&window.__multi.includes(id)?window.__multi.map(i=>S.tx.find(x=>x.id==i)).filter(Boolean):null;
+if(group){val=group.reduce((a,x)=>a+x.m,0);amt="-"+R(val);sub=group.length+(lang?" transactions":" transaksi");col="#080f29";ic=icoSvg("cash");rows=group.map((x,i)=>[(i+1)+". "+(x.n?x.n+" · ":"")+tx(CAT()[x.c]||"-")+" · "+aname(x.s),R(x.m)]);rows.push(["Total",R(val)])}
+const all=[[lang?"Transaction ID":"ID transaksi",code],[lang?"Date":"Tanggal",fdate(t.d)]].concat(rows);if(t.n&&kind!="x"&&!group)all.push([lang?"Note":"Keterangan",t.n]);
 let cf="";const cc=["#f43f5e","#f59e0b","#080f29","#080f29","#a855f7","#facc15"];for(let i=0;i<16;i++){const a=i/16*Math.PI*2+(i%3)*.2,d=70+((i*37)%50);cf+='<i style="--x:'+(Math.cos(a)*d).toFixed(0)+'px;--y:'+(Math.sin(a)*d-20).toFixed(0)+'px;--c:'+cc[i%6]+';--r:'+((i*53)%360)+'deg;animation-delay:'+(0.25+(i%4)*.04)+'s"></i>'}
 return '<div class="blw" style="--cc:'+col+'"><div class="blcf">'+cf+'</div><div class="blt"><div class="bli">'+ic+'</div><div class="blk"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>'+E2(label)+' '+(lang?"recorded":"tercatat")+'</div><div class="bam '+cls+'" data-v="'+val+'" data-p="'+(amt[0]=="-"||amt[0]=="+"?amt[0]:"")+'">'+E2(amt)+'</div><div class="bls">'+E2(sub)+'</div></div>'
 +'<div class="blm">'+all.map(r=>'<div class="blq"><span>'+E2(r[0])+'</span><b>'+E2(r[1])+'</b></div>').join("")+'</div>'
@@ -2119,7 +2215,7 @@ b.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&!done){e.pre
 b.addEventListener("click",()=>{if(red&&!done){done=true;close()}})}
 function bill(kind,id,opt){
 if(document.querySelector(".blov"))return;
-const h=bhtml(kind,id,false);if(!h)return;
+const h=bhtml(kind,id,!!(opt&&opt.tear));if(!h)return;
 const o=document.createElement("div");o.className="blov";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.innerHTML=h;
 const x=()=>{o.classList.add("out");setTimeout(()=>o.remove(),180)};
 o.addEventListener("click",e=>{if(e.target===o){if(!(opt&&opt.tear))x();return}const b=e.target.closest&&e.target.closest("button[data-a]");if(!b)return;const a=b.dataset.a;if(a=="s"){const q=o.querySelector(".bam"),tx=(o.querySelector(".blk").textContent.trim())+" \u00b7 "+q.textContent+" \u00b7 "+(o.querySelector(".bls").textContent);try{if(navigator.share)navigator.share({title:"Keuangan Saya",text:tx});else if(navigator.clipboard)navigator.clipboard.writeText(tx)}catch(_){}return}x();if(a=="e")setTimeout(()=>(kind=="t"?edTx:kind=="i"?edInc:edTf)(id),120);if(a=="d")setTimeout(()=>(kind=="t"?del:kind=="i"?delInc:delTf)(id),120)});
@@ -2164,7 +2260,7 @@ function open(s){
  document.body.appendChild(o);ov=o;
  m.scrollTop=sel*H;paint();
  requestAnimationFrame(function(){o.classList.add("on")})}
-document.addEventListener("touchstart",function(e){var s=selOf(e);ts=(s&&e.touches.length===1)?{s:s,x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true,capture:true});
+document.addEventListener("touchstart",function(e){var s=e.target.closest&&e.target.closest(".trsl")?null:selOf(e);ts=(s&&e.touches.length===1)?{s:s,x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true,capture:true});
 document.addEventListener("touchend",function(e){if(!ts)return;var t=e.changedTouches[0],s=ts.s,dx=Math.abs(t.clientX-ts.x),dy=Math.abs(t.clientY-ts.y);ts=null;if(dx<10&&dy<10&&usable(s)){e.preventDefault();last=Date.now();open(s)}},{passive:false,capture:true});
 document.addEventListener("mousedown",function(e){if(usable(selOf(e)))e.preventDefault()},true);
 document.addEventListener("click",function(e){var s=selOf(e);if(!usable(s))return;e.preventDefault();if(Date.now()-last>500)open(s)},true);
@@ -2175,7 +2271,7 @@ if(window.__scrfx)return;window.__scrfx=1;
 var mq=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");if(mq&&mq.matches)return;
 var raf=0;
 function clamp(v,a,b){return v<a?a:v>b?b:v}
-function run(){raf=0;
+function run(){raf=0;return;
  var y=window.scrollY||document.documentElement.scrollTop||0,vh=window.innerHeight,
   hd=document.querySelector("main>.hd"),app=document.getElementById("app");
  if(hd){var t=clamp(y/150,0,1);hd.style.opacity=t?String(+(1-t*.9).toFixed(3)):"";hd.style.translate=t?"0 "+(y*.3).toFixed(1)+"px":"";hd.style.scale=t?String(+(1-.03*t).toFixed(4)):""}
@@ -2189,8 +2285,6 @@ function run(){raf=0;
    else if(c._fx){c.style.translate="";c.style.scale="";c._fx=0}}}
 }
 function sched(){if(!raf)raf=requestAnimationFrame(run)}
-window.addEventListener("scroll",sched,{passive:true});
-window.addEventListener("resize",sched,{passive:true});
 try{var a=document.getElementById("app");if(a)new MutationObserver(sched).observe(a,{childList:true,subtree:true})}catch(e){}
 sched();
 })()</script>
@@ -2201,7 +2295,7 @@ button,[role="button"],.btn{-webkit-tap-highlight-color:transparent}
 var p=null;
 function drop(){if(p){clearTimeout(p.t);if(p.a)p.a.cancel();p=null}}
 function fire(){if(!p||p.done)return;p.done=true;clearTimeout(p.t);var el=p.el;if(!el.isConnected||!el.animate)return;
-p.a=el.animate([{scale:"1",filter:"brightness(1)"},{scale:".94",filter:"brightness(.88)",offset:.35},{scale:"1",filter:"brightness(1)"}],{duration:260,easing:"ease-out",composite:"replace"})}
+p.a=el.animate([{scale:"1"},{scale:".96",offset:.35},{scale:"1"}],{duration:260,easing:"ease-out",composite:"replace"})}
 if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
 addEventListener("pointerdown",function(e){drop();var el=e.target.closest&&e.target.closest('button,[role="button"],.btn');
 if(!el||el.disabled||el.closest(".swp,#kbd")||el.id==="rtx")return;
@@ -2395,10 +2489,12 @@ sched();
 <script id="modallockjs">(function(){
 var SEL=".ov,.blov,#wpk",locked=false,y=0,raf=0;
 function lock(){if(locked)return;locked=true;
+document.addEventListener("touchmove",onTouch,{capture:true,passive:false});document.addEventListener("wheel",onWheel,{capture:true,passive:false});
 y=window.pageYOffset||document.documentElement.scrollTop||0;
 var b=document.body.style;b.position="fixed";b.top=(-y)+"px";b.left="0";b.right="0";b.width="100%";
 document.documentElement.style.overscrollBehavior="none"}
 function unlock(){if(!locked)return;locked=false;
+document.removeEventListener("touchmove",onTouch,{capture:true});document.removeEventListener("wheel",onWheel,{capture:true});
 var b=document.body.style;b.position="";b.top="";b.left="";b.right="";b.width="";
 document.documentElement.style.overscrollBehavior="";
 window.scrollTo({top:y,left:0,behavior:"instant"})}
@@ -2411,18 +2507,18 @@ if(el.nodeType!==1)continue;
 var cs=getComputedStyle(el),oy=cs.overflowY;
 if((oy==="auto"||oy==="scroll")&&el.scrollHeight>el.clientHeight+1)return true}
 return false}
-document.addEventListener("touchmove",function(e){
+function onTouch(e){
 if(!locked||e.touches.length>1)return;
 var t=e.target;if(!t||!t.closest)return;
-if(t.closest('input[type="range"]'))return;
+if(t.closest('input[type="range"]')||t.closest('.trsl'))return;
 var root=t.closest(SEL);
 if(!root||!scrollable(t,root))e.preventDefault()
-},{capture:true,passive:false});
-document.addEventListener("wheel",function(e){
+}
+function onWheel(e){
 if(!locked)return;var t=e.target;
 var root=t&&t.closest?t.closest(SEL):null;
 if(!root||!scrollable(t,root))e.preventDefault()
-},{capture:true,passive:false});
+}
 sched()})();</script>
 <style id="trxcss">
 #kbd.trx .trxp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 4px}
@@ -2435,19 +2531,73 @@ body:has(#kbd.trx.on) .ov.dpov{z-index:80;padding-bottom:20px}
 #kbd.trx .kn .swp{flex:3;margin:0;height:auto;min-height:44px}
 #kbd .trxx{position:absolute;right:12px;top:10px;width:32px;height:32px;border:0;border-radius:16px;background:#eceff5;color:#3a4252;font:600 18px/1 system-ui,sans-serif;cursor:pointer;z-index:2}
 </style>
+<script id="ocrjs">(function(){
+const CDN="https://cdn.jsdelivr.net/npm/",F={lib:CDN+"tesseract.js@5.1.1/dist/tesseract.min.js",wk:CDN+"tesseract.js@5.1.1/dist/worker.min.js",core:CDN+"tesseract.js-core@5.1.1/tesseract-core-simd-lstm.wasm.js"};
+let W=null,onP=()=>{};
+async function text(u){const c=await caches.open("keuangan-ocr");let r=await c.match(u);if(!r){r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r.clone())}return r.text()}
+const url=t=>URL.createObjectURL(new Blob([t],{type:"text/javascript"}));
+async function worker(){if(W)return W;const[l,w,c]=await Promise.all([text(F.lib),text(F.wk),text(F.core)]);
+if(!window.Tesseract)await new Promise((ok,no)=>{const e=document.createElement("script");e.src=url(l);e.onload=ok;e.onerror=no;document.head.appendChild(e)});
+W=await Tesseract.createWorker("ind",1,{workerPath:url(c+"\n;"+w),workerBlobURL:false,logger:m=>onP(m),errorHandler:()=>{}});return W}
+async function shrink(file){const im=await createImageBitmap(file),k=Math.min(1,1600/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=im.width*k;cv.height=im.height*k;const g=cv.getContext("2d");g.filter="grayscale(1) contrast(1.35)";g.drawImage(im,0,0,cv.width,cv.height);return cv}
+window.ocrParse=function(t){const L=t.split("\n").map(x=>x.trim()).filter(Boolean),
+nums=x=>(x.replace(/[.,]00(?!\d)/g,"").match(/\d{1,3}(?:[.,] ?\d{3})+|\d{3,}/g)||[]).map(n=>+n.replace(/\D/g,"")).filter(n=>n>=100&&n<1e9);
+const bad=/sub ?total|total (item|qty|disc|diskon|hemat|poin)|tunai|cash|kembali|change|npwp|telp|phone/i;
+const tl=L.filter(x=>/total|jumlah|tagihan/i.test(x)&&!bad.test(x)&&nums(x).length),gr=tl.filter(x=>/grand|total (belanja|bayar|harga)/i.test(x));
+const pick=gr.length?gr:tl;let m=pick.length?Math.max(...pick.flatMap(nums)):0,sure=!!m;
+if(!m)m=Math.max(0,...L.filter(x=>!bad.test(x)&&/rp|\d[.,]\d{3}/i.test(x)).flatMap(nums));
+let d="";const r=t.match(/\b(\d{1,2})[\/.\-](\d{1,2})[\/.\-](20\d\d|\d\d)\b/);
+if(r&&+r[1]>0&&+r[1]<32&&+r[2]>0&&+r[2]<13)d=(r[3].length==2?"20"+r[3]:r[3])+"-"+r[2].padStart(2,"0")+"-"+r[1].padStart(2,"0");
+return{m,d,n:(L.find(x=>(x.match(/[a-z]/gi)||[]).length>=4)||"").slice(0,40),sure}};
+window.ocrScan=function(btn,fill){const i=document.createElement("input");i.type="file";i.accept="image/*";
+i.onchange=async()=>{const f=i.files[0];if(!f)return;const en=S.lang=="en",old=(btn.querySelector("span")||btn).textContent;btn.disabled=true;(btn.querySelector("span")||btn).textContent=en?"Preparing…":"Menyiapkan…";
+onP=m=>{if(m.status=="recognizing text")(btn.querySelector("span")||btn).textContent=(en?"Reading ":"Membaca ")+Math.round(m.progress*100)+"%"};
+try{const w=await worker(),r=await w.recognize(await shrink(f)),x=ocrParse(r.data.text);
+if(x.m){fill(x);(btn.querySelector("span")||btn).textContent=x.sure?(en?"✓ Check the amount":"✓ Cek nominalnya"):(en?"Guess, please check":"Perkiraan, cek lagi")}else (btn.querySelector("span")||btn).textContent=en?"Total not found":"Total tidak terbaca"}
+catch(e){W=null;(btn.querySelector("span")||btn).textContent=navigator.onLine?(en?"Scan failed":"Gagal memindai"):(en?"Go online once first":"Online sekali dulu")}
+btn.disabled=false;setTimeout(()=>{(btn.querySelector("span")||btn).textContent=old},3500)};
+i.click()};
+})();</script>
 <script id="trxjs">(function(){
 let sw=null,home=null;
 const $=i=>document.getElementById(i);
 function shut(){const k=$("kbd");if(!k)return;const o=k.querySelector(".kk.ok");if(o)o.dispatchEvent(new PointerEvent("pointerdown",{cancelable:true}))}
 function back(){const k=$("kbd");if(sw){if(home&&home.isConnected)home.insertAdjacentElement("afterend",sw);else sw.remove();sw=home=null}if(k){k.classList.remove("trx");k.querySelectorAll(".trxp,.trxx").forEach(x=>x.remove())}}
+function slides(k,p){
+const en=S.lang=="en",el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e},q=(r,n)=>r.querySelector('[data-p="'+n+'"]');
+const tr=el("div","trsl"),first=el("div","trs");["s","c","n"].forEach(n=>first.appendChild(q(p,n)));tr.appendChild(first);
+const bar=el("div","trbar"),add=el("button","tr2",en?"+ Add transaction":"+ Tambah transaksi"),num=el("span","trnum");add.type="button";const nav=d=>{const b=el("button","trgo",d<0?"‹":"›");b.type="button";b.setAttribute("aria-label",d<0?(en?"Previous":"Sebelumnya"):(en?"Next":"Berikutnya"));b.onclick=()=>go(cur+d);return b},prevB=nav(-1),nextB=nav(1);
+let cur=0;bar.append(prevB,add,num,nextB);p.append(tr,bar);
+const main=$("m"),a1=el("input");a1.type="text";a1.readOnly=true;a1.inputMode="none";a1.setAttribute("data-nokb","");a1.dataset.p="m1";a1.placeholder=en?"Amount (Rp)":"Jumlah (Rp)";a1.value=main.value;a1.onclick=()=>kbAim($("m"));main.addEventListener("input",()=>{a1.value=main.value});first.prepend(a1);
+const all=()=>[...tr.children],at=()=>cur;
+const count=()=>{const n=all().length;num.textContent=(cur+1)+" / "+n;prevB.disabled=cur<1;nextB.disabled=cur>n-2;k.classList.toggle("dua",n>1)};
+const aim=()=>kbAim(at()?q(all()[at()],"m2"):$("m"));
+const label=()=>all().forEach((sl,i)=>{if(!i)return;sl.querySelector("b").textContent=(en?"Transaction ":"Transaksi ke-")+(i+1);q(sl,"m2").dataset.ke=i+1});
+const go=i=>{cur=Math.max(0,Math.min(all().length-1,i));tr.scrollTo({left:cur*(tr.clientWidth+12),behavior:"smooth"});count();aim()};
+let sx=null,sy=0;const ts=e=>{sx=e.touches.length==1?e.touches[0].clientX:null;sy=e.touches[0].clientY},te=e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(all().length>1&&Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3){e.preventDefault();go(cur+(dx<0?1:-1))}};
+[p,k.querySelector(".kdsp")].forEach(z=>{if(z){z.ontouchstart=ts;z.ontouchend=te}});
+add.addEventListener("pointerdown",e=>e.stopPropagation());
+add.onclick=()=>{const prev=tr.lastElementChild,sl=el("div","trs"),head=el("div","trh"),del=el("button","",en?"Remove":"Hapus");del.type="button";head.append(el("b"),del);
+const a=el("input");a.type="text";a.readOnly=true;a.inputMode="none";a.setAttribute("data-nokb","");a.dataset.p="m2";a.placeholder=en?"Amount (Rp)":"Jumlah (Rp)";a.oninput=()=>fmt(a);a.onclick=()=>kbAim(a);
+const w=q(prev,"s").cloneNode(true),c=q(prev,"c").cloneNode(true),n=q(first,"n").cloneNode(true);w.value=q(prev,"s").value;c.value=q(prev,"c").value;n.value="";
+[w,c,n].forEach(x=>x.addEventListener("pointerdown",e=>e.stopPropagation()));n.addEventListener("keydown",e=>{e.stopPropagation();if(e.key=="Enter")n.blur()});
+del.onclick=()=>{const i=all().indexOf(sl);sl.remove();label();go(i-1)};
+sl.append(head,a,w,c,n);tr.appendChild(sl);label();go(all().length-1)};
+const sc=el("button","trscan"),sl0=el("span","",en?"Scan receipt":"Scan struk");sc.type="button";sc.innerHTML=icoSvg("receipt");sc.appendChild(sl0);p.insertBefore(sc,tr);
+sc.onclick=()=>ocrScan(sc,x=>{const sl=all()[cur],a=cur?q(sl,"m2"):$("m"),set=(e,v)=>{e.value=v;e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}))};
+set(a,String(x.m));const n=q(sl,"n");if(x.n&&!n.value)set(n,x.n);if(x.d)set(q(p,"d"),x.d);kbAim(a)});
+count()}
+window.trxRows=()=>[...document.querySelectorAll("#kbd.trx .trsl .trs")].slice(1).map(sl=>{const v=n=>sl.querySelector('[data-p="'+n+'"]').value;return{m:U(v("m2")),s:v("s"),c:+v("c"),n:v("n")}}).filter(x=>x.m);
 function build(k){const a=document.activeElement,inc=!!a&&a.id=="iM",tf=!!a&&a.id=="tM",m=$(tf?"tM":inc?"iM":"m"),b=document.querySelector('button.btn[onclick="'+(tf?"addTf":inc?"addInc":"add")+'()"]');
 if(!k.classList.contains("on")||!m||!b||document.activeElement!==m||k.querySelector(".trxp"))return;
 const host=k.querySelector(".kn"),row=host&&host.lastElementChild;if(!row)return;
 k.classList.add("trx");k.classList.toggle("trinc",inc);k.classList.toggle("trtf",tf);const p=document.createElement("div");p.className="trxp";
-(tf?["tF","tT","tD","tN"]:inc?["iD","iA","iN"]:["d","s","c","n"]).forEach(src=>{const id=tf?{tF:"f",tT:"t",tD:"d",tN:"n"}[src]:inc?{iD:"d",iA:"s",iN:"n"}[src]:src,o=$(src),c=o.cloneNode(true);c.removeAttribute("id");c.removeAttribute("style");c.dataset.p=id;c.value=o.value;c.setAttribute("aria-label",o.placeholder||{d:tx("Tanggal"),s:tx("Aset"),c:tx("Kategori"),f:S.lang=="en"?"From":"Dari",t:S.lang=="en"?"To":"Ke"}[id]);
-if(id=="n"){c.setAttribute("data-nokb","");c.removeAttribute("data-kb");c.removeAttribute("data-ro");c.removeAttribute("inputmode");c.readOnly=false;c.enterKeyHint="done";c.addEventListener("keydown",e=>{e.stopPropagation();if(e.key=="Enter")c.blur()})}
-const sync=()=>{o.value=c.value};c.addEventListener("input",sync);c.addEventListener("change",sync);c.addEventListener("pointerdown",e=>e.stopPropagation());p.appendChild(c)});
+(tf?["tF","tT","tD","tN"]:inc?["iD","iA","iN"]:["d","s","c","n"]).forEach(src=>{const id=tf?{tF:"f",tT:"t",tD:"d",tN:"n"}[src]:inc?{iD:"d",iA:"s",iN:"n"}[src]:src,o=$(src),c=o.cloneNode(true);c.removeAttribute("id");c.removeAttribute("style");c.dataset.p=id;c.value=o.value;c.setAttribute("aria-label",o.placeholder||{d:tx("Tanggal"),s:tx("Aset"),c:tx("Kategori"),s2:tx("Aset"),c2:tx("Kategori"),f:S.lang=="en"?"From":"Dari",t:S.lang=="en"?"To":"Ke"}[id]);
+if(id=="n"||id=="n2"||id=="m2"){c.setAttribute("data-nokb","");c.removeAttribute("data-kb");c.removeAttribute("data-ro");c.removeAttribute("inputmode");if(id=="m2"){c.inputMode="none";c.onclick=()=>kbAim(c)}c.readOnly=id=="m2";c.enterKeyHint="done";c.addEventListener("keydown",e=>{e.stopPropagation();if(e.key=="Enter")c.blur()})}
+const sync=()=>{o.value=c.value};c.addEventListener("input",sync);c.addEventListener("change",sync);if(id!="m2")c.addEventListener("pointerdown",e=>e.stopPropagation());p.appendChild(c)});
 if(tf)(S.lang=="en"?["From","To"]:["Dari","Ke"]).reverse().forEach(v=>{const l=document.createElement("div");l.className="trxl";l.textContent=v;p.prepend(l)});
+k.classList.remove("dua","e2");const dp=k.querySelector(".kdsp");if(dp)dp.onclick=null;
+if(!tf&&!inc)slides(k,p);
 k.insertBefore(p,host);
 const x=document.createElement("button");x.type="button";x.className="trxx";x.textContent="\u00d7";x.setAttribute("aria-label",tx("Tutup"));x.onclick=shut;k.appendChild(x);
 const s=b.nextElementSibling;if(s&&s.classList.contains("swp")){sw=s;home=b;row.appendChild(s)}else k.classList.remove("trx")}
@@ -2613,13 +2763,5 @@ its.forEach((b,i)=>b.addEventListener("click",e=>{if(e.detail===0)pick(i)}));
 document.addEventListener("pointerdown",e=>{if(m.classList.contains("on")&&!m.contains(e.target))close()},true);
 document.addEventListener("keydown",e=>{if(e.key=="Escape")close()});
 })()</script>
-<style id="glasscss">
-/* Jendela melayang bergaya kaca. Lapisan .ov sengaja tanpa blur agar blur jendela tetap bekerja. */
-html:root:not([data-fx="off"]) .ov{background:rgba(8,15,41,.14)!important;animation-fill-mode:backwards!important}
-html:root:not([data-fx="off"]) .ov .dlg.dlg,html:root:not([data-fx="off"]) #wpk .wps.wps{background:linear-gradient(145deg,rgba(255,255,255,.48),rgba(255,255,255,.22) 55%,rgba(255,255,255,.36))!important;-webkit-backdrop-filter:blur(18px) saturate(1.8)!important;backdrop-filter:blur(18px) saturate(1.8)!important;border:1px solid rgba(255,255,255,.75)!important}
-html:root:not([data-fx="off"]) .ov .dlg.dlg{box-shadow:0 24px 60px rgba(8,15,41,.28),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.4)!important}
-html:root:not([data-fx="off"]) #wpk .wps.wps{box-shadow:0 -12px 40px rgba(8,15,41,.22),inset 0 1px 0 #fff!important}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html:root:not([data-fx="off"]) .ov .dlg.dlg,html:root:not([data-fx="off"]) #wpk .wps.wps{background:rgba(255,255,255,.96)!important}}
-</style>
 </body>
 </html>

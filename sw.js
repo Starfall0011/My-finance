@@ -1,4 +1,4 @@
-const VER = "keuangan-sb-v290";
+const VER = "keuangan-sb-v310";
 const SHELL = ["./", "index.html", "config.js", "manifest.json", "icon-192.png", "icon-light-192.png", "icon-512.png", "maskable-512.png", "apple-touch-icon.png", "favicon-32.png"];
 
 self.addEventListener("install", e => {
@@ -9,7 +9,7 @@ self.addEventListener("install", e => {
 self.addEventListener("activate", e => {
   e.waitUntil(
     caches.keys()
-      .then(ks => Promise.all(ks.filter(k => k !== VER).map(k => caches.delete(k))))
+      .then(ks => Promise.all(ks.filter(k => k !== VER && k !== "keuangan-ocr").map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
