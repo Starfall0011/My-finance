@@ -1035,9 +1035,9 @@ box.innerHTML='<p style="margin:14px 0 8px;text-align:left">Cadangan otomatis</p
 a.forEach(b=>{const r=document.createElement("div");r.className="row";r.style.cssText="align-items:center;margin-bottom:8px";const s=document.createElement("span");s.className="k";s.style.fontSize="13px";s.textContent=new Date(b.t).toLocaleString(S.lang=="en"?"en-US":"id-ID",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" \u00b7 "+tx(b.r=="cloud"?"Data cloud":"Data perangkat ini");const bt=document.createElement("button");bt.className="lnk";bt.textContent="Pulihkan";bt.onclick=()=>{x();ask("Timpa semua data saat ini dengan cadangan ini?",()=>{bak(S,"local");S=JSON.parse(JSON.stringify(b.d));norm();S.t=Date.now();save();applySkin();applyLang();if(pi>=N())pi=N()-1;draw()},"Pulihkan")};r.appendChild(s);r.appendChild(bt);box.appendChild(r)})}
 async function exportBk(){const txt=JSON.stringify(S),fn="keuangan-"+new Date().toISOString().slice(0,10)+".json";try{if(window.claude){const d=await claude.use("downloads");if(d){await d.save({filename:fn,data:txt});return}}}catch(e){if(e&&e.code=="declined")return}const b=new Blob([txt],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function importBk(f){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||typeof d!="object"||!(d.hist||d.tx))throw 0;ask("Timpa semua data saat ini dengan cadangan ini?",()=>{bak(S,"local");S=d;norm();S.z4=1;save();applySkin();applyLang();if(pi>=N())pi=N()-1;draw()},"Impor")}catch(e){ask("File cadangan tidak valid.",()=>{},"OK")}};r.readAsText(f)}
-function openSet(){const o=document.createElement("div");o.className="ov";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.innerHTML='<div class="dlg lq"><p>Pengaturan</p><div class="k" style="margin:4px 0 6px">Bahasa</div><div class="lng" style="margin-bottom:14px"></div><div class="k" style="margin:4px 0 6px">PIN</div><div class="pnx" style="margin-bottom:14px"></div><div class="k insl" style="margin:4px 0 6px"></div><div class="ins" style="margin-bottom:14px"></div><div class="r"><button class="c">Tutup</button></div></div>';
+function openSet(){const o=document.createElement("div");o.className="ov";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.innerHTML='<div class="dlg lq"><p>Pengaturan</p><div class="k" style="margin:4px 0 6px">Bahasa</div><div class="lng" style="margin-bottom:14px"></div><div class="k" style="margin:4px 0 6px">PIN</div><div class="pnx" style="margin-bottom:14px"></div><div class="k aisc-l" style="margin:4px 0 6px">Scan struk AI</div><div class="aisc" style="margin-bottom:14px"></div><div class="k insl" style="margin:4px 0 6px"></div><div class="ins" style="margin-bottom:14px"></div><div class="r"><button class="c">Tutup</button></div></div>';
 const x=()=>{o.remove();document.removeEventListener("keydown",k)};const k=e=>{if(e.key=="Escape")x()};document.addEventListener("keydown",k);
-const lb=o.querySelector(".lng");[["id","Bahasa Indonesia"],["en","English"]].forEach(([id,n])=>{const b=document.createElement("button");b.className="so"+((S.lang||"en")==id?" on":"");b.textContent=n;b.onclick=()=>{S.lang=id;save();applyLang();draw();x();openSet()};lb.appendChild(b)});if(window.pinSet)window.pinSet(o,x);instSet(o,x);ti(o);
+const lb=o.querySelector(".lng");[["id","Bahasa Indonesia"],["en","English"]].forEach(([id,n])=>{const b=document.createElement("button");b.className="so"+((S.lang||"en")==id?" on":"");b.textContent=n;b.onclick=()=>{S.lang=id;save();applyLang();draw();x();openSet()};lb.appendChild(b)});if(window.pinSet)window.pinSet(o,x);if(window.aiSet)window.aiSet(o,x);instSet(o,x);ti(o);
 o.querySelector(".c").onclick=x;o.onclick=e=>{if(e.target==o)x()};document.body.appendChild(o)}
 function openHelp(){const H=(a,b)=>S.lang=="en"?b:a;
 const I=[
@@ -2587,22 +2587,25 @@ if(adaptif){const S1=W2+1,I=new Float64Array(S1*(H+1)),r=Math.max(12,W2>>5);for(
 for(let j=0;j<H;j++){const t=Math.max(0,j-r),u=Math.min(H,j+r+1);for(let i=0;i<W2;i++){const l=Math.max(0,i-r),q=Math.min(W2,i+r+1),avg=(I[u*S1+q]-I[t*S1+q]-I[u*S1+l]+I[t*S1+l])/((u-t)*(q-l)),v=y[j*W2+i]<avg*.86?0:255,o=(j*W2+i)*4;p[o]=p[o+1]=p[o+2]=v}}}
 else for(let i=0;i<y.length;i++)p[i*4]=p[i*4+1]=p[i*4+2]=y[i];
 g.putImageData(d,0,0);return cv}
-function kamera(en){return new Promise(done=>{const o=document.createElement("div");o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.style.cssText="position:fixed;inset:0;z-index:2147483000;background:#000;color:#fff;display:flex;flex-direction:column;font:600 14px system-ui,sans-serif;touch-action:none";
+function kamera(en,opts){opts=opts||{};return new Promise(done=>{const o=document.createElement("div");o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.style.cssText="position:fixed;inset:0;z-index:2147483000;background:#000;color:#fff;display:flex;flex-direction:column;font:600 14px system-ui,sans-serif;touch-action:none";
 const B="min-height:48px;border:0;border-radius:24px;padding:0 18px;font:inherit;cursor:pointer;";
-o.innerHTML='<div style="padding:calc(14px + env(safe-area-inset-top)) 16px 10px;text-align:center"></div><video playsinline muted autoplay style="flex:1;min-height:0;width:100%;object-fit:contain"></video><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px calc(14px + env(safe-area-inset-bottom))"><button type="button" style="'+B+'background:#222;color:#fff"></button><button type="button" style="'+B+'background:#fff;color:#000;min-width:120px"></button><button type="button" style="'+B+'background:#222;color:#fff"></button></div>';
-const hint=o.firstChild,v=o.querySelector("video"),[no,shot,gal]=o.querySelectorAll("button");
+const topBar=opts.badge?'<div style="display:flex;justify-content:center;padding:calc(12px + env(safe-area-inset-top)) 16px 4px"><button type="button" class="aicam-pill" style="display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:6px 12px;font:600 12px/1 system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)"></button></div>':'';
+o.innerHTML=topBar+'<div class="ocr-hint" style="padding:'+(opts.badge?'6px':'calc(14px + env(safe-area-inset-top))')+' 16px 10px;text-align:center;font-weight:500;opacity:.92"></div><video playsinline muted autoplay style="flex:1;min-height:0;width:100%;object-fit:contain"></video><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px calc(14px + env(safe-area-inset-bottom))"><button type="button" class="ocr-no" style="'+B+'background:#222;color:#fff"></button><button type="button" class="ocr-shot" style="'+B+'background:#fff;color:#000;min-width:120px"></button><button type="button" class="ocr-gal" style="'+B+'background:#222;color:#fff"></button></div>';
+const hint=o.querySelector(".ocr-hint"),v=o.querySelector("video"),no=o.querySelector(".ocr-no"),shot=o.querySelector(".ocr-shot"),gal=o.querySelector(".ocr-gal"),pill=o.querySelector(".aicam-pill");
 hint.textContent=en?"Fit the whole receipt, flat and well lit":"Paskan seluruh struk, rata dan cukup terang";no.textContent=en?"Cancel":"Batal";shot.textContent=en?"Capture":"Jepret";gal.textContent=en?"Gallery":"Galeri";
 let st=null,selesai=false,native=false;
 const end=f=>{if(selesai)return;selesai=true;if(st)st.getTracks().forEach(t=>t.stop());document.removeEventListener("visibilitychange",vis);o.remove();done(f)};
 const vis=()=>{if(document.hidden&&!native)end(null)};document.addEventListener("visibilitychange",vis);
 const pilih=cam=>{native=true;const i=document.createElement("input");i.type="file";i.accept="image/*";if(cam)i.capture="environment";i.onchange=()=>end(i.files[0]||null);i.click()};
 ["pointerdown","pointerup","click","touchstart","touchend"].forEach(n=>o.addEventListener(n,e=>e.stopPropagation()));
+if(pill){pill.textContent=opts.badge;pill.onclick=()=>end({__openSettings:true})}
 no.onclick=()=>end(null);gal.onclick=()=>pilih(false);
 shot.onclick=()=>{if(!st)return pilih(true);if(!v.videoWidth)return;const c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);c.toBlob(b=>end(b),"image/jpeg",.92)};
 document.body.appendChild(o);if(document.activeElement)document.activeElement.blur();
 const gagal=()=>{hint.textContent=en?"Live camera unavailable. Tap Capture to use the phone camera.":"Kamera langsung tidak tersedia. Ketuk Jepret untuk memakai kamera ponsel.";v.style.visibility="hidden"};
 if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return gagal();
 navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}},audio:false}).then(m=>{if(selesai)return m.getTracks().forEach(t=>t.stop());st=m;v.srcObject=m;v.play().catch(()=>{})}).catch(gagal)})}
+window.ocrCamera=kamera;
 async function siapkan(){try{if(!navigator.onLine||localStorage.getItem("keuangan-ocr-siap")||(navigator.connection&&navigator.connection.saveData))return;await worker();localStorage.setItem("keuangan-ocr-siap","1");if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){W=null}}
 addEventListener("load",()=>setTimeout(siapkan,6000));
 window.ocrParse=function(t){const L=t.split("\n").map(x=>x.trim()).filter(Boolean),
@@ -2614,12 +2617,11 @@ if(!m)m=Math.max(0,...L.filter(x=>!bad.test(x)&&/rp|\d[.,]\d{3}/i.test(x)).flatM
 let d="";const r=t.match(/\b(\d{1,2})[\/.\-](\d{1,2})[\/.\-](20\d\d|\d\d)\b/);
 if(r&&+r[1]>0&&+r[1]<32&&+r[2]>0&&+r[2]<13)d=(r[3].length==2?"20"+r[3]:r[3])+"-"+r[2].padStart(2,"0")+"-"+r[1].padStart(2,"0");
 return{m,d,n:(L.find(x=>(x.match(/[a-z]/gi)||[]).length>=4)||"").slice(0,40),sure}};
+window.ocrRecognize=async function(f,prog){onP=prog||(()=>{});try{const w=await worker(),baca=async a=>{const res=await w.recognize(await shrink(f,a));return Object.assign(ocrParse(res.data.text),{rawText:res.data.text})};let x=await baca(true);if(!x.sure){const z=await baca(false);if(z.sure||!x.m)x=z}return x}catch(e){W=null;throw e}};
 let sibuk=false;
 window.ocrScan=async function(btn,fill){if(sibuk)return;sibuk=true;const en=S.lang=="en",lb=btn.querySelector("span")||btn,old=lb.textContent,say=t=>lb.textContent=t;
-try{const f=await kamera(en);if(!f)return;btn.disabled=true;say(en?"Preparing…":"Menyiapkan…");
-onP=m=>{if(m.status=="recognizing text")say((en?"Reading ":"Membaca ")+Math.round(m.progress*100)+"%")};
-const w=await worker(),baca=async a=>ocrParse((await w.recognize(await shrink(f,a))).data.text);
-let x=await baca(true);if(!x.sure){const z=await baca(false);if(z.sure||!x.m)x=z}
+try{const f=await kamera(en);if(!f||f.__openSettings)return;btn.disabled=true;say(en?"Preparing…":"Menyiapkan…");
+const x=await window.ocrRecognize(f,m=>{if(m.status=="recognizing text")say((en?"Reading ":"Membaca ")+Math.round(m.progress*100)+"%")});
 if(x.m){fill(x);say(x.sure?(en?"✓ Check the amount":"✓ Cek nominalnya"):(en?"Guess, please check":"Perkiraan, cek lagi"))}else say(en?"Total not found, retake":"Total tidak terbaca, foto ulang")}
 catch(e){W=null;say(navigator.onLine?(en?"Scan failed":"Gagal memindai"):(en?"Go online once first":"Online sekali dulu"))}
 finally{sibuk=false;if(btn.disabled){btn.disabled=false;setTimeout(()=>say(old),3500)}}};
@@ -2650,8 +2652,24 @@ const w=q(prev,"s").cloneNode(true),c=q(prev,"c").cloneNode(true),n=q(first,"n")
 del.onclick=()=>{const i=all().indexOf(sl);sl.remove();label();go(i-1)};
 sl.append(head,a,w,c,n);tr.appendChild(sl);label();go(all().length-1)};
 const sc=el("button","trscan"),sl0=el("span","",en?"Scan receipt":"Scan struk");sc.type="button";sc.innerHTML=icoSvg("receipt");sc.appendChild(sl0);p.insertBefore(sc,tr);
-sc.onclick=()=>ocrScan(sc,x=>{const sl=all()[cur],a=cur?q(sl,"m2"):$("m"),set=(e,v)=>{e.value=v;e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}))};
-set(a,String(x.m));const n=q(sl,"n");if(x.n&&!n.value)set(n,x.n);if(x.d)set(q(p,"d"),x.d);kbAim(a)});
+const updSc=()=>{if(window.aiBtnLabel)sl0.textContent=window.aiBtnLabel(en);sc.classList.toggle("ai-on",!!(window.aiReady&&window.aiReady()))};updSc();
+const onAiCh=()=>{if(!sc.isConnected)return document.removeEventListener("ai-cfg-changed",onAiCh);updSc()};document.addEventListener("ai-cfg-changed",onAiCh);
+const setV=(e,v)=>{if(!e)return;if(e.tagName=="SELECT"&&![...e.options].some(o=>o.value==v))return;e.value=v;e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}))};
+const applySingle=x=>{const sl=all()[cur],a=cur?q(sl,"m2"):$("m");
+if(x.m)setV(a,String(x.m));
+const n=q(sl,"n");if(x.n!=null&&x.n!==""&&(x.force||!n.value))setV(n,x.n);
+if(x.d)setV(q(p,"d"),x.d);
+if(x.c!=null&&x.c!=="")setV(q(sl,"c"),String(x.c));
+if(x.s!=null&&x.s!=="")setV(q(sl,"s"),x.s);
+kbAim(a)};
+const applyMulti=(rows,d,defS)=>{if(!rows||!rows.length)return;
+if(rows.length===1){applySingle({m:rows[0].m,d,n:rows[0].n,c:rows[0].c,s:rows[0].s||defS,force:true});return}
+all().slice(1).forEach(x=>x.remove());label();cur=0;
+const r0=rows[0];setV($("m"),String(r0.m));if(d)setV(q(p,"d"),d);
+if(r0.s||defS)setV(q(first,"s"),r0.s||defS);if(r0.c!=null&&r0.c!=="")setV(q(first,"c"),String(r0.c));setV(q(first,"n"),r0.n||"");
+rows.slice(1).forEach(row=>{add.onclick();const sl=tr.lastElementChild;setV(q(sl,"m2"),String(row.m));if(row.s||defS)setV(q(sl,"s"),row.s||defS);if(row.c!=null&&row.c!=="")setV(q(sl,"c"),String(row.c));setV(q(sl,"n"),row.n||"")});
+label();go(0);kbAim($("m"))};
+sc.onclick=()=>window.aiScan?window.aiScan(sc,applySingle,applyMulti):ocrScan(sc,applySingle);
 count()}
 window.trxRows=()=>[...document.querySelectorAll("#kbd.trx .trsl .trs")].slice(1).map(sl=>{const v=n=>sl.querySelector('[data-p="'+n+'"]').value;return{m:U(v("m2")),s:v("s"),c:+v("c"),n:v("n")}}).filter(x=>x.m);
 function build(k){const a=document.activeElement,inc=!!a&&a.id=="iM",tf=!!a&&a.id=="tM",m=$(tf?"tM":inc?"iM":"m"),b=document.querySelector('button.btn[onclick="'+(tf?"addTf":inc?"addInc":"add")+'()"]');
@@ -2674,6 +2692,764 @@ let seen=null;
 new MutationObserver((ml,ob)=>{const k=$("kbd");if(!k||seen)return;seen=k;ob.disconnect();
 new MutationObserver(()=>{if(k.classList.contains("on"))build(k);else if(k.classList.contains("trx"))back()}).observe(k,{attributes:true,attributeFilter:["class"]});if(k.classList.contains("on"))build(k)}).observe(document.body,{childList:true});
 })()</script>
+<style id="aiscancss">
+html body #kbd#kbd.trx .trxp>.trscan.ai-on{border:1.5px solid #0e7c59;background:linear-gradient(135deg,#f0fdf7,#ffffff);color:#064e3b}
+html body #kbd#kbd.trx .trxp>.trscan.ai-on svg{color:#0e7c59}
+.ov.ai-ov{z-index:2147483100!important;padding:14px;align-items:flex-end}
+@media(min-width:600px){.ov.ai-ov{align-items:center;padding:20px}}
+.ov.ai-ov .dlg.ai-dlg{width:100%;max-width:460px;max-height:90vh;max-height:90dvh;display:flex;flex-direction:column;overflow:hidden!important;padding:0!important;border-radius:26px!important;background:rgba(255,255,255,.96)!important;color:#080f29;box-shadow:0 24px 60px rgba(8,15,41,.32)!important}
+:root:not([data-mode="light"]) .ov.ai-ov .dlg.ai-dlg{background:rgba(12,24,22,.96)!important;color:#f3f8f6}
+.ai-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 12px;border-bottom:1px solid rgba(120,130,150,.18);flex:none}
+.ai-hd-t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ai-hd-t b{font-size:17px;font-weight:700;line-height:1.2;margin:0}
+.ai-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ai-badge{display:inline-flex;align-items:center;gap:4px;font:700 11px/1 system-ui,sans-serif;padding:4px 8px;border-radius:999px;background:rgba(14,124,89,.13);color:#0b6b4c;letter-spacing:.1px}
+.ai-badge.off{background:rgba(100,116,139,.15);color:#475569}
+.ai-badge.med{background:rgba(217,119,6,.14);color:#b45309}
+.ai-badge.low{background:rgba(220,38,38,.13);color:#b91c1c}
+:root:not([data-mode="light"]) .ai-badge{background:rgba(46,230,197,.15);color:#6ee7b7}
+:root:not([data-mode="light"]) .ai-badge.off{background:rgba(148,163,184,.18);color:#cbd5e1}
+:root:not([data-mode="light"]) .ai-badge.med{background:rgba(245,158,11,.2);color:#fcd34d}
+:root:not([data-mode="light"]) .ai-badge.low{background:rgba(248,113,113,.2);color:#fca5a5}
+.ai-x{width:34px;height:34px;border:0;border-radius:17px;background:rgba(120,130,150,.14);color:inherit;font:600 20px/1 system-ui,sans-serif;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center}
+.ai-body{padding:14px 18px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:12px}
+.ai-ft{padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(120,130,150,.18);display:flex;gap:8px;flex:none;background:inherit}
+.ai-ft button{flex:1;min-height:46px;border:0;border-radius:14px;font:700 14px/1 system-ui,sans-serif;cursor:pointer;transition:transform .12s,opacity .15s}
+.ai-ft button:active{transform:scale(.97)}
+.ai-ft button:disabled{opacity:.5;cursor:not-allowed}
+.ai-ft .ai-pri{background:#080f29;color:#fff;flex:1.4}
+:root:not([data-mode="light"]) .ai-ft .ai-pri{background:#2ee6c5;color:#03231c}
+.ai-ft .ai-sec{background:rgba(120,130,150,.14);color:inherit}
+.ai-ft .ai-dan{background:rgba(220,38,38,.12);color:#dc2626;flex:.85}
+.ai-prev{display:flex;align-items:center;gap:12px;padding:10px;border-radius:16px;background:rgba(120,130,150,.08);border:1px solid rgba(120,130,150,.16)}
+.ai-thumb{width:62px;height:78px;border-radius:10px;object-fit:cover;background:#e2e8f0;flex:none;cursor:zoom-in;border:1px solid rgba(0,0,0,.08)}
+.ai-prev-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ai-prev-info b{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+.ai-prev-info span{font-size:12.5px;opacity:.74;line-height:1.35}
+.ai-prev-tot{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px}
+.ai-seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:rgba(120,130,150,.12)}
+.ai-seg button{flex:1;min-height:38px;border:0;border-radius:10px;background:transparent;color:inherit;font:700 12.5px/1.1 system-ui,sans-serif;padding:0 8px;cursor:pointer;opacity:.72;transition:background .18s,opacity .18s}
+.ai-seg button.on{background:#fff;color:#080f29;opacity:1;box-shadow:0 2px 6px rgba(8,15,41,.12)}
+:root:not([data-mode="light"]) .ai-seg button.on{background:#2ee6c5;color:#03231c}
+.ai-fld{display:flex;flex-direction:column;gap:4px}
+.ai-fld label{font-size:12px;font-weight:600;opacity:.7}
+.ai-fld input,.ai-fld select{width:100%;height:42px;border-radius:12px;border:1px solid rgba(120,130,150,.28);background:rgba(255,255,255,.9);color:#080f29;padding:0 12px;font:500 14px/1.2 system-ui,sans-serif;box-sizing:border-box}
+:root:not([data-mode="light"]) .ai-fld input,:root:not([data-mode="light"]) .ai-fld select{background:rgba(255,255,255,.08);color:#f3f8f6;border-color:rgba(148,163,184,.28)}
+.ai-fld input.num{font-weight:700;font-variant-numeric:tabular-nums}
+.ai-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ai-pwr{position:relative;display:flex;align-items:center}
+.ai-pwr input{padding-right:42px}
+.ai-pwr button{position:absolute;right:6px;width:32px;height:32px;border:0;border-radius:10px;background:transparent;color:inherit;opacity:.65;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.ai-pwr button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ai-chips{display:flex;gap:6px;flex-wrap:wrap}
+.ai-chip{border:1px solid rgba(120,130,150,.28);background:transparent;color:inherit;border-radius:999px;padding:6px 11px;font:600 12px/1 system-ui,sans-serif;cursor:pointer}
+.ai-chip.on{background:#080f29;color:#fff;border-color:#080f29}
+:root:not([data-mode="light"]) .ai-chip.on{background:#2ee6c5;color:#03231c;border-color:#2ee6c5}
+.ai-chk{display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.35;cursor:pointer;padding:6px 2px}
+.ai-chk input{width:18px;height:18px;accent-color:#0e7c59;flex:none}
+.ai-note{font-size:12px;line-height:1.45;opacity:.75;margin:0}
+.ai-note a{color:#0e7c59;font-weight:600;text-decoration:none}
+.ai-msg{font-size:12.5px;font-weight:600;line-height:1.4;padding:9px 11px;border-radius:12px;background:rgba(120,130,150,.1)}
+.ai-msg.ok{background:rgba(16,185,129,.14);color:#047857}
+.ai-msg.err{background:rgba(220,38,38,.12);color:#b91c1c}
+.ai-msg.warn{background:rgba(217,119,6,.14);color:#b45309}
+:root:not([data-mode="light"]) .ai-msg.ok{color:#6ee7b7}
+:root:not([data-mode="light"]) .ai-msg.err{color:#fca5a5}
+:root:not([data-mode="light"]) .ai-msg.warn{color:#fcd34d}
+.ai-items{display:flex;flex-direction:column;gap:8px}
+.ai-it{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:14px;border:1px solid rgba(120,130,150,.22);background:rgba(120,130,150,.05)}
+.ai-it.off{opacity:.48}
+.ai-it-top{display:flex;align-items:center;gap:8px}
+.ai-it-top input[type="checkbox"]{width:18px;height:18px;accent-color:#0e7c59;flex:none}
+.ai-it-top input[type="text"]{flex:1;min-width:0;height:36px;border-radius:10px;border:1px solid rgba(120,130,150,.24);background:rgba(255,255,255,.9);color:#080f29;padding:0 9px;font:600 13px system-ui,sans-serif;box-sizing:border-box}
+:root:not([data-mode="light"]) .ai-it-top input[type="text"]{background:rgba(255,255,255,.08);color:#f3f8f6}
+.ai-it-bot{display:grid;grid-template-columns:1fr 1.15fr;gap:8px;padding-left:26px}
+.ai-it-bot input,.ai-it-bot select{height:34px;border-radius:10px;border:1px solid rgba(120,130,150,.24);background:rgba(255,255,255,.9);color:#080f29;padding:0 8px;font:600 12.5px system-ui,sans-serif;box-sizing:border-box;width:100%}
+:root:not([data-mode="light"]) .ai-it-bot input,:root:not([data-mode="light"]) .ai-it-bot select{background:rgba(255,255,255,.08);color:#f3f8f6}
+.ai-sumbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 11px;border-radius:12px;background:rgba(120,130,150,.1);font-size:12.5px;font-weight:600}
+.ai-sumbar b{font-variant-numeric:tabular-nums}
+.ai-sumbar button{border:0;border-radius:8px;background:#080f29;color:#fff;font:700 11.5px system-ui,sans-serif;padding:6px 10px;cursor:pointer}
+.ai-ld{display:flex;flex-direction:column;align-items:center;gap:14px;padding:24px 18px 20px;text-align:center}
+.ai-scanbox{position:relative;width:140px;height:180px;border-radius:16px;overflow:hidden;background:#0f172a;box-shadow:0 12px 30px rgba(8,15,41,.28)}
+.ai-scanbox img{width:100%;height:100%;object-fit:cover;opacity:.9}
+.ai-scanline{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#2ee6c5,#ffffff,#2ee6c5,transparent);box-shadow:0 0 14px 3px rgba(46,230,197,.65);animation:aiSweep 1.7s ease-in-out infinite}
+@keyframes aiSweep{0%{top:6%}50%{top:92%}100%{top:6%}}
+@media(prefers-reduced-motion:reduce){.ai-scanline{animation:none;top:50%}}
+.ai-ld b{font-size:16px;font-weight:700}
+.ai-ld p{margin:0;font-size:13px;opacity:.72;max-width:290px;line-height:1.4}
+.ai-zoom{position:fixed;inset:0;z-index:2147483200;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:18px;cursor:zoom-out}
+.ai-zoom img{max-width:100%;max-height:100%;border-radius:12px;object-fit:contain}
+.aisc{display:flex;flex-direction:column;gap:6px}
+.aisc-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.aisc-row .ai-badge{flex:none}
+</style>
+<script id="aiscanjs">(function(){
+const CFG_KEY="keuangan-ai-cfg";
+const DEF={provider:"gemini",geminiKey:"",geminiModel:"gemini-2.5-flash",openaiUrl:"https://api.openai.com/v1",openaiKey:"",openaiModel:"gpt-4o-mini",sbFnName:"",proxyUrl:"",fallbackOcr:true};
+const EYE='<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const isEn=()=>S&&S.lang=="en";
+const L=(id,en)=>isEn()?en:id;
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rp=n=>{try{return R(Math.max(0,Math.round(+n||0)))}catch(e){return "Rp "+Math.round(+n||0).toLocaleString("id-ID")}};
+const digits=s=>Math.max(0,Math.round(+String(s||"").replace(/\D/g,"")||0));
+
+function getCfg(){
+  let raw={};try{raw=JSON.parse(localStorage.getItem(CFG_KEY)||"{}")||{}}catch(e){}
+  const base=window.SB_CONFIG||{};
+  const cfg=Object.assign({},DEF,raw);
+  if(!cfg.sbFnName)cfg.sbFnName=base.aiFunction||"scan-receipt";
+  if(!cfg.proxyUrl&&base.aiEndpoint)cfg.proxyUrl=base.aiEndpoint;
+  return cfg;
+}
+function saveCfg(c){
+  try{localStorage.setItem(CFG_KEY,JSON.stringify(c))}catch(e){}
+  document.dispatchEvent(new CustomEvent("ai-cfg-changed"));
+}
+function aiEngineInfo(cfg){
+  cfg=cfg||getCfg();
+  if(cfg.provider==="gemini"&&cfg.geminiKey.trim())return{ready:true,mode:"gemini",label:"AI · Gemini"};
+  if(cfg.provider==="openai"&&cfg.openaiKey.trim()&&/^https?:\/\//i.test(cfg.openaiUrl.trim()))return{ready:true,mode:"openai",label:"AI · OpenAI"};
+  if(cfg.provider==="supabase"){
+    if(cfg.proxyUrl&&/^https:\/\//i.test(cfg.proxyUrl.trim()))return{ready:true,mode:"proxy",label:"AI · Server"};
+    if(window.sbOn&&window.sbOn())return{ready:true,mode:"supabase",label:"AI · Supabase"};
+  }
+  return{ready:false,mode:"offline",label:L("OCR Offline","Offline OCR")};
+}
+window.aiReady=()=>aiEngineInfo().ready;
+window.aiBtnLabel=en=>aiEngineInfo().ready?(en?"Scan receipt AI":"Scan struk AI"):(en?"Scan receipt":"Scan struk");
+
+function activeCats(){
+  const out=[];CAT().forEach((name,idx)=>{if(!dc(idx))out.push({idx,name:String(name)})});
+  return out;
+}
+function activeAssets(){
+  const out=[];AT().forEach((raw,k)=>{if(!S.da.includes(k))out.push({raw:String(raw),label:String(aname(raw))})});
+  return out;
+}
+function validDate(s){
+  const m=String(s||"").trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if(!m)return"";
+  const y=+m[1],mo=+m[2],d=+m[3];
+  if(y<2000||y>2100||mo<1||mo>12||d<1||d>31)return"";
+  const dt=new Date(y,mo-1,d);
+  return (dt.getFullYear()===y&&dt.getMonth()===mo-1&&dt.getDate()===d)?m[0]:"";
+}
+function matchAsset(hint,assets){
+  const h=String(hint||"").trim().toLowerCase();
+  if(!h||!assets.length)return"";
+  const exact=assets.find(a=>a.raw.toLowerCase()===h||a.label.toLowerCase()===h);
+  if(exact)return exact.raw;
+  const sub=assets.find(a=>a.label.toLowerCase().includes(h)||h.includes(a.label.toLowerCase()));
+  if(sub)return sub.raw;
+  if(/tunai|cash|uang tunai/.test(h)){const f=assets.find(a=>/tunai|cash/i.test(a.raw+" "+a.label));if(f)return f.raw}
+  if(/qris|gopay|ovo|dana|shopeepay|linkaja|e-?wallet|ewallet|emoney|e-?money|flazz/.test(h)){const f=assets.find(a=>/wallet|dana|ovo|gopay|shopee/i.test(a.raw+" "+a.label));if(f)return f.raw}
+  if(/debit|kredit|credit|transfer|bca|mandiri|bni|bri|bsi|cimb|permata|bank|kartu|card/.test(h)){const f=assets.find(a=>/bank|rek|bca|mandiri|bni|bri/i.test(a.raw+" "+a.label));if(f)return f.raw}
+  return"";
+}
+function guessCat(text,cats){
+  const t=String(text||"").toLowerCase();
+  if(!t||!cats.length)return cats[0]?cats[0].idx:0;
+  const rules=[
+    [/makan|minum|kopi|coffee|cafe|resto|warung|mie|nasi|bakso|ayam|sate|pizza|burger|bread|roti|snack|jajan|indomaret|alfamart|supermarket|mart|teh|susu|air mineral|boba|geprek|kfc|mcd|sbux|starbucks|fore|kenangan/,/jajan|makan|food|snack|kuliner|belanja/i],
+    [/bensin|pertalite|pertamax|solar|fuel|spbu|pertamina|shell|bp|vivo|parkir|tol|e-?toll/,/bensin|fuel|bbm|transport/i],
+    [/ojek|grab|gojek|goride|gocar|grabcar|taxi|taksi|bus|kereta|mrt|lrt|krl|transjakarta|tiket/,/transport|bensin|jalan/i],
+    [/oli|servis|service|bengkel|ban|aki|cuci motor|cuci mobil|sparepart/,/service|servis|motor|mobil/i],
+    [/kuota|pulsa|internet|wifi|telkomsel|indosat|xl|tri|smartfren|biznet|indihome|data/,/kuota|pulsa|internet|data/i],
+    [/obat|apotek|kimia farma|k24|dokter|klinik|rs |rumah sakit|vitamin|medis|kesehatan/,/kesehatan|health|obat|medis/i],
+    [/sabun|shampoo|skin ?care|serum|salon|barber|cukur|facial|cosmetic|parfum|body/,/self|care|skin|kecantikan|belanja/i],
+    [/netflix|spotify|youtube|bioskop|cgv|xxi|game|steam|disney|hibur|nonton|film/,/entertain|hibur|nonton/i],
+    [/admin|biaya admin|transfer fee|bunga|denda/,/admin|bank|biaya/i],
+    [/cicil|kredit|angsuran|pinjam|paylater|hutang|debt/,/cicil|hutang|debt|kredit/i],
+    [/baju|celana|sepatu|tas|uniqlo|zara|fashion|shop|tokopedia|shopee|lazada/,/belanja|shop|fashion/i]
+  ];
+  for(const [re,cre] of rules){if(re.test(t)){const f=cats.find(c=>cre.test(c.name));if(f)return f.idx}}
+  return cats[0].idx;
+}
+function extractJson(text){
+  if(!text)throw new Error("empty");
+  const s=String(text).trim();
+  const fence=s.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  const cand=fence?fence[1].trim():s;
+  try{return JSON.parse(cand)}catch(_){}
+  const a=cand.indexOf("{"),b=cand.lastIndexOf("}");
+  if(a>=0&&b>a)return JSON.parse(cand.slice(a,b+1));
+  throw new Error("bad_json");
+}
+function buildPrompt(cats,assets,lang){
+  const catList=cats.map(c=>`${c.idx}: ${c.name}`).join("\n");
+  const assetList=assets.map(a=>`- ${a.label}`).join("\n");
+  return `You are an expert Indonesian & English receipt OCR and bookkeeping assistant.
+Analyze the receipt image carefully and extract structured expense data as STRICT JSON only (no markdown, no explanation).
+
+User's active expense categories (index: name):
+${catList}
+
+User's active payment accounts/assets:
+${assetList || "- (none)"}
+
+Preferred language for short descriptions: ${lang==="en"?"English":"Indonesian"}.
+
+Return EXACTLY this JSON schema:
+{
+  "merchant": "store or vendor name, concise (max 40 chars)",
+  "date": "YYYY-MM-DD or empty string if unreadable",
+  "total": 0,
+  "tax": 0,
+  "discount": 0,
+  "service": 0,
+  "category_idx": 0,
+  "payment_hint": "e.g. Tunai, QRIS, GoPay, OVO, DANA, Debit BCA, or empty string",
+  "asset_match": "exact matching label from user's assets list if clearly indicated, else empty string",
+  "confidence": "high|medium|low",
+  "items": [
+    {
+      "name": "short readable item name (max 50 chars)",
+      "qty": 1,
+      "amount": 0,
+      "category_idx": 0
+    }
+  ]
+}
+
+Important rules for Indonesian receipts:
+- Amounts are integers in IDR (Rupiah). Interpret "25.000", "25,000", "25.000,00" as 25000. Strip ".00" / ",00" cents.
+- "total" MUST be the final GRAND TOTAL paid (NOT subtotal, NOT cash tendered/Tunai, NOT change/Kembalian, NOT phone/NPWP/receipt number).
+- In "items", "amount" is the line total for that item (price * qty, after item-level discount if shown on the line). Do NOT include subtotal, total, cash, change, or NPWP as items.
+- Include "tax" (PPN/PB1), "service" (Service Charge), and "discount" (total bill discount/voucher) as positive integers when shown.
+- Pick "category_idx" strictly from the integer indexes listed above (default to the closest match).
+- If the receipt is blurry or unreadable, return total: 0, items: [], confidence: "low".`;
+}
+function normalizeResult(raw,cats,assets,engine){
+  const catIds=new Set(cats.map(c=>c.idx));
+  const defCat=cats[0]?cats[0].idx:0;
+  const pickCat=(idx,txt)=>catIds.has(+idx)?+idx:guessCat(txt,cats);
+  const cleanNum=v=>{
+    if(typeof v==="number"&&isFinite(v))return Math.max(0,Math.round(v));
+    let s=String(v||"").trim().replace(/[.,]00(?!\d)/g,"");
+    const n=parseInt(s.replace(/[^\d]/g,""),10);
+    return isFinite(n)&&n>0?n:0;
+  };
+  const merchant=String(raw.merchant||raw.store||raw.vendor||"").trim().slice(0,48);
+  const date=validDate(raw.date);
+  let total=cleanNum(raw.total!=null?raw.total:raw.m);
+  const tax=cleanNum(raw.tax);
+  const service=cleanNum(raw.service);
+  const discount=cleanNum(raw.discount);
+  const rawItems=Array.isArray(raw.items)?raw.items:[];
+  const items=rawItems.map(it=>{
+    const name=String(it&&(it.name||it.n)||"").trim().slice(0,56);
+    const amount=cleanNum(it&&(it.amount!=null?it.amount:(it.price!=null?it.price:it.total)));
+    const qty=Math.max(1,Math.round(+((it&&it.qty)||1))||1);
+    return{name:name||L("Item","Item"),qty,amount,cat:pickCat(it&&it.category_idx,name+" "+merchant),on:amount>0};
+  }).filter(it=>it.amount>0);
+  if(!total&&items.length){total=items.reduce((a,x)=>a+x.amount,0)+tax+service-discount;if(total<0)total=0}
+  const cat=pickCat(raw.category_idx,merchant+" "+items.map(i=>i.name).join(" "));
+  const assetRaw=matchAsset(raw.asset_match||raw.payment_hint||"",assets);
+  const conf=(["high","medium","low"].includes(String(raw.confidence||"").toLowerCase()))?String(raw.confidence).toLowerCase():(total>0?"medium":"low");
+  return{
+    engine,
+    merchant:merchant||String(raw.n||"").trim().slice(0,48),
+    date,
+    total,
+    tax,
+    service,
+    discount,
+    cat,
+    assetRaw,
+    paymentHint:String(raw.payment_hint||"").trim().slice(0,32),
+    confidence:conf,
+    items
+  };
+}
+async function compressForAI(file){
+  let im;
+  try{im=await createImageBitmap(file,{imageOrientation:"from-image"})}catch(_){im=await createImageBitmap(file)}
+  const maxD=1600,sc=Math.min(1,maxD/Math.max(im.width,im.height));
+  const w=Math.max(1,Math.round(im.width*sc)),h=Math.max(1,Math.round(im.height*sc));
+  const cv=document.createElement("canvas");cv.width=w;cv.height=h;
+  const ctx=cv.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,w,h);ctx.drawImage(im,0,0,w,h);
+  if(im.close)try{im.close()}catch(_){}
+  const dataUrl=cv.toDataURL("image/jpeg",.84);
+  return{dataUrl,base64:dataUrl.split(",")[1],mimeType:"image/jpeg"};
+}
+function fetchTimeout(url,opts,ms,extSignal){
+  const ac=new AbortController();
+  const tm=setTimeout(()=>ac.abort(new Error("timeout")),ms||45000);
+  if(extSignal){
+    if(extSignal.aborted)ac.abort(extSignal.reason||new Error("cancelled"));
+    else extSignal.addEventListener("abort",()=>ac.abort(extSignal.reason||new Error("cancelled")),{once:true});
+  }
+  return fetch(url,Object.assign({},opts,{signal:ac.signal})).finally(()=>clearTimeout(tm));
+}
+async function parseHttpErr(res,provider){
+  let msg="";try{const j=await res.json();msg=(j.error&&j.error.message)||j.message||j.error||""}catch(_){try{msg=await res.text()}catch(__){}}
+  const low=String(msg).toLowerCase();
+  if(res.status===401||res.status===403||low.includes("api key")||low.includes("invalid_api_key"))
+    return L("API key tidak valid atau tidak punya izin. Periksa di Pengaturan → Scan struk AI.","Invalid or unauthorized API key. Check Settings → AI receipt scan.");
+  if(res.status===429||low.includes("quota")||low.includes("rate limit"))
+    return L("Kuota / batas permintaan AI tercapai. Tunggu sebentar atau ganti model.","AI quota or rate limit reached. Wait a moment or switch models.");
+  if(res.status===404||low.includes("not found"))
+    return L("Model atau endpoint AI tidak ditemukan ("+provider+"). Periksa nama model di pengaturan.","AI model or endpoint not found ("+provider+"). Check the model name in settings.");
+  return L("Server AI menolak permintaan (HTTP "+res.status+"). "+(msg?String(msg).slice(0,120):""),"AI server error (HTTP "+res.status+"). "+(msg?String(msg).slice(0,120):""));
+}
+async function callGemini(cfg,img,prompt,signal){
+  const model=(cfg.geminiModel||"gemini-2.5-flash").trim();
+  const url="https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent";
+  const body={
+    contents:[{parts:[{text:prompt},{inline_data:{mime_type:img.mimeType,data:img.base64}}]}],
+    generationConfig:{temperature:0.1,responseMimeType:"application/json"}
+  };
+  const res=await fetchTimeout(url,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":cfg.geminiKey.trim()},body:JSON.stringify(body)},45000,signal);
+  if(!res.ok)throw new Error(await parseHttpErr(res,"Gemini"));
+  const j=await res.json();
+  const txt=j&&j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts?j.candidates[0].content.parts.map(p=>p.text||"").join(""):"";
+  return extractJson(txt);
+}
+async function callOpenAI(cfg,img,prompt,signal){
+  const base=cfg.openaiUrl.trim().replace(/\/+$/,"");
+  const model=(cfg.openaiModel||"gpt-4o-mini").trim();
+  const makeBody=withJson=>Object.assign({
+    model,
+    temperature:0.1,
+    messages:[{role:"user",content:[{type:"text",text:prompt},{type:"image_url",image_url:{url:img.dataUrl}}]}]
+  },withJson?{response_format:{type:"json_object"}}:{});
+  const hdr={"Content-Type":"application/json","Authorization":"Bearer "+cfg.openaiKey.trim()};
+  let res=await fetchTimeout(base+"/chat/completions",{method:"POST",headers:hdr,body:JSON.stringify(makeBody(true))},45000,signal);
+  if(res.status===400){
+    const txtErr=await res.clone().text().catch(()=>"");
+    if(/response_format|json_object/i.test(txtErr)){
+      res=await fetchTimeout(base+"/chat/completions",{method:"POST",headers:hdr,body:JSON.stringify(makeBody(false))},45000,signal);
+    }
+  }
+  if(!res.ok)throw new Error(await parseHttpErr(res,"OpenAI"));
+  const j=await res.json();
+  const c=j&&j.choices&&j.choices[0]&&j.choices[0].message?j.choices[0].message.content:"";
+  const txt=Array.isArray(c)?c.map(p=>p.text||"").join(""):String(c||"");
+  return extractJson(txt);
+}
+async function callProxy(cfg,img,cats,assets,signal){
+  const payload={imageBase64:img.base64,mimeType:img.mimeType,categories:cats,assets:assets.map(a=>a.label),lang:isEn()?"en":"id"};
+  if(cfg.proxyUrl&&/^https:\/\//i.test(cfg.proxyUrl.trim())){
+    const res=await fetchTimeout(cfg.proxyUrl.trim(),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)},45000,signal);
+    if(!res.ok)throw new Error(await parseHttpErr(res,"Proxy"));
+    const j=await res.json();
+    return j&&j.data?j.data:j;
+  }
+  if(!window.sbFn||!window.sbOn||!window.sbOn())
+    throw new Error(L("Masuk ke akun Supabase dulu lewat menu Akun, atau isi URL proxy HTTPS.","Sign in to your Supabase account first via Account, or enter an HTTPS proxy URL."));
+  const fn=(cfg.sbFnName||"scan-receipt").trim();
+  const j=await window.sbFn(fn,payload);
+  return j&&j.data?j.data:j;
+}
+
+function showZoom(src){
+  const z=document.createElement("div");z.className="ai-zoom";z.setAttribute("role","dialog");z.setAttribute("aria-modal","true");
+  const im=document.createElement("img");im.src=src;im.alt=L("Foto struk","Receipt photo");
+  z.appendChild(im);z.onclick=()=>z.remove();
+  const kd=e=>{if(e.key==="Escape"){z.remove();document.removeEventListener("keydown",kd)}};
+  document.addEventListener("keydown",kd);
+  document.body.appendChild(z);
+}
+function showLoading(thumbUrl,engineLabel,onCancel){
+  const o=document.createElement("div");o.className="ov ai-ov aildov";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
+  o.innerHTML='<div class="dlg ai-dlg"><div class="ai-ld"><div class="ai-scanbox"><img alt=""><div class="ai-scanline"></div></div><span class="ai-badge"></span><b class="ai-st"></b><p class="ai-sub"></p></div><div class="ai-ft"><button type="button" class="ai-sec ai-can"></button></div></div>';
+  o.querySelector("img").src=thumbUrl;
+  o.querySelector(".ai-badge").textContent=engineLabel;
+  const st=o.querySelector(".ai-st"),sub=o.querySelector(".ai-sub"),can=o.querySelector(".ai-can");
+  st.textContent=L("Membaca struk…","Reading receipt…");
+  sub.textContent=L("Mendeteksi toko, tanggal, total, kategori & daftar item.","Detecting store, date, total, category & line items.");
+  can.textContent=L("Batal","Cancel");
+  can.onclick=()=>{onCancel&&onCancel()};
+  document.body.appendChild(o);
+  return{
+    setStatus:(t,s)=>{if(t)st.textContent=t;if(s!=null)sub.textContent=s},
+    close:()=>o.remove()
+  };
+}
+function showFailDlg(errMsg,canOffline){
+  return new Promise(res=>{
+    const o=document.createElement("div");o.className="ov ai-ov";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
+    o.innerHTML='<div class="dlg ai-dlg"><div class="ai-hd"><div class="ai-hd-t"><b>'+esc(L("Scan AI gagal","AI scan failed"))+'</b></div><button type="button" class="ai-x" aria-label="'+esc(L("Tutup","Close"))+'">×</button></div><div class="ai-body"><div class="ai-msg err">'+esc(errMsg)+'</div><p class="ai-note">'+esc(canOffline?L("Kamu bisa mencoba OCR offline pada foto yang sama, atau periksa pengaturan AI.","You can try offline OCR on the same photo, or review your AI settings."):L("Periksa koneksi internet dan pengaturan AI, lalu coba lagi.","Check your internet connection and AI settings, then try again."))+'</p></div><div class="ai-ft"><button type="button" class="ai-sec ai-cfg">'+esc(L("Atur AI","AI Settings"))+'</button>'+(canOffline?'<button type="button" class="ai-pri ai-off">'+esc(L("Pakai OCR Offline","Use Offline OCR"))+'</button>':'<button type="button" class="ai-pri ai-ok">'+esc(L("OK","OK"))+'</button>')+'</div></div>';
+    const done=v=>{o.remove();document.removeEventListener("keydown",kd);res(v)};
+    const kd=e=>{if(e.key==="Escape")done("cancel")};document.addEventListener("keydown",kd);
+    o.querySelector(".ai-x").onclick=()=>done("cancel");
+    o.querySelector(".ai-cfg").onclick=()=>done("settings");
+    const off=o.querySelector(".ai-off"),ok=o.querySelector(".ai-ok");
+    if(off)off.onclick=()=>done("offline");
+    if(ok)ok.onclick=()=>done("cancel");
+    o.onclick=e=>{if(e.target===o)done("cancel")};
+    document.body.appendChild(o);
+  });
+}
+
+function showReview(data,thumbUrl){
+  return new Promise(res=>{
+    const cats=activeCats(),assets=activeAssets();
+    const curDate=(document.querySelector('#kbd.trx [data-p="d"]')||document.getElementById("d")||{}).value||today();
+    const curSrc=(document.querySelector('#kbd.trx .trsl .trs [data-p="s"]')||document.getElementById("s")||{}).value||(assets[0]?assets[0].raw:"");
+    const defSrc=data.assetRaw||curSrc;
+    const catOpts=(sel)=>cats.map(c=>'<option value="'+c.idx+'"'+(c.idx==sel?" selected":"")+'>'+esc(c.name)+'</option>').join("");
+    const srcOpts=(sel)=>assets.map(a=>'<option value="'+esc(a.raw)+'"'+(a.raw==sel?" selected":"")+'>'+esc(a.label)+'</option>').join("");
+
+    // Siapkan daftar item split (+ baris pajak/layanan jika terdeteksi)
+    const splitItems=data.items.map(x=>Object.assign({},x));
+    const extraFee=data.tax+data.service;
+    if(splitItems.length&&extraFee>0){
+      const lbl=[data.tax?L("Pajak","Tax"):"",data.service?L("Biaya layanan","Service"):""].filter(Boolean).join(" & ");
+      splitItems.push({name:lbl||L("Pajak & biaya","Tax & fee"),qty:1,amount:extraFee,cat:data.cat,on:true});
+    }
+    const hasMulti=splitItems.length>=2;
+    let mode="single";
+
+    const confCls=data.confidence==="high"?"":(data.confidence==="medium"?"med":"low");
+    const confLbl=data.confidence==="high"?L("Akurasi tinggi","High confidence"):(data.confidence==="medium"?L("Perlu dicek","Please review"):L("Perkiraan","Best guess"));
+    const isOff=data.engine==="OCR Offline"||data.engine==="Offline OCR";
+
+    const o=document.createElement("div");o.className="ov ai-ov airov";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
+    o.innerHTML='<div class="dlg ai-dlg">'
+      +'<div class="ai-hd"><div class="ai-hd-t"><b>'+esc(L("Hasil scan struk","Receipt scan result"))+'</b><div class="ai-badges"><span class="ai-badge'+(isOff?" off":"")+'">'+esc(data.engine)+'</span><span class="ai-badge '+confCls+'">'+esc(confLbl)+'</span></div></div><button type="button" class="ai-x" aria-label="'+esc(L("Tutup","Close"))+'">×</button></div>'
+      +'<div class="ai-body">'
+      +'<div class="ai-prev"><img class="ai-thumb" alt="'+esc(L("Foto struk","Receipt photo"))+'"><div class="ai-prev-info"><b>'+esc(data.merchant||L("Struk terdeteksi","Receipt detected"))+'</b><span>'+esc((data.date?data.date:L("Tanggal pakai default","Using default date"))+(data.paymentHint?" · "+data.paymentHint:""))+'</span><div class="ai-prev-tot">'+esc(rp(data.total))+'</div></div></div>'
+      +(hasMulti?'<div class="ai-seg" role="tablist"><button type="button" data-m="single" class="on">'+esc(L("1 Transaksi","Single total"))+'</button><button type="button" data-m="multi">'+esc(L("Pecah ("+splitItems.length+" item)","Split ("+splitItems.length+" items)"))+'</button></div>':'')
+      +'<div class="ai-pane-s">'
+        +'<div class="ai-row2">'
+          +'<div class="ai-fld"><label>'+esc(L("Total (Rp)","Total (Rp)"))+'</label><input data-nokb class="num ai-sm" type="text" inputmode="numeric" value="'+esc(data.total?rp(data.total).replace(/^Rp\s*/,""):"")+'"></div>'
+          +'<div class="ai-fld"><label>'+esc(L("Tanggal","Date"))+'</label><input data-nokb class="ai-sd" type="date" value="'+esc(data.date||curDate)+'"></div>'
+        +'</div>'
+        +'<div class="ai-row2" style="margin-top:10px">'
+          +'<div class="ai-fld"><label>'+esc(L("Kategori","Category"))+'</label><select class="ai-sc">'+catOpts(data.cat)+'</select></div>'
+          +'<div class="ai-fld"><label>'+esc(L("Sumber dana","Paid from"))+'</label><select class="ai-ss">'+srcOpts(defSrc)+'</select></div>'
+        +'</div>'
+        +'<div class="ai-fld" style="margin-top:10px"><label>'+esc(L("Keterangan","Description"))+'</label><input data-nokb class="ai-sn" type="text" maxlength="60" placeholder="'+esc(L("Nama toko / catatan","Store name / note"))+'" value="'+esc(data.merchant||"")+'"></div>'
+        +((data.tax||data.service||data.discount)?'<p class="ai-note" style="margin-top:8px">'+esc([data.tax?L("Pajak: ","Tax: ")+rp(data.tax):"",data.service?L("Layanan: ","Service: ")+rp(data.service):"",data.discount?L("Diskon: -","Discount: -")+rp(data.discount):""].filter(Boolean).join(" · "))+'</p>':"")
+      +'</div>'
+      +(hasMulti?'<div class="ai-pane-m" style="display:none"><div class="ai-sumbar"><span class="ai-sumtxt"></span><button type="button" class="ai-adj" style="display:none">'+esc(L("Sesuaikan","Match total"))+'</button></div><div class="ai-fld" style="margin:8px 0"><label>'+esc(L("Sumber dana untuk semua item","Paid from (all items)"))+'</label><select class="ai-ms">'+srcOpts(defSrc)+'</select></div><div class="ai-items"></div></div>':'')
+      +'</div>'
+      +'<div class="ai-ft"><button type="button" class="ai-sec ai-retake">'+esc(L("Foto ulang","Retake"))+'</button><button type="button" class="ai-pri ai-use">'+esc(L("Pakai hasil","Apply"))+'</button></div>'
+      +'</div>';
+
+    const img=o.querySelector(".ai-thumb");img.src=thumbUrl;img.onclick=()=>showZoom(thumbUrl);
+    const sm=o.querySelector(".ai-sm"),sd=o.querySelector(".ai-sd"),scEl=o.querySelector(".ai-sc"),ssEl=o.querySelector(".ai-ss"),snEl=o.querySelector(".ai-sn");
+    sm.addEventListener("input",()=>{const v=digits(sm.value);sm.value=v?rp(v).replace(/^Rp\s*/,""):""});
+    const prevTot=o.querySelector(".ai-prev-tot");
+    sm.addEventListener("input",()=>{prevTot.textContent=rp(digits(sm.value))});
+
+    const itemsBox=o.querySelector(".ai-items"),sumTxt=o.querySelector(".ai-sumtxt"),adjBtn=o.querySelector(".ai-adj");
+    const renderItems=()=>{
+      if(!itemsBox)return;
+      itemsBox.innerHTML="";
+      splitItems.forEach((it,idx)=>{
+        const card=document.createElement("div");card.className="ai-it"+(it.on?"":" off");
+        card.innerHTML='<div class="ai-it-top"><input data-nokb type="checkbox"'+(it.on?" checked":"")+'><input data-nokb type="text" maxlength="56" value="'+esc(it.name)+'"></div>'
+          +'<div class="ai-it-bot"><input data-nokb type="text" inputmode="numeric" value="'+esc(rp(it.amount).replace(/^Rp\s*/,""))+'"><select>'+catOpts(it.cat)+'</select></div>';
+        const cb=card.querySelector('input[type="checkbox"]'),nm=card.querySelector('input[type="text"]'),am=card.querySelectorAll('input[type="text"]')[1],ct=card.querySelector("select");
+        cb.onchange=()=>{it.on=cb.checked;card.classList.toggle("off",!it.on);updSum()};
+        nm.oninput=()=>{it.name=nm.value};
+        am.oninput=()=>{const v=digits(am.value);it.amount=v;am.value=v?rp(v).replace(/^Rp\s*/,""):"";updSum()};
+        ct.onchange=()=>{it.cat=+ct.value};
+        itemsBox.appendChild(card);
+      });
+      updSum();
+    };
+    const updSum=()=>{
+      if(!sumTxt)return;
+      const totItem=splitItems.filter(x=>x.on).reduce((a,x)=>a+x.amount,0);
+      const target=digits(sm.value)||data.total;
+      const diff=target-totItem;
+      if(!target||Math.abs(diff)===0){
+        sumTxt.innerHTML=esc(L("Total item: ","Items total: "))+"<b>"+esc(rp(totItem))+"</b>";
+        if(adjBtn)adjBtn.style.display="none";
+      }else{
+        sumTxt.innerHTML=esc(L("Item ","Items "))+"<b>"+esc(rp(totItem))+"</b> · "+esc(L("selisih ","diff "))+"<b>"+(diff>0?"+":"-")+esc(rp(Math.abs(diff)))+"</b>";
+        if(adjBtn)adjBtn.style.display="";
+      }
+    };
+    if(adjBtn){
+      adjBtn.onclick=()=>{
+        const act=splitItems.filter(x=>x.on&&x.amount>0);
+        const target=digits(sm.value)||data.total;
+        if(!act.length||!target)return;
+        const totItem=act.reduce((a,x)=>a+x.amount,0);
+        if(!totItem)return;
+        // Distribusikan selisih diskon/pembulatan secara proporsional
+        let rem=target;
+        act.forEach((it,i)=>{
+          if(i===act.length-1){it.amount=Math.max(1,rem)}
+          else{const nv=Math.max(1,Math.round(it.amount/totItem*target));it.amount=nv;rem-=nv}
+        });
+        renderItems();
+      };
+    }
+    if(hasMulti){
+      renderItems();
+      const ps=o.querySelector(".ai-pane-s"),pm=o.querySelector(".ai-pane-m");
+      o.querySelectorAll(".ai-seg button").forEach(b=>{
+        b.onclick=()=>{
+          mode=b.dataset.m;
+          o.querySelectorAll(".ai-seg button").forEach(x=>x.classList.toggle("on",x===b));
+          ps.style.display=mode==="single"?"":"none";
+          pm.style.display=mode==="multi"?"":"none";
+          updSum();
+        };
+      });
+    }
+
+    const done=v=>{o.remove();document.removeEventListener("keydown",kd);res(v)};
+    const kd=e=>{if(e.key==="Escape")done({action:"cancel"})};document.addEventListener("keydown",kd);
+    o.querySelector(".ai-x").onclick=()=>done({action:"cancel"});
+    o.querySelector(".ai-retake").onclick=()=>done({action:"retake"});
+    o.onclick=e=>{if(e.target===o)done({action:"cancel"})};
+    o.querySelector(".ai-use").onclick=()=>{
+      const d=sd.value||curDate;
+      if(mode==="multi"){
+        const s=(o.querySelector(".ai-ms")||ssEl).value;
+        const rows=splitItems.filter(x=>x.on&&x.amount>0).map(x=>({
+          m:x.amount,
+          c:x.cat,
+          s,
+          n:(data.merchant?data.merchant+" · ":"")+x.name.trim()
+        }));
+        if(!rows.length)return;
+        done({action:"multi",rows,d,s});
+      }else{
+        const m=digits(sm.value);
+        if(!m){sm.focus();return}
+        done({action:"single",x:{m,d,c:+scEl.value,s:ssEl.value,n:snEl.value.trim()||data.merchant||"",force:true}});
+      }
+    };
+    document.body.appendChild(o);
+  });
+}
+
+function openSettings(onDone){
+  const cfg=getCfg();
+  const o=document.createElement("div");o.className="ov ai-ov aistov";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
+  o.innerHTML='<div class="dlg ai-dlg">'
+    +'<div class="ai-hd"><div class="ai-hd-t"><b>'+esc(L("Pengaturan Scan Struk AI","AI Receipt Scan Settings"))+'</b><div class="ai-badges"><span class="ai-badge ai-stbadge"></span></div></div><button type="button" class="ai-x" aria-label="'+esc(L("Tutup","Close"))+'">×</button></div>'
+    +'<div class="ai-body">'
+    +'<div class="ai-seg" role="tablist">'
+      +'<button type="button" data-p="gemini">Gemini</button>'
+      +'<button type="button" data-p="openai">OpenAI</button>'
+      +'<button type="button" data-p="supabase">Supabase</button>'
+      +'<button type="button" data-p="offline">'+esc(L("Offline","Offline"))+'</button>'
+    +'</div>'
+    +'<div class="ai-pf"></div>'
+    +'<label class="ai-chk"><input data-nokb type="checkbox" class="ai-fb"><span>'+esc(L("Otomatis tawarkan OCR offline jika AI gagal","Offer offline OCR fallback if AI fails"))+'</span></label>'
+    +'<div class="ai-msg" style="display:none"></div>'
+    +'<p class="ai-note">'+esc(L("API key hanya disimpan di penyimpanan lokal perangkat ini (tidak ikut dicadangkan ke JSON atau disinkronkan ke cloud).","API keys stay only in this device's local storage (never exported in JSON backups or synced to the cloud)."))+'</p>'
+    +'</div>'
+    +'<div class="ai-ft">'
+      +'<button type="button" class="ai-dan ai-clr">'+esc(L("Hapus key","Clear key"))+'</button>'
+      +'<button type="button" class="ai-sec ai-tst">'+esc(L("Tes","Test"))+'</button>'
+      +'<button type="button" class="ai-pri ai-sav">'+esc(L("Simpan","Save"))+'</button>'
+    +'</div>'
+    +'</div>';
+
+  const pf=o.querySelector(".ai-pf"),stBadge=o.querySelector(".ai-stbadge"),msgBox=o.querySelector(".ai-msg"),fbChk=o.querySelector(".ai-fb");
+  const tstBtn=o.querySelector(".ai-tst"),clrBtn=o.querySelector(".ai-clr"),savBtn=o.querySelector(".ai-sav");
+  fbChk.checked=cfg.fallbackOcr!==false;
+
+  const setMsg=(text,cls)=>{msgBox.style.display=text?"":"none";msgBox.className="ai-msg"+(cls?" "+cls:"");msgBox.textContent=text||""};
+  const updBadge=()=>{const info=aiEngineInfo(cfg);stBadge.textContent=info.label;stBadge.className="ai-badge ai-stbadge"+(info.ready?"":" off")};
+  const wireEye=root=>{root.querySelectorAll(".ai-pwr").forEach(w=>{const i=w.querySelector("input"),b=w.querySelector("button");b.onclick=()=>{i.type=i.type==="password"?"text":"password"}})};
+
+  const renderProvider=()=>{
+    o.querySelectorAll(".ai-seg button").forEach(b=>b.classList.toggle("on",b.dataset.p===cfg.provider));
+    tstBtn.style.display=cfg.provider==="offline"?"none":"";
+    clrBtn.style.display=(cfg.provider==="gemini"||cfg.provider==="openai")?"":"none";
+    setMsg("","");
+    if(cfg.provider==="gemini"){
+      const presets=["gemini-2.5-flash","gemini-2.5-flash-lite","gemini-2.0-flash"];
+      pf.innerHTML='<p class="ai-note" style="margin-bottom:8px">'+L('Buat API key di ','Get an API key at ')+'<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> '+esc(L('(tersedia kuota gratis).','(free tier available).'))+'</p>'
+        +'<div class="ai-fld"><label>Gemini API Key</label><div class="ai-pwr"><input data-nokb type="password" class="g-key" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza..." value="'+esc(cfg.geminiKey)+'"><button type="button" aria-label="'+esc(L("Tampilkan","Show"))+'">'+EYE+'</button></div></div>'
+        +'<div class="ai-fld" style="margin-top:10px"><label>'+esc(L("Model Gemini","Gemini model"))+'</label><div class="ai-chips">'+presets.map(m=>'<button type="button" class="ai-chip'+(cfg.geminiModel===m?" on":"")+'" data-m="'+m+'">'+m+'</button>').join("")+'</div><input data-nokb type="text" class="g-mod" style="margin-top:6px" autocapitalize="off" spellcheck="false" value="'+esc(cfg.geminiModel)+'"></div>';
+      const gk=pf.querySelector(".g-key"),gm=pf.querySelector(".g-mod");
+      gk.oninput=()=>{cfg.geminiKey=gk.value;updBadge()};
+      gm.oninput=()=>{cfg.geminiModel=gm.value;pf.querySelectorAll(".ai-chip").forEach(c=>c.classList.toggle("on",c.dataset.m===gm.value))};
+      pf.querySelectorAll(".ai-chip").forEach(c=>{c.onclick=()=>{gm.value=c.dataset.m;cfg.geminiModel=c.dataset.m;pf.querySelectorAll(".ai-chip").forEach(x=>x.classList.toggle("on",x===c))}});
+      wireEye(pf);
+    }else if(cfg.provider==="openai"){
+      pf.innerHTML='<p class="ai-note" style="margin-bottom:8px">'+esc(L("Kompatibel dengan OpenAI, OpenRouter, Groq Vision, atau endpoint OpenAI-kompatibel lainnya yang mendukung gambar.","Compatible with OpenAI, OpenRouter, Groq Vision, or any OpenAI-compatible vision endpoint."))+'</p>'
+        +'<div class="ai-fld"><label>Base URL</label><input data-nokb type="url" class="o-url" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://api.openai.com/v1" value="'+esc(cfg.openaiUrl)+'"></div>'
+        +'<div class="ai-fld" style="margin-top:10px"><label>API Key</label><div class="ai-pwr"><input data-nokb type="password" class="o-key" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-..." value="'+esc(cfg.openaiKey)+'"><button type="button" aria-label="'+esc(L("Tampilkan","Show"))+'">'+EYE+'</button></div></div>'
+        +'<div class="ai-fld" style="margin-top:10px"><label>'+esc(L("Nama model vision","Vision model name"))+'</label><input data-nokb type="text" class="o-mod" autocapitalize="off" spellcheck="false" placeholder="gpt-4o-mini" value="'+esc(cfg.openaiModel)+'"></div>';
+      const ou=pf.querySelector(".o-url"),ok=pf.querySelector(".o-key"),om=pf.querySelector(".o-mod");
+      ou.oninput=()=>{cfg.openaiUrl=ou.value;updBadge()};
+      ok.oninput=()=>{cfg.openaiKey=ok.value;updBadge()};
+      om.oninput=()=>{cfg.openaiModel=om.value};
+      wireEye(pf);
+    }else if(cfg.provider==="supabase"){
+      const signed=!!(window.sbOn&&window.sbOn());
+      pf.innerHTML='<p class="ai-note" style="margin-bottom:8px">'+esc(L("Aman untuk pemakaian banyak perangkat: API key disimpan di server Supabase Edge Function (file contoh: supabase-scan-receipt.ts).","Safe for multi-device use: the API key lives on a Supabase Edge Function (example file: supabase-scan-receipt.ts)."))+'</p>'
+        +'<div class="ai-msg '+(signed?"ok":"warn")+'" style="margin-bottom:10px">'+esc(signed?L("Akun Supabase terhubung — siap memakai Edge Function.","Supabase account connected — ready to use Edge Function."):L("Belum masuk ke akun Supabase (menu Akun), atau isi URL proxy HTTPS di bawah.","Not signed in to Supabase (Account menu), or enter an HTTPS proxy URL below."))+'</div>'
+        +'<div class="ai-fld"><label>'+esc(L("Nama Edge Function","Edge Function name"))+'</label><input data-nokb type="text" class="s-fn" autocapitalize="off" spellcheck="false" placeholder="scan-receipt" value="'+esc(cfg.sbFnName)+'"></div>'
+        +'<div class="ai-fld" style="margin-top:10px"><label>'+esc(L("URL Proxy HTTPS (opsional)","Custom HTTPS Proxy URL (optional)"))+'</label><input data-nokb type="url" class="s-pr" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://..." value="'+esc(cfg.proxyUrl)+'"></div>';
+      pf.querySelector(".s-fn").oninput=e=>{cfg.sbFnName=e.target.value};
+      pf.querySelector(".s-pr").oninput=e=>{cfg.proxyUrl=e.target.value;updBadge()};
+    }else{
+      pf.innerHTML='<p class="ai-note">'+esc(L("Menggunakan Tesseract.js langsung di perangkat tanpa API key. Bisa dipakai offline setelah diunduh sekali, tetapi kurang akurat untuk struk panjang/kusut dan tidak bisa memecah item atau menebak kategori otomatis.","Uses Tesseract.js directly on-device without an API key. Works offline after first download, though less accurate on crumpled receipts and cannot split items or auto-categorize."))+'</p>';
+    }
+    updBadge();
+  };
+
+  o.querySelectorAll(".ai-seg button").forEach(b=>{b.onclick=()=>{cfg.provider=b.dataset.p;renderProvider()}});
+  fbChk.onchange=()=>{cfg.fallbackOcr=fbChk.checked};
+
+  clrBtn.onclick=()=>{
+    if(cfg.provider==="gemini")cfg.geminiKey="";
+    if(cfg.provider==="openai")cfg.openaiKey="";
+    saveCfg(cfg);renderProvider();
+    setMsg(L("API key dihapus dari perangkat ini.","API key removed from this device."),"ok");
+  };
+
+  tstBtn.onclick=async()=>{
+    tstBtn.disabled=true;setMsg(L("Menguji koneksi…","Testing connection…"),"");
+    try{
+      if(cfg.provider==="gemini"){
+        if(!cfg.geminiKey.trim())throw new Error(L("Masukkan Gemini API key dulu.","Enter your Gemini API key first."));
+        const model=(cfg.geminiModel||"gemini-2.5-flash").trim();
+        const url="https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent";
+        const res=await fetchTimeout(url,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":cfg.geminiKey.trim()},body:JSON.stringify({contents:[{parts:[{text:'Reply with JSON: {"ok":true}'}]}],generationConfig:{temperature:0,responseMimeType:"application/json"}})},15000);
+        if(!res.ok)throw new Error(await parseHttpErr(res,"Gemini"));
+        setMsg(L("Berhasil terhubung ke Gemini ("+model+")!","Connected to Gemini ("+model+")!"),"ok");
+      }else if(cfg.provider==="openai"){
+        if(!cfg.openaiKey.trim()||!/^https?:\/\//i.test(cfg.openaiUrl.trim()))throw new Error(L("Isi Base URL dan API key dulu.","Enter the Base URL and API key first."));
+        const base=cfg.openaiUrl.trim().replace(/\/+$/,""),model=(cfg.openaiModel||"gpt-4o-mini").trim();
+        const res=await fetchTimeout(base+"/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+cfg.openaiKey.trim()},body:JSON.stringify({model,max_tokens:16,messages:[{role:"user",content:"Reply OK"}]})},15000);
+        if(!res.ok)throw new Error(await parseHttpErr(res,"OpenAI"));
+        setMsg(L("Berhasil terhubung ke "+model+"!","Connected to "+model+"!"),"ok");
+      }else if(cfg.provider==="supabase"){
+        if(cfg.proxyUrl&&/^https:\/\//i.test(cfg.proxyUrl.trim())){
+          setMsg(L("URL proxy valid. Uji langsung dengan memindai struk.","Proxy URL looks valid. Test it by scanning a receipt."),"ok");
+        }else if(window.sbOn&&window.sbOn()){
+          setMsg(L("Supabase terhubung. Uji langsung dengan memindai struk.","Supabase is connected. Test it by scanning a receipt."),"ok");
+        }else{
+          throw new Error(L("Masuk ke akun Supabase dulu atau isi URL proxy HTTPS.","Sign in to Supabase first or enter an HTTPS proxy URL."));
+        }
+      }
+    }catch(e){
+      setMsg(e.name==="AbortError"?L("Waktu habis saat menghubungi server.","Connection timed out."):(e.message||String(e)),"err");
+    }finally{tstBtn.disabled=false}
+  };
+
+  const close=()=>{o.remove();document.removeEventListener("keydown",kd)};
+  const kd=e=>{if(e.key==="Escape")close()};document.addEventListener("keydown",kd);
+  o.querySelector(".ai-x").onclick=close;
+  o.onclick=e=>{if(e.target===o)close()};
+  savBtn.onclick=()=>{
+    cfg.geminiKey=cfg.geminiKey.trim();
+    cfg.geminiModel=(cfg.geminiModel||"gemini-2.5-flash").trim();
+    cfg.openaiUrl=(cfg.openaiUrl||"https://api.openai.com/v1").trim();
+    cfg.openaiKey=cfg.openaiKey.trim();
+    cfg.openaiModel=(cfg.openaiModel||"gpt-4o-mini").trim();
+    cfg.sbFnName=(cfg.sbFnName||"scan-receipt").trim();
+    cfg.proxyUrl=(cfg.proxyUrl||"").trim();
+    saveCfg(cfg);close();
+    if(typeof notif==="function")notif(L("Pengaturan AI disimpan","AI settings saved"),aiEngineInfo(cfg).label,"s");
+    if(onDone)onDone();
+  };
+  renderProvider();
+  document.body.appendChild(o);
+}
+window.aiOpenSettings=openSettings;
+
+window.aiSet=function(o,x){
+  const box=o.querySelector(".aisc"),lbl=o.querySelector(".aisc-l");
+  if(!box)return;
+  if(lbl)lbl.textContent=L("Scan struk AI","AI receipt scan");
+  const info=aiEngineInfo();
+  box.innerHTML='<div class="aisc-row"><span class="ai-badge'+(info.ready?"":" off")+'">'+esc(info.label)+'</span><button type="button" class="so">'+esc(info.ready?L("Atur AI","Configure AI"):L("Aktifkan AI","Enable AI"))+'</button></div>';
+  box.querySelector("button").onclick=()=>{x();openSettings()};
+};
+
+let busy=false;
+window.aiScan=async function(btn,applySingle,applyMulti){
+  if(busy)return;
+  busy=true;
+  const en=isEn(),lb=btn.querySelector("span")||btn,oldLbl=lb.textContent;
+  const say=t=>lb.textContent=t;
+  let thumbUrl=null;
+  const revoke=()=>{if(thumbUrl){try{URL.revokeObjectURL(thumbUrl)}catch(_){}thumbUrl=null}};
+  try{
+    while(true){
+      const cfg=getCfg(),info=aiEngineInfo(cfg);
+      const badgeTxt=info.ready?(info.label+" ⚙"):(L("OCR Offline · Aktifkan AI","Offline OCR · Enable AI"));
+      const f=await (window.ocrCamera?window.ocrCamera(en,{badge:badgeTxt}):Promise.resolve(null));
+      if(!f)break;
+      if(f.__openSettings){
+        await new Promise(r=>openSettings(r));
+        say(window.aiBtnLabel(en));
+        continue;
+      }
+      revoke();thumbUrl=URL.createObjectURL(f);
+      let result=null;
+
+      if(info.ready){
+        let ac=new AbortController(),cancelled=false;
+        const ld=showLoading(thumbUrl,info.label,()=>{cancelled=true;ac.abort(new Error("cancelled"))});
+        try{
+          if(!navigator.onLine)throw new Error(L("Perangkat sedang offline.","Device is offline."));
+          ld.setStatus(L("Menyiapkan foto…","Preparing photo…"),L("Mengompres agar cepat dikirim ke AI.","Compressing for fast AI analysis."));
+          const img=await compressForAI(f);
+          const cats=activeCats(),assets=activeAssets();
+          ld.setStatus(L("Menganalisis dengan "+info.label+"…","Analyzing with "+info.label+"…"),L("Membaca toko, tanggal, total, kategori & daftar item.","Reading store, date, total, category & line items."));
+          let raw;
+          if(info.mode==="gemini")raw=await callGemini(cfg,img,buildPrompt(cats,assets,en?"en":"id"),ac.signal);
+          else if(info.mode==="openai")raw=await callOpenAI(cfg,img,buildPrompt(cats,assets,en?"en":"id"),ac.signal);
+          else raw=await callProxy(cfg,img,cats,assets,ac.signal);
+          result=normalizeResult(raw,cats,assets,info.label);
+        }catch(e){
+          ld.close();
+          if(cancelled||e&&e.message==="cancelled")break;
+          const errText=(e&&e.name==="AbortError")?L("Waktu habis saat menunggu jawaban AI.","Timed out waiting for AI response."):(e&&e.message==="bad_json")?L("Format jawaban AI tidak terbaca. Coba foto ulang atau ganti model.","Could not parse AI response. Try retaking or switching models."):(e&&e.message||L("Gagal memindai dengan AI.","AI scan failed."));
+          const choice=await showFailDlg(errText,!!window.ocrRecognize&&cfg.fallbackOcr!==false);
+          if(choice==="settings"){await new Promise(r=>openSettings(r));continue}
+          if(choice!=="offline")break;
+        }
+        ld.close();
+      }
+
+      // Fallback atau mode OCR offline (Tesseract.js)
+      if(!result&&window.ocrRecognize){
+        let cancelled=false;
+        const ld=showLoading(thumbUrl,L("OCR Offline","Offline OCR"),()=>{cancelled=true});
+        ld.setStatus(L("Menyiapkan OCR offline…","Preparing offline OCR…"),L("Berjalan langsung di perangkat.","Running directly on-device."));
+        try{
+          const x=await window.ocrRecognize(f,m=>{if(!cancelled&&m.status==="recognizing text")ld.setStatus(L("Membaca teks… ","Reading text… ")+Math.round(m.progress*100)+"%",L("Mohon tunggu sebentar.","Please wait a moment."))});
+          if(cancelled){ld.close();break}
+          const cats=activeCats(),assets=activeAssets();
+          const payMatch=String(x.rawText||"").match(/\b(qris|gopay|ovo|dana|shopeepay|linkaja|tunai|cash|debit|kredit|credit|bca|mandiri|bni|bri|bsi|cimb)\b/i);
+          result=normalizeResult({merchant:x.n,date:x.d,total:x.m,confidence:x.sure?"medium":"low",payment_hint:payMatch?payMatch[0]:""},cats,assets,L("OCR Offline","Offline OCR"));
+        }catch(_){
+          ld.close();
+          say(navigator.onLine?L("Gagal memindai","Scan failed"):L("Online sekali dulu","Go online once first"));
+          setTimeout(()=>say(window.aiBtnLabel(en)),3200);
+          break;
+        }
+        ld.close();
+      }
+
+      if(!result)break;
+      const rev=await showReview(result,thumbUrl);
+      if(rev.action==="retake")continue;
+      if(rev.action==="multi"&&applyMulti){
+        applyMulti(rev.rows,rev.d,rev.s);
+        say(L("✓ "+rev.rows.length+" item dimuat","✓ "+rev.rows.length+" items loaded"));
+        setTimeout(()=>say(window.aiBtnLabel(en)),3200);
+      }else if(rev.action==="single"&&applySingle){
+        applySingle(rev.x);
+        say(L("✓ Cek nominalnya","✓ Check the amount"));
+        setTimeout(()=>say(window.aiBtnLabel(en)),3200);
+      }
+      break;
+    }
+  }finally{
+    revoke();
+    busy=false;
+    if(lb.textContent===oldLbl||lb.textContent===""){say(window.aiBtnLabel(en))}
+  }
+};
+})();</script>
 <style id="trx2css">
 html body #kbd.kfull.trx{top:env(safe-area-inset-top,0px);border-radius:0;padding-top:0}
 html body #kbd.kfull.trx .kgr{display:none}
