@@ -2797,7 +2797,7 @@ html body #kbd#kbd.trx .trxp>.trscan.ai-on svg{color:#0e7c59}
 </style>
 <script id="aiscanjs">(function(){
 const CFG_KEY="keuangan-ai-cfg";
-const DEF={provider:"gemini",geminiKey:"",geminiModel:"gemini-2.5-flash",openaiUrl:"https://api.openai.com/v1",openaiKey:"",openaiModel:"gpt-4o-mini",sbFnName:"",proxyUrl:"",fallbackOcr:true};
+const DEF={provider:"gemini",geminiKey:"",geminiModel:"gemini-3.5-flash-lite",openaiUrl:"https://api.openai.com/v1",openaiKey:"",openaiModel:"gpt-4o-mini",sbFnName:"",proxyUrl:"",fallbackOcr:true};
 const EYE='<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const isEn=()=>S&&S.lang=="en";
 const L=(id,en)=>isEn()?en:id;
@@ -2809,6 +2809,7 @@ function getCfg(){
   let raw={};try{raw=JSON.parse(localStorage.getItem(CFG_KEY)||"{}")||{}}catch(e){}
   const base=window.SB_CONFIG||{};
   const cfg=Object.assign({},DEF,raw);
+  if(/^gemini-2\./.test(cfg.geminiModel||""))cfg.geminiModel=DEF.geminiModel;
   if(!cfg.sbFnName)cfg.sbFnName=base.aiFunction||"scan-receipt";
   if(!cfg.proxyUrl&&base.aiEndpoint)cfg.proxyUrl=base.aiEndpoint;
   return cfg;
@@ -3005,13 +3006,23 @@ async function parseHttpErr(res,provider){
   return L("Server AI menolak permintaan (HTTP "+res.status+"). "+(msg?String(msg).slice(0,120):""),"AI server error (HTTP "+res.status+"). "+(msg?String(msg).slice(0,120):""));
 }
 async function callGemini(cfg,img,prompt,signal){
-  const model=(cfg.geminiModel||"gemini-2.5-flash").trim();
+  const model=(cfg.geminiModel||"gemini-3.5-flash-lite").trim();
   const url="https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent";
   const body={
     contents:[{parts:[{text:prompt},{inline_data:{mime_type:img.mimeType,data:img.base64}}]}],
-    generationConfig:{temperature:0.1,responseMimeType:"application/json"}
+    generationConfig:{responseMimeType:"application/json"}
   };
-  const res=await fetchTimeout(url,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":cfg.geminiKey.trim()},body:JSON.stringify(body)},45000,signal);
+  /* server sibuk (429/500/503): coba sekali lagi, lalu pindah ke model cadangan */
+  const tries=[model,model,model==="gemini-3.5-flash-lite"?"gemini-3.8-flash":"gemini-3.5-flash-lite"];
+  let res;
+  for(let i=0;i<tries.length;i++){
+    const m=tries[i],gc={responseMimeType:"application/json"};
+    if(/^gemini-3/.test(m))gc.thinkingConfig={thinkingLevel:"low"};
+    body.generationConfig=gc;
+    res=await fetchTimeout(url.replace(encodeURIComponent(model)+":",encodeURIComponent(m)+":"),{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":cfg.geminiKey.trim()},body:JSON.stringify(body)},45000,signal);
+    if(res.ok||![429,500,503].includes(res.status)||i==tries.length-1||(signal&&signal.aborted))break;
+    await new Promise(r=>setTimeout(r,2000));
+  }
   if(!res.ok)throw new Error(await parseHttpErr(res,"Gemini"));
   const j=await res.json();
   const txt=j&&j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts?j.candidates[0].content.parts.map(p=>p.text||"").join(""):"";
@@ -3271,7 +3282,7 @@ function openSettings(onDone){
     clrBtn.style.display=(cfg.provider==="gemini"||cfg.provider==="openai")?"":"none";
     setMsg("","");
     if(cfg.provider==="gemini"){
-      const presets=["gemini-2.5-flash","gemini-2.5-flash-lite","gemini-2.0-flash"];
+      const presets=["gemini-3.5-flash-lite","gemini-3.8-flash"];
       pf.innerHTML='<p class="ai-note" style="margin-bottom:8px">'+L('Buat API key di ','Get an API key at ')+'<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> '+esc(L('(tersedia kuota gratis).','(free tier available).'))+'</p>'
         +'<div class="ai-fld"><label>Gemini API Key</label><div class="ai-pwr"><input data-nokb type="password" class="g-key" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza..." value="'+esc(cfg.geminiKey)+'"><button type="button" aria-label="'+esc(L("Tampilkan","Show"))+'">'+EYE+'</button></div></div>'
         +'<div class="ai-fld" style="margin-top:10px"><label>'+esc(L("Model Gemini","Gemini model"))+'</label><div class="ai-chips">'+presets.map(m=>'<button type="button" class="ai-chip'+(cfg.geminiModel===m?" on":"")+'" data-m="'+m+'">'+m+'</button>').join("")+'</div><input data-nokb type="text" class="g-mod" style="margin-top:6px" autocapitalize="off" spellcheck="false" value="'+esc(cfg.geminiModel)+'"></div>';
@@ -3319,9 +3330,9 @@ function openSettings(onDone){
     try{
       if(cfg.provider==="gemini"){
         if(!cfg.geminiKey.trim())throw new Error(L("Masukkan Gemini API key dulu.","Enter your Gemini API key first."));
-        const model=(cfg.geminiModel||"gemini-2.5-flash").trim();
+        const model=(cfg.geminiModel||"gemini-3.5-flash-lite").trim();
         const url="https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent";
-        const res=await fetchTimeout(url,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":cfg.geminiKey.trim()},body:JSON.stringify({contents:[{parts:[{text:'Reply with JSON: {"ok":true}'}]}],generationConfig:{temperature:0,responseMimeType:"application/json"}})},15000);
+        const res=await fetchTimeout(url,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":cfg.geminiKey.trim()},body:JSON.stringify({contents:[{parts:[{text:'Reply with JSON: {"ok":true}'}]}],generationConfig:{responseMimeType:"application/json"}})},15000);
         if(!res.ok)throw new Error(await parseHttpErr(res,"Gemini"));
         setMsg(L("Berhasil terhubung ke Gemini ("+model+")!","Connected to Gemini ("+model+")!"),"ok");
       }else if(cfg.provider==="openai"){
@@ -3350,7 +3361,7 @@ function openSettings(onDone){
   o.onclick=e=>{if(e.target===o)close()};
   savBtn.onclick=()=>{
     cfg.geminiKey=cfg.geminiKey.trim();
-    cfg.geminiModel=(cfg.geminiModel||"gemini-2.5-flash").trim();
+    cfg.geminiModel=(cfg.geminiModel||"gemini-3.5-flash-lite").trim();
     cfg.openaiUrl=(cfg.openaiUrl||"https://api.openai.com/v1").trim();
     cfg.openaiKey=cfg.openaiKey.trim();
     cfg.openaiModel=(cfg.openaiModel||"gpt-4o-mini").trim();
